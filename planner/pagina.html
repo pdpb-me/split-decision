@@ -222,8 +222,8 @@ td.num{white-space:nowrap}
     <div class="card"><h3>I colori</h3>
       <ul>
         <li><b>Verde:</b> nessun tratto, o al massimo 40 m, oltre il limite.</li>
-        <li><b>Giallo:</b> uno o più passaggi oltre il limite, da valutare sul posto o da aggirare. Con pericolo 3 basta un tratto di 40 m.</li>
-        <li><b>Rosso:</b> pericolo 4 o 5, oppure tratti lunghi oltre il limite: più di 100 m con pericolo 3, più di 100 m oltre il limite di 5° con pericolo 1-2, oppure più di 200 m sotto pendii ripidi in zona critica con pericolo 3.</li>
+        <li><b>Giallo:</b> uno o più passaggi oltre il limite, da valutare sul posto o da aggirare. Con pericolo 3 basta un tratto di 40 m, o un pendio di 35° accanto alla traccia. La gita dice fin dove si resta dentro i limiti salendo.</li>
+        <li><b>Rosso:</b> pericolo 4 o 5, oppure tratti lunghi oltre il limite: più di 100 m con pericolo 3, più di 40 m a 40° o più nella zona critica con pericolo 2, oppure più di 200 m sotto pendii ripidi in zona critica con pericolo 3.</li>
         <li><b>Senza bollettino:</b> manca il grado di pericolo anche solo su un tratto, quindi non c'è voto.</li>
       </ul></div>
     <div class="card"><h3>La neve</h3>
@@ -232,13 +232,14 @@ td.num{white-space:nowrap}
     <div class="card"><h3>Le etichette di ogni gita</h3>
       <ul>
         <li><b>Numeri su fondo colorato:</b> il grado di pericolo del bollettino sulla gita; due numeri se cambia con la quota o la zona.</li>
-        <li><b>Discesa:</b> quanto si spinge con la tavola, cioè i tratti sotto 5°. Verde fino a circa 1,1 km e quasi senza risalite, gialla fino a circa 2,3 km, rossa oltre o con più di 60 m di risalite.</li>
+        <li><b>A spinta:</b> i chilometri di discesa quasi in piano, sotto 5°, o in risalita. È una noia in tavola, non un pericolo: quanto conta nell'ordine lo scegli con il filtro "Discesa in tavola".</li>
         <li><b>Traversi:</b> tratti di almeno 80 m quasi in piano su un pendio di lato di 20° o più. Medi da 200 m in tutto, lunghi oltre 600 m in tutto o con un tratto di almeno 300 m.</li>
-        <li><b>Profilo:</b> nella scheda di ogni gita, dalla partenza alla cima, con i tratti oltre il limite colorati.</li>
+        <li><b>Profilo:</b> nella scheda di ogni gita, dalla partenza alla cima, con i tratti da valutare e quelli oltre i limiti colorati.</li>
       </ul></div>
     <div class="card"><h3>Cosa non vede</h3>
       <ul>
         <li>I traversi sono misurati sulla traccia di salita: una strada nel bosco conta come traverso anche se è comoda, e in discesa si può uscire dalla traccia. Soglie ancora da tarare.</li>
+        <li>Le valanghe che partono da più di 350 m sopra la traccia: "dentro i limiti" non le esclude.</li>
         <li>Com'è la neve oggi: le relazioni dicono com'era nei giorni scorsi.</li>
         <li>Meteo, vento del giorno e visibilità.</li>
         <li>La traccia vera: la linea è quella di Camptocamp o della rete di swisstopo e può scartare di 20-30 m.</li>
@@ -312,8 +313,8 @@ SITO.vai();
   const PEN = {verde:0, giallo:300, rosso:800};
   const NEVE = ['confermata','stimata','improbabile'];
   const NPEN = {confermata:0, stimata:250, improbabile:3000};
-  let st = {col:['verde','giallo','rosso',SB], neve:['confermata','stimata','improbabile'], area:'', auto:999, peso:1};
-  try { const s = JSON.parse(localStorage.getItem('split-decision-filtri')||'null'); if (s) st = Object.assign(st, s); } catch(e){}
+  let st = {col:['verde','giallo','rosso',SB], neve:['confermata','stimata','improbabile'], area:'', auto:999, peso:0.3};
+  try { const s = JSON.parse(localStorage.getItem('split-decision-filtri')||'null'); if (s) { if (s.v !== 2) delete s.peso; st = Object.assign(st, s, {v:2}); } } catch(e){}
   let q = '';
   const norm = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const save = () => { try { localStorage.setItem('split-decision-filtri', JSON.stringify(st)); } catch(e){} };
@@ -362,9 +363,11 @@ SITO.vai();
     const X = i => pl + (W - pl - pr) * (N - 1 - i) / Math.max(N - 1, 1);
     const Y = v => pt + (H - pt - pb) * (1 - (v - zmin) / sp);
     const C = {'0':'var(--p-ok)','1':'var(--p-over)','2':'var(--p-strong)','4':'var(--p-four)','-':'var(--line)'};
+    // pd: 0 dentro i limiti, 1 da valutare, 2 oltre; ps dice solo dove manca il bollettino (-) o il pericolo è 4-5
+    const zona = i => '-4'.includes(g.ps[i]) ? g.ps[i] : g.pd[i];
     let s = '';
     for (let i = 0; i < N - 1; i++) {
-      const k = g.ps[i] > g.ps[i+1] ? g.ps[i] : g.ps[i+1];
+      const a = zona(i), b = zona(i + 1), k = a > b ? a : b;
       s += `<line x1="${X(i).toFixed(1)}" y1="${Y(z[i]).toFixed(1)}" x2="${X(i+1).toFixed(1)}" y2="${Y(z[i+1]).toFixed(1)}" stroke="${C[k]}" stroke-width="${k==='0'?2:3.5}" stroke-linecap="round"/>`;
       const gr = g.pg[i];
       s += `<rect x="${X(i+1).toFixed(1)}" y="${H - pb + 6}" width="${(X(i) - X(i+1) + .5).toFixed(1)}" height="5" style="fill:var(--d${gr}, var(--soft))"/>`;
@@ -373,9 +376,9 @@ SITO.vai();
       s += `<path d="M${X(i).toFixed(1)} ${(Y(z[i]) - 6).toFixed(1)} l-3.5 -7 h7 z" fill="${g.pu[i]==='2'?'var(--p-strong)':'var(--p-over)'}"/>`;
     const ticks = [zmin, zmax].map(v => `<text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)" >${v}</text><line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-dasharray="2 4"/>`).join('');
     const len = (N - 1) * D.passo_profilo;
-    return `<svg class="prof" viewBox="0 0 ${W} ${H}" role="img" aria-label="Profilo della gita dalla partenza alla cima, colorato secondo il limite di pendenza">${ticks}${s}
+    return `<svg class="prof" viewBox="0 0 ${W} ${H}" role="img" aria-label="Profilo della gita dalla partenza alla cima, colorato secondo i limiti del voto">${ticks}${s}
       <text x="${pl}" y="${H-2}" font-size="11" fill="var(--muted)">partenza</text><text x="${W-pr}" y="${H-2}" text-anchor="end" font-size="11" fill="var(--muted)">cima · ${km(len)}</text></svg>
-      <div class="legend"><span><i style="background:var(--p-ok)"></i>dentro il limite</span><span><i style="background:var(--p-over)"></i>oltre il limite</span><span><i style="background:var(--p-strong)"></i>oltre di almeno 5°</span><span><i style="background:var(--p-four)"></i>pericolo 4 o 5</span><span>▼ pendii ripidi sopra la traccia</span><span>fascia in basso: grado di pericolo</span></div>`;
+      <div class="legend"><span><i style="background:var(--p-ok)"></i>dentro i limiti</span><span><i style="background:var(--p-over)"></i>da valutare</span><span><i style="background:var(--p-strong)"></i>oltre i limiti</span><span><i style="background:var(--p-four)"></i>pericolo 4 o 5</span><span>▼ pendii ripidi sopra la traccia</span><span>fascia in basso: grado di pericolo</span></div>`;
   }
 
   // le linee ricostruite citano tutti gli itinerari usati, come chiede la licenza di Camptocamp
@@ -388,7 +391,7 @@ SITO.vai();
   const PROBLEMA = {wind_slab:'neve ventata', persistent_weak_layers:'strati deboli persistenti', new_snow:'neve fresca', wet_snow:'neve bagnata', gliding_snow:'valanghe di slittamento', cornices:'cornici', no_distinct_avalanche_problem:'nessun problema distinto', favourable_situation:'situazione favorevole'};
   function dettagli(g){
     let h = profilo(g);
-    if (g.tratti_critici.length) h += `<details open><summary>Tratti oltre il limite (${g.tratti_critici.length})</summary><div class="tw"><table><thead><tr><th>Quota</th><th>Lunghezza</th><th>Pendenza</th><th>Esposizione</th><th>Pericolo</th><th>Limite</th><th>Problema</th></tr></thead><tbody>` +
+    if (g.tratti_critici.length) h += `<details open><summary>Tratti della traccia da valutare (${g.tratti_critici.length})</summary><div class="tw"><table><thead><tr><th>Quota</th><th>Lunghezza</th><th>Pendenza</th><th>Esposizione</th><th>Pericolo</th><th>Limite</th><th>Problema</th></tr></thead><tbody>` +
       g.tratti_critici.map(t => `<tr><td class="num">${t.quota[1]-t.quota[0] < 10 ? t.quota[0] : t.quota[0] + '-' + t.quota[1]} m</td><td class="num">${t.lungo_m} m</td><td class="num">fino a ${t.pend}°</td><td>${esc(t.esp)}</td><td class="num">${t.grado}</td><td class="num">${t.limite}°</td><td>${esc(t.problemi.map(p => PROBLEMA[p] || p).join(', ') || 'fuori zona critica')}</td></tr>`).join('') + `</tbody></table></div></details>`;
     if (g.pendii_sopra.length) h += `<details><summary>Pendii ripidi che scaricano sulla traccia (${g.pendii_sopra.length})</summary><div class="tw"><table><thead><tr><th>Quota traccia</th><th>Tratto</th><th>Quota pendii</th><th>Pendenza max</th><th>Superficie</th><th>Esposizione</th><th>Zona critica</th></tr></thead><tbody>` +
       g.pendii_sopra.map(t => `<tr><td class="num">${t.quota_traccia[0]}-${t.quota_traccia[1]} m</td><td class="num">${t.lungo_m} m</td><td class="num">${t.quota_pendii[0]}-${t.quota_pendii[1]} m</td><td class="num">${t.pend_max}°</td><td class="num">${String(t.ettari).replace('.', ',')} ha</td><td>${esc(t.esp)}</td><td>${t.zona_critica ? 'sì' : 'no'}</td></tr>`).join('') + `</tbody></table></div></details>`;
@@ -415,8 +418,7 @@ SITO.vai();
   const gulliver = g => 'https://www.gulliver.it/?s=' + encodeURIComponent(g.nome.split(/ \/ | - | \(|, /)[0].replace(/ o .*$/, '').trim());
 
   function etichette(g){
-    const dc = g.discesa_classe;
-    const dtag = dc ? `<span class="tag d${dc[0]}" title="discesa per tavola: tratti a spinta">discesa ${dc === 'verde' ? 'verde' : dc === 'giallo' ? 'gialla' : 'rossa'}${g.push_m != null ? ' · ' + km(g.push_m) + ' a spinta' : ''}</span>` : '';
+    const dtag = g.push_m != null ? `<span class="tag" title="discesa in tavola: tratti quasi piani o in risalita, da fare a spinta">${km(g.push_m)} a spinta</span>` : '';
     const N = g.neve;
     const TV = g.traversi;
     const ttag = TV && TV.classe !== 'pochi' ? `<span class="tag${TV.classe === 'lunghi' ? ' tl' : ''}" title="traversi: tratti di almeno 80 m con il pendio di lato di 20° o più; il più lungo è di ${TV.traverso_max_m} m, ${TV.aperto_m} m fuori dal bosco">traversi ${TV.classe} · ${km(TV.traversi_m)}</span>` : '';
@@ -435,7 +437,7 @@ SITO.vai();
       <div class="top"><div><span class="name"><a href="#gita-${encodeURIComponent(g.gid)}">${esc(g.nome)}</a></span> <span class="var">${esc(g.variante || '')}</span></div>
         <div class="badges">${pericolo(g)}</div></div>
       <div class="meta"><span>${esc(g.area)}</span><span>da <b>${esc(g.partenza || 'n.d.')}</b></span><span><b class="num">${esc(g.dislivello || '?')} m</b> di dislivello</span><span>auto <b class="num">${auto(g)}</b></span></div>
-      <p class="why">${esc(g.motivo)}</p>
+      <p class="why">${esc(g.dove ? g.dove.testo : g.motivo)}</p>
       ${attenzione(g)}
       <div class="top"><div class="tags">${E.ntag}${E.dtag}${E.ttag}</div><span class="apri" aria-hidden="true">→</span></div>
     </article>`;
@@ -450,7 +452,7 @@ SITO.vai();
         ${g.variante ? `<p class="muted">${esc(g.variante)}</p>` : ''}
         <div class="badges">${pericolo(g)}</div><div class="tags">${E.ntag}${E.dtag}${E.ttag}</div>
         <p class="muted">Voto per ${giorno}, calcolato il ${esc(D.creato)}</p></div>
-      <div class="card"><h2>Perché questo voto</h2><p class="why">${esc(g.motivo)}</p>${attenzione(g)}</div>
+      <div class="card"><h2>Perché questo voto</h2>${g.dove ? `<p class="why">${esc(g.dove.testo)}</p>` : ''}<p class="why${g.dove ? ' muted' : ''}">${esc(g.motivo)}</p>${attenzione(g)}</div>
       <div class="card"><h2>La gita</h2><dl class="dati">${campo('Partenza', esc(g.partenza))}${campo('Zona', esc(g.area))}${campo('Dislivello', g.dislivello && esc(g.dislivello) + ' m')}${campo('Cima', g.quota_cima + ' m')}${campo('Auto da Milano', auto(g))}${campo('Difficoltà', esc([g.livello, g.labande].filter(Boolean).join(' · ')))}${campo('Origine', g.extra && g.extra.startsWith('da ') ? esc(g.extra) : '')}</dl></div>
       ${N ? `<div class="card"><h2>La neve</h2><p class="why">${esc(N.motivo)}${N.giudizio ? ' Giudizio medio delle relazioni: ' + String(N.giudizio).replace('.', ',') + '/5.' : ''}${N.prima_scelta ? '' : ' <b>Non può essere prima scelta senza verifica.</b>'}</p><p><a href="${esc(gulliver(g))}" target="_blank" rel="noopener">Ultime relazioni su Gulliver</a></p></div>` : ''}
       <div class="card"><h2>Profilo e dettagli</h2><div class="det">${dettagli(g)}</div></div>`;
@@ -497,7 +499,7 @@ SITO.vai();
     const resto = L.length - V.length;
     $('altre').hidden = !resto;
     $('altre').textContent = `Mostra altre ${Math.min(PASSO, resto)} (ne restano ${resto})`;
-    const attivi = (NEVE.every(c => st.neve.includes(c)) ? 0 : 1) + (st.area ? 1 : 0) + (st.auto < 999 ? 1 : 0) + (Number(st.peso) !== 1 ? 1 : 0);
+    const attivi = (NEVE.every(c => st.neve.includes(c)) ? 0 : 1) + (st.area ? 1 : 0) + (st.auto < 999 ? 1 : 0) + (Number(st.peso) !== 0.3 ? 1 : 0);
     $('altri-t').textContent = 'Altri filtri: neve, zona, auto, discesa' + (attivi ? ` (${attivi} ${attivi === 1 ? 'attivo' : 'attivi'})` : '');
   }
   const filtra = () => { mostra = PASSO; save(); render(); };
