@@ -31,10 +31,10 @@ Per ogni gita si dice anche dove comincia il problema salendo: "dentro i limiti"
 poi "da valutare", poi "oltre".
 I pendii ripidi sopra la traccia coperti da bosco (ESA WorldCover) non fanno scattare il rosso: contano come nota.
 """
-import collections, datetime, json
+import collections, copy, datetime, json
 from zoneinfo import ZoneInfo
 
-import eaws, neve
+import eaws, meteo, neve
 
 SECT = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"]
 REGOLE = {
@@ -292,6 +292,22 @@ def valuta(t, reg, boll, R=REGOLE):
     }
 
 
+def alza(b):
+    """lo stesso bollettino con il pericolo più alto di un grado: serve a dire quanto regge una gita nei giorni senza bollettino."""
+    c = copy.copy(b)
+    su = lambda g: min(5, g + 1) if g else g
+    c.gradi = [{**x, "g": su(x["g"])} for x in b.gradi]
+    c.problemi = [{**p, "g": su(p["g"])} for p in b.problemi]
+    c.max = su(b.max)
+    return c
+
+
+def tendenza(regione, boll):
+    """tendenza ufficiale per il giorno dopo ("steady", "increasing", "decreasing"), se è una sola per la regione. SLF la scrive solo a parole."""
+    T = {t.get("tendencyType") for k, b in boll.items() if eaws.regione_di(k) == regione for t in b.raw.get("tendency") or []}
+    return T.pop() if len(T) == 1 else "varia" if T else None
+
+
 def calcola(data, boll, manca, relazioni, stazioni, avvisi):
     """voto di tutte le gite del catalogo: dizionario pronto per la pagina."""
     cat = json.loads((eaws.DATI / "catalogo.json").read_text(encoding="utf-8"))
@@ -301,9 +317,15 @@ def calcola(data, boll, manca, relazioni, stazioni, avvisi):
     mod = neve.modello([tuple(t["pts"][-1]) for t in T] + [tuple(t["pts"][len(t["pts"]) // 2]) for t in T], data)
     if all(x is None for x in mod):
         avvisi = avvisi + ["Modello meteo della neve non disponibile."]
+    previsioni = meteo.leggi(T, data)
+    if not previsioni:
+        avvisi = avvisi + ["Previsioni meteo non disponibili."]
+    piu1 = {k: alza(b) for k, b in boll.items()}
     out = []
     for i, (g, t) in enumerate(zip(cat, T)):
         v = valuta(t, t["reg"], boll)
+        v["piu1"] = valuta(t, t["reg"], piu1)["colore"]
+        v["cella"], v["pts"] = meteo.cella(*t["pts"][0]), t["pts"]
         v["neve"] = neve.stato(t, rels, data, eaws.microregione(*t["pts"][len(t["pts"]) // 2]), (mod[i], mod[len(T) + i]), staz)
         bosco = [b for b in t.get("b", []) if b is not None]
         v.update(g)
@@ -318,10 +340,11 @@ def calcola(data, boll, manca, relazioni, stazioni, avvisi):
         pub = None
         if b and b.pubblicato:
             pub = datetime.datetime.fromisoformat(b.pubblicato.replace("Z", "+00:00")).astimezone(roma).strftime("%d/%m alle %H:%M")
-        fonti.append({"regione": r, "nome": eaws.NOMI[r], "pubblicato": pub})
+        fonti.append({"regione": r, "nome": eaws.NOMI[r], "pubblicato": pub, "tendenza": tendenza(r, boll)})
     print(data, dict(collections.Counter(v["colore"] for v in out)), dict(collections.Counter(v["neve"]["stato"] for v in out)))
     return {"data": data, "creato": datetime.datetime.now(roma).strftime("%d/%m/%Y alle %H:%M"), "regole": REGOLE,
             "bollettini_mancanti": [eaws.NOMI[r] for r in manca], "fonti": fonti, "avvisi": avvisi, "gite": out,
+            "giorni": meteo.giorni(data), "meteo": previsioni,
             "relazioni": {"n": len(rels), "fonti": dict(collections.Counter(r["fonte"] for r in rels)),
                           "ultima": max((r["data"] for r in rels), default=None), "giorni": neve.GIORNI,
                           "stazioni": len(staz), "portage_ok": neve.PORTAGE_OK, "portage_max": neve.PORTAGE_MAX, "stima_km": neve.STIMA_KM}}

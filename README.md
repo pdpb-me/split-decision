@@ -1,6 +1,6 @@
 # Split Decision
 
-Voto valanghe per gite scialpinistiche in giornata da Milano: ogni gita riceve un verde, un giallo o un rosso incrociando il bollettino valanghe del giorno con pendenza, esposizione e quota di ogni tratto della traccia. Accanto al voto c'è lo stato della neve, dalle relazioni recenti e dalle stazioni.
+Voto valanghe per gite scialpinistiche in giornata da Milano: ogni gita riceve un verde (dentro i limiti), un giallo (da valutare) o un rosso (oltre i limiti) incrociando il bollettino valanghe del giorno con pendenza, esposizione e quota di ogni tratto della traccia. Accanto al voto c'è lo stato della neve, dalle relazioni recenti e dalle stazioni.
 
 **Il voto non sostituisce il bollettino ufficiale né la valutazione sul posto.** È un calcolo automatico su tracce approssimate e può sbagliare.
 
@@ -11,8 +11,11 @@ GitHub Actions (`.github/workflows/aggiorna.yml`) ricalcola tutto da novembre a 
 - `planner/aggiorna.py`: sceglie la data, legge le fonti, scrive il sito in `_site/` e una riga per gita in `storico/`.
 - `planner/eaws.py`: bollettini e microregioni.
 - `planner/voto.py`: la regola del voto; le soglie sono in `REGOLE`.
+- `planner/meteo.py`: previsioni per i cinque giorni dopo quello del bollettino. Per quei giorni il voto è provvisorio: parte dall'ultimo bollettino e, con almeno 10 cm di neve nuova o vento di almeno 50 km/h a 3000 m, usa un grado di pericolo in più; con almeno 30 cm niente verde. È una regola prudente scelta per questo sito, non una regola pubblicata.
 - `planner/neve.py`, `relazioni.py`, `stazioni.py`: stato della neve.
 - `planner/pagina.html`: il sito. Le viste (`#gite`, `#gita-<gid>`, `#come-si-legge`, `#fonti`) stanno nello stesso file e leggono `dati.json`.
+- `planner/mappe/`: immagini di fondo delle mappe, disegnate da `strumenti/mappe.py`. Si rifanno a mano quando cambia il catalogo; una gita senza immagine resta senza mappa.
+- `planner/leaflet/`: la libreria delle mappe, inclusa così com'è.
 - `dati/`: catalogo delle gite e terreno già misurato ogni 20 m di traccia.
 
 Le gite con `linea_fonte` "ricostruita" non avevano una traccia con licenza libera: la linea unisce itinerari Camptocamp vicini (`linee_c2c`) e la rete swisstopo, e può scostarsi dall'itinerario abituale.
@@ -36,5 +39,7 @@ python3 -m http.server -d _site
 | Bollettini e stazioni svizzere | [SLF](https://www.slf.ch) | CC BY 4.0 |
 | Bollettini italiani | [AINEVA](https://bollettini.aineva.it) | CC BY 4.0 |
 | Relazioni recenti | uscite Camptocamp | CC BY-NC-ND 3.0; si citano titolo, data e quota neve con il link, niente è salvato qui |
-| Modello neve | [Open-Meteo](https://open-meteo.com), ICON-D2 | CC BY 4.0, uso non commerciale |
+| Modello neve, previsioni | [Open-Meteo](https://open-meteo.com) (ICON-D2 per la neve al suolo) | CC BY 4.0, uso non commerciale |
+| Rilievo delle mappe | [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) di Mapzen su AWS, da SRTM, GMTED2010 ed EU-DEM | con [citazione delle fonti](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) |
+| Mappe (`planner/leaflet/`) | [Leaflet](https://leafletjs.com) 1.9.4 | BSD 2-Clause |
 | Caratteri (`planner/font/`) | IBM Plex Sans | SIL OFL 1.1 |
