@@ -12,7 +12,7 @@ GitHub Actions (`.github/workflows/aggiorna.yml`) ricalcola tutto da novembre a 
 - `planner/eaws.py`: bollettini e microregioni.
 - `planner/voto.py`: la regola del voto; le soglie sono in `REGOLE`.
 - `planner/neve.py`, `relazioni.py`, `stazioni.py`: stato della neve.
-- `planner/pagina.html`: la pagina.
+- `planner/pagina.html`: il sito. Le viste (`#gite`, `#gita-<gid>`, `#come-si-legge`, `#fonti`) stanno nello stesso file e leggono `dati.json`.
 - `dati/`: catalogo delle gite e terreno già misurato ogni 20 m di traccia.
 
 Le gite con `linea_fonte` "ricostruita" non avevano una traccia con licenza libera: la linea unisce itinerari Camptocamp vicini (`linee_c2c`) e la rete swisstopo, e può scostarsi dall'itinerario abituale.
