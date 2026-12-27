@@ -14,6 +14,7 @@ import eaws, neve, relazioni, stazioni, voto
 RADICE = pathlib.Path(__file__).resolve().parent.parent
 SITO = RADICE / "_site"
 K = 2  # un punto del profilo ogni 40 m
+ULTIME_KM = 15  # "Ultime uscite": distanza massima dalla cima di una gita del catalogo
 
 
 def scegli_bollettini(adesso):
@@ -54,7 +55,29 @@ def compatta(g):
     return out
 
 
-def pagina(V):
+def ultime(relazioni_c2c, gite):
+    """le uscite Camptocamp nelle zone del catalogo, dalla più recente: dati strutturati e link, mai il testo della relazione."""
+    per_itinerario = {g["c2c"].rstrip("/").split("/")[-1]: g["gid"] for g in gite if g.get("c2c")}
+    out = []
+    for r in relazioni_c2c:
+        if r["lat"] is None:
+            continue
+        km, vicina = min(((neve.km((r["lat"], r["lon"]), g["pts"][0]), g) for g in gite), key=lambda x: x[0])
+        gid = next((per_itinerario[str(i)] for i in r["rotte"] if str(i) in per_itinerario), None)
+        if km > ULTIME_KM and not gid:
+            continue
+        out.append({
+            "data": r["data"], "titolo": r["titolo"] or "uscita senza titolo", "url": r["url"], "area": vicina["area"], "gid": gid,
+            "dislivello": r["dislivello"], "quota_max": r["quota_max"], "esp": [neve.SETT[neve.ESP_C2C[e]] for e in r["esposizioni"] if e in neve.ESP_C2C],
+            # una quota neve pari o sopra la cima è un errore di compilazione
+            "quota_neve": max((q for q in (r["quota_neve_salita"], r["quota_neve_discesa"]) if q and q < (r["quota_max"] or 9999)), default=None),
+            "condizioni": neve.COND_C2C.get(r["condizioni"]),
+            "valanghe": ", ".join(neve.VAL_C2C[v] for v in r["valanghe"] if v in neve.VAL_C2C) or None,
+        })
+    return out
+
+
+def pagina(V, relazioni_c2c):
     L, O = V["regole"]["limiti"], V["regole"]["oltre"]
     regola = [
         f"Pericolo 1: {L['1']['critica']}° nella zona critica, nessun limite fuori.",
@@ -69,7 +92,8 @@ def pagina(V):
     if V["bollettini_mancanti"]:
         avvisi.insert(0, "Bollettino non disponibile per: " + ", ".join(V["bollettini_mancanti"]) + ". Le gite di quelle zone restano senza voto.")
     dati = {k: V[k] for k in ("data", "creato", "fonti", "relazioni", "giorni", "meteo")}
-    dati |= {"avviso": " ".join(avvisi) or None, "regola_txt": regola, "passo_profilo": 20 * K, "gite": [compatta(g) for g in V["gite"]]}
+    dati |= {"avviso": " ".join(avvisi) or None, "regola_txt": regola, "passo_profilo": 20 * K, "gite": [compatta(g) for g in V["gite"]],
+              "ultime": ultime(relazioni_c2c, V["gite"])}
     # limiti geografici delle immagini delle mappe; una gita senza immagine resta senza mappa
     dati["mappe"] = json.loads((RADICE / "planner" / "mappe" / "mappe.json").read_text(encoding="utf-8"))
     shutil.rmtree(SITO, ignore_errors=True)
@@ -101,7 +125,7 @@ def main():
         rel = prova("Relazioni Camptocamp", relazioni.leggi, avvisi, neve.GIORNI + 2)
         sta = prova("Stazioni SLF", stazioni.leggi, avvisi)
         V = voto.calcola(data, boll, manca, rel, sta, avvisi)
-        pagina(V)
+        pagina(V, rel)
         storico(V)
     else:
         print(f"nessun bollettino per il {data}: resta online la pagina precedente")
