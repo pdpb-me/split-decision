@@ -225,7 +225,12 @@ input[type=search]{width:100%;font-size:1rem;min-height:44px}
 .why{max-width:75ch;font-size:.95rem}
 .warnline{font-size:.9rem;color:var(--warn)}
 #altre{justify-self:start}
-/* ultime uscite */
+/* ultime uscite: un blocco per fonte; Gulliver su fondo grigio perché porta fuori dal sito, Camptocamp ha l'elenco sulla pagina */
+.fonte{grid-template-columns:minmax(0,1fr)}
+.fonte h2{font-size:1.45rem}
+.fonte .sopra .pill{font-weight:500;color:var(--muted);background:var(--soft)}
+.fuori{background:var(--soft);border-radius:10px;padding:18px 20px 20px;margin-bottom:14px}
+.fuori .sopra .pill{background:var(--bg)}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .uscita .name a::after{content:none}
 .uscita .name a{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1.5px}
@@ -332,10 +337,11 @@ td.num{white-space:nowrap}
 <!-- ultime uscite: Gulliver si apre sul suo sito, perché i suoi contenuti si riusano solo con autorizzazione; Camptocamp è elencato qui -->
 <div id="v-ultime" class="vista" hidden><div class="wrap">
   <div class="testata"><h1 tabindex="-1">Ultime uscite</h1><p>Chi è appena stato in montagna, e che neve ha trovato.</p></div>
-  <section class="card" aria-labelledby="t-gulliver"><h2 id="t-gulliver">Su Gulliver</h2>
-    <p class="why">Le ultime gite di sci alpinismo, sul sito di Gulliver.</p>
+  <section class="fonte fuori" aria-labelledby="t-gulliver"><div class="sopra"><h2 id="t-gulliver">Gulliver</h2><span class="pill">si apre sul loro sito ↗</span></div>
+    <p class="why">Per ora qui ci sono solo i link. Abbiamo chiesto a Gulliver l'autorizzazione a mostrare le loro ultime gite in questa pagina e aspettiamo la risposta.</p>
     <div class="chips"><a class="btn" href="https://www.gulliver.it/sci-alpinismo/?search=filter&amp;show=list&amp;zoom=11" target="_blank" rel="noopener">Tutte le zone ↗</a><a class="btn" href="https://www.gulliver.it/valle-daosta/sci-alpinismo/" target="_blank" rel="noopener">Valle d'Aosta ↗</a><a class="btn" href="https://www.gulliver.it/lombardia/sci-alpinismo/" target="_blank" rel="noopener">Lombardia ↗</a></div></section>
-  <section class="card" aria-labelledby="t-c2c"><h2 id="t-c2c">Su Camptocamp, vicino alle nostre gite</h2>
+  <section class="fonte" aria-labelledby="t-c2c"><div class="sopra"><h2 id="t-c2c">Camptocamp</h2><span class="pill">elenco qui sotto ↓</span></div>
+    <p class="why">Le uscite recenti vicino alle nostre gite. Se l'itinerario è uno dei nostri, trovi anche il voto.</p>
     <div class="field" style="max-width:320px"><label class="lbl" for="u-area">Zona</label><select id="u-area"></select></div>
     <div class="count" id="u-count" aria-live="polite"></div>
     <div class="list" id="u-list"></div></section>
