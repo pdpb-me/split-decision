@@ -34,7 +34,7 @@ python3 -m http.server -d _site
 | Bosco | © ESA WorldCover 2021, dati Copernicus Sentinel modificati | CC BY 4.0 |
 | Microregioni (`dati/eaws/`) | [EAWS](https://gitlab.com/eaws/eaws-regions) | CC0 |
 | Bollettini e stazioni svizzere | [SLF](https://www.slf.ch) | CC BY 4.0 |
-| Bollettini italiani | [AINEVA](https://bollettini.aineva.it) | si riportano solo grado e problemi, con la fonte |
+| Bollettini italiani | [AINEVA](https://bollettini.aineva.it) | CC BY 4.0 |
 | Relazioni recenti | uscite Camptocamp | CC BY-NC-ND 3.0; si citano titolo, data e quota neve con il link, niente è salvato qui |
 | Modello neve | [Open-Meteo](https://open-meteo.com), ICON-D2 | CC BY 4.0, uso non commerciale |
 | Caratteri (`planner/font/`) | Barlow Condensed, IBM Plex | SIL OFL 1.1 |
