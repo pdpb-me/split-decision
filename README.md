@@ -17,6 +17,7 @@ GitHub Actions (`.github/workflows/aggiorna.yml`) ricalcola tutto da novembre a 
 - `planner/mappe/`: immagini di fondo delle mappe (`fondo` e `rilievo` per quella con tutte le gite, una per ogni gita), disegnate da `strumenti/mappe.py`. Si rifanno a mano quando cambia il catalogo; una gita senza immagine resta senza mappa.
 - `planner/leaflet/`: la libreria delle mappe, inclusa così com'è.
 - `dati/`: catalogo delle gite e terreno già misurato ogni 20 m di traccia.
+- `dati/escluse.json`: gite tolte dal sito, con il motivo. I dati restano nel catalogo: per rimettere una gita basta cancellare la sua riga.
 
 Le gite con `linea_fonte` "ricostruita" non avevano una traccia con licenza libera: la linea unisce itinerari Camptocamp vicini (`linee_c2c`) e la rete swisstopo, e può scostarsi dall'itinerario abituale.
 
