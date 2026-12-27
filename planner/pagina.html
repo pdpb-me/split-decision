@@ -216,7 +216,7 @@ input[type=search]{width:100%;font-size:1rem;min-height:44px}
 .pill{font-weight:600;font-size:.85rem;line-height:1.2;padding:4px 10px;border-radius:6px;background:var(--soft)}
 .pill.verde{background:var(--ok-soft);color:var(--ok)}.pill.giallo{background:var(--warn-soft);color:var(--warn)}.pill.rosso{background:var(--bad-soft);color:var(--bad)}
 .tags{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:.875rem;color:var(--muted)}
-.tag.nc{color:var(--ok)}.tag.ni{color:var(--bad)}
+.tag.nc{color:var(--ok)}.tag.ni{color:var(--bad)}.tag.nz{color:var(--warn)}
 .dgr{display:inline-flex;gap:2px}
 .dgr i{font-style:normal;font-size:.8rem;font-weight:600;width:23px;height:23px;border-radius:5px;display:grid;place-items:center;color:var(--d-ink)}
 .l1{background:var(--d1)}.l2{background:var(--d2)}.l3{background:var(--d3)}.l4{background:var(--d4);color:#fff !important}.l5{background:var(--d5);color:#fff !important}.l0{background:var(--soft)}
@@ -358,7 +358,7 @@ td.num{white-space:nowrap}
       <ul>
         <li><b>Verde, dentro i limiti:</b> nessun tratto, o al massimo 40 m, oltre il limite.</li>
         <li><b>Giallo, da valutare:</b> uno o più passaggi oltre il limite, da valutare sul posto o da aggirare. Con pericolo 3 basta un tratto di 40 m, o un pendio di 35° accanto alla traccia. La gita dice fin dove si resta dentro i limiti salendo.</li>
-        <li><b>Rosso, oltre i limiti:</b> pericolo 4 o 5, oppure tratti lunghi oltre il limite: più di 100 m con pericolo 3, più di 40 m a 40° o più nella zona critica con pericolo 2, oppure più di 200 m sotto pendii ripidi in zona critica con pericolo 3.</li>
+        <li><b>Rosso, oltre i limiti:</b> pericolo 4 o 5, oppure tratti lunghi oltre il limite: più di 100 m con pericolo 3, più di 40 m a 40° o più nella zona critica con pericolo 2, oppure più di 200 m sotto pendii ripidi in zona critica con pericolo 3. Con pericolo 3 è rossa anche la gita con più di 200 m di traccia accanto o sotto pendii di almeno 35°.</li>
         <li><b>Senza bollettino:</b> manca il grado di pericolo anche solo su un tratto, quindi non c'è voto.</li>
       </ul></div>
     <div class="card"><h3>La neve</h3>
@@ -369,6 +369,7 @@ td.num{white-space:nowrap}
       <ul>
         <li>si parte dal pericolo dell'ultimo bollettino;</li>
         <li>se fino a quel giorno sono previsti almeno 10 cm di neve nuova, o vento di almeno 50 km/h a 3000 m, si calcola con un grado di pericolo in più. Lo stesso se mancano le previsioni;</li>
+        <li>con almeno 30 cm di neve nuova, o almeno 20 cm con vento da 50 km/h, si calcola con almeno pericolo 3 su tutte le esposizioni e quote: è la "quantità critica di neve fresca" dell'opuscolo SLF "Attenzione valanghe!";</li>
         <li>con almeno 30 cm di neve nuova, o senza previsioni, nessuna gita è verde;</li>
         <li>è una regola prudente nostra, non una previsione valanghe: con molta neve il pericolo può salire di più.</li>
       </ul></div>
@@ -462,10 +463,11 @@ SITO.vai();
   const SPIEGA = {verde:'Niente di troppo ripido sulla traccia.', giallo:'Passaggi da guardare bene o da aggirare.',
     rosso:'Tratti lunghi troppo ripidi, o sotto pendii ripidi.', [SB]:'Manca il bollettino almeno su un tratto.'};
   const PEN = {verde:0, giallo:300, rosso:800};
-  const NEVE = ['confermata','stimata','improbabile'];
-  const NPEN = {confermata:0, stimata:250, improbabile:3000};
-  let st = {col:['verde','giallo','rosso',SB], neve:['confermata','stimata','improbabile'], area:'', auto:999, piatti:99999};
-  try { const s = JSON.parse(localStorage.getItem('split-decision-filtri')||'null'); if (s) st = Object.assign(st, s); } catch(e){}
+  const NEVE = ['confermata','stimata','senza dati','improbabile'];
+  const NPEN = {confermata:0, stimata:250, 'senza dati':400, improbabile:3000};
+  const NCLS = {confermata:'nc', stimata:'ns', 'senza dati':'nz', improbabile:'ni'};
+  let st = {col:['verde','giallo','rosso',SB], neve:NEVE.slice(), area:'', auto:999, piatti:99999, nv:2};
+  try { const s = JSON.parse(localStorage.getItem('split-decision-filtri')||'null'); if (s) { if (!s.nv && s.neve && s.neve.includes('stimata')) s.neve.push('senza dati'); s.nv = 2; st = Object.assign(st, s); } } catch(e){}
   let q = '';
   const norm = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const save = () => { try { localStorage.setItem('split-decision-filtri', JSON.stringify(st)); } catch(e){} };
@@ -489,7 +491,10 @@ SITO.vai();
   const CADE = GIORNI.map((d, i) => mediana(D.gite.map(g => caduta(g, i))));
   const sale = g => { const a = inArrivo(g); return !a || a.neve >= 10 || a.vento >= 50; };
   const tanta = g => { const a = inArrivo(g); return !a || a.neve >= 30; };   // con tanta neve nuova, o senza previsioni, niente verde, qualunque sia il terreno
-  const colore = g => !gi || g.colore === SB || !sale(g) ? g.colore : g.piu1 === 'verde' && tanta(g) ? 'giallo' : g.piu1;
+  // quantità critica di neve fresca (opuscolo SLF): da lì il pericolo è almeno 3, su tutte le esposizioni e quote
+  const critica = g => { const a = inArrivo(g); return !!a && g.neve3 && (a.neve >= 30 || (a.neve >= 20 && a.vento >= 50)); };
+  const prov = g => critica(g) ? g.neve3 : g.piu1;
+  const colore = g => !gi || g.colore === SB || !sale(g) ? g.colore : prov(g) === 'verde' && tanta(g) ? 'giallo' : prov(g);
   // la data la controlla il browser: l'avviso compare anche se il ricalcolo automatico si è fermato
   const oggi = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Rome'}).format(new Date());
   if (D.data < oggi) { $('vecchio').hidden = false; $('vecchio').textContent = `Dati non aggiornati: questi voti valgono per ${giorno}, non per oggi. Non usarli per scegliere una gita.`; }
@@ -499,7 +504,9 @@ SITO.vai();
   $('lede').textContent = `${D.gite.length} gite in giornata da Milano, confrontate tratto per tratto con il bollettino valanghe.`;
   $('rule-neve').innerHTML = [
     `<b>Confermata:</b> c'è una relazione degli ultimi ${R.giorni} giorni nella stessa valle e sulla stessa esposizione, con al massimo ${R.portage_max} m di dislivello senza neve.`,
-    `<b>Stimata:</b> nella valle non ci sono relazioni su quell'esposizione; la stima viene, nell'ordine, dalla neve al suolo misurata oggi dalle stazioni SLF vicine (solo in Svizzera), dalle relazioni entro ${R.stima_km} km su esposizioni simili, dal modello meteo.`,
+    `<b>Stimata:</b> nella valle non ci sono relazioni su quell'esposizione; la stima viene dalla neve al suolo misurata oggi dalle stazioni SLF vicine (solo in Svizzera) o dalle relazioni entro ${R.stima_km} km su esposizioni simili.`,
+    `<b>Senza dati:</b> né relazioni né stazioni vicine. Al più c'è l'altezza neve del modello meteo, che è grossolana: la neve va verificata prima di partire.`,
+    `<b>Un verde riguarda solo le pendenze:</b> se la neve non è confermata, la gita lo dice.`,
     `<b>Improbabile:</b> più di ${R.portage_max} m di dislivello senza neve dalla partenza.`,
     `<b>Prima scelta:</b> solo una gita con neve confermata e al massimo ${R.portage_ok} m a piedi. Le altre vanno prima verificate.`,
     `Relazioni lette: ${R.n} (${Object.entries(R.fonti || {}).map(([k, v]) => v + ' ' + k).join(', ')}), l'ultima del ${R.ultima ? R.ultima.slice(8) + '/' + R.ultima.slice(5, 7) : 'n.d.'}. Stazioni SLF lette: ${R.stazioni || 0}.`
@@ -591,7 +598,7 @@ SITO.vai();
     const N = g.neve;
     const TV = g.traversi;
     const ttag = TV && TV.classe !== 'pochi' ? `<span class="tag${TV.classe === 'lunghi' ? ' tl' : ''}" title="traversi: tratti di almeno 80 m con il pendio di lato di 20° o più; il più lungo è di ${TV.traverso_max_m} m, ${TV.aperto_m} m fuori dal bosco">traversi ${TV.classe} · ${km(TV.traversi_m)}</span>` : '';
-    const ntag = N ? `<span class="tag n${N.stato[0]}" title="stato della neve dalle relazioni recenti">neve ${N.stato}${N.stato === 'confermata' && N.senza_neve_m > 50 ? ' da ' + N.quota_neve + ' m' : ''}${N.stato === 'stimata' ? ', da verificare' : ''}</span>` : '';
+    const ntag = N ? `<span class="tag ${NCLS[N.stato] || ''}" title="stato della neve dalle relazioni recenti e dalle stazioni">neve ${N.stato}${N.stato === 'confermata' && N.senza_neve_m > 50 ? ' da ' + N.quota_neve + ' m' : ''}${N.stato === 'stimata' ? ', da verificare' : ''}</span>` : '';
     return {dtag, ttag, ntag};
   }
   const pericolo = g => `<span class="pill ${COL.includes(colore(g)) ? colore(g) : ''}${gi ? ' prov' : ''}">${NOME[colore(g)] || esc(colore(g))}</span>${g.grado_max && !gi ? dgr(g.grado_min, g.grado_max) : ''}`;
@@ -602,11 +609,13 @@ SITO.vai();
   }
   // il perché del voto; nei giorni senza bollettino dice da quale pericolo si parte
   function perche(g){
-    const base = g.dove ? g.dove.testo : g.motivo;
+    const N = g.neve;
+    const base = (g.dove ? g.dove.testo : g.motivo) + (colore(g) === 'verde' && N && N.stato !== 'confermata' ? ` Il verde riguarda solo le pendenze: la neve ${N.stato === 'stimata' ? 'è solo stimata' : N.stato === 'senza dati' ? 'non ha dati' : 'è improbabile'}.` : '');
     if (!gi || g.colore === SB) return base;
     const a = inArrivo(g), di = nomeGiorno(0, {weekday:'long'});
     if (!sale(g)) return `Con il pericolo di ${di}: ${base[0].toLowerCase() + base.slice(1)} Se sale di un grado: ${NOME[g.piu1].toLowerCase()}.`;
     const causa = !a ? 'Mancano le previsioni meteo' : [a.neve >= 10 ? `${a.neve} cm di neve` : '', a.vento >= 50 ? `vento fino a ${a.vento} km/h` : ''].filter(Boolean).join(' e ');
+    if (critica(g)) return `Previsti ${causa}: oltre la quantità critica di neve fresca. Calcolato con almeno pericolo 3 su tutte le esposizioni e quote, e mai verde. Con il pericolo di ${di} sarebbe ${NOME[g.colore].toLowerCase()}.`;
     return `${a ? 'Previsti ' + causa : causa}: calcolato con un grado di pericolo in più${!a ? ', e mai verde' : tanta(g) ? ', e mai verde con tanta neve nuova' : ''}. Con il pericolo di ${di} sarebbe ${NOME[g.colore].toLowerCase()}.`;
   }
   const auto = g => `${g.auto_stimata ? 'circa ' : ''}${ore(g.auto_min)}`;
@@ -841,7 +850,7 @@ SITO.vai();
     const nevi = D.gite.map(inArrivo).filter(Boolean).map(a => a.neve);
     const cm = mediana(nevi);
     const neve = cm == null ? ' Mancano le previsioni meteo: tutte le gite sono calcolate con un grado di pericolo in più e nessuna è verde.'
-      : cm >= 30 ? ' Con la neve prevista il pericolo può salire anche di più di un grado.' : cm >= 10 ? ' Con la neve prevista il pericolo può salire.' : ' È prevista poca neve nuova.';
+      : cm >= 30 ? ' Con la neve prevista il voto è calcolato con almeno pericolo 3 su tutte le esposizioni.' : cm >= 10 ? ' Con la neve prevista il pericolo può salire.' : ' È prevista poca neve nuova.';
     const T = {steady:'stabile', increasing:'in aumento', decreasing:'in calo', varia:'diversa da zona a zona'};
     const ten = gi === 1 ? D.fonti.filter(f => T[f.tendenza]).map(f => `${esc(f.nome.replace('AINEVA ', ''))} ${T[f.tendenza]}`).join(', ') : '';
     return `<p><b>Voto provvisorio.</b> Il bollettino di ${nomeGiorno(gi)} esce ${quando} verso le 17: allora ricontrolla.${neve}${ten ? ` Tendenza del pericolo secondo AINEVA: ${ten}.` : ''} <a href="#come-si-legge">Come si calcola</a></p>`;
