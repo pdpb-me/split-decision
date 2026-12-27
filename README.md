@@ -40,7 +40,7 @@ python3 -m http.server -d _site
 | Microregioni (`dati/eaws/`) | [EAWS](https://gitlab.com/eaws/eaws-regions) | CC0 |
 | Bollettini e stazioni svizzere | [SLF](https://www.slf.ch) | CC BY 4.0 |
 | Bollettini italiani | [AINEVA](https://bollettini.aineva.it) | CC BY 4.0 |
-| Relazioni recenti | uscite Camptocamp | CC BY-NC-ND 3.0; si citano titolo, data e quota neve con il link, niente è salvato qui |
+| Relazioni recenti | uscite Camptocamp | CC BY-NC-ND 3.0; si citano titolo, data e campi strutturati (quote, dislivello, esposizione, condizioni, valanghe) con il link, niente è salvato qui |
 | Modello neve, previsioni | [Open-Meteo](https://open-meteo.com) (ICON-D2 per la neve al suolo) | CC BY 4.0, uso non commerciale |
 | Rilievo delle mappe | [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) di Mapzen su AWS, da SRTM, GMTED2010 ed EU-DEM | con [citazione delle fonti](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) |
 | Mappa offline (`planner/prova-mappa/gita.mappa`) | ritaglio ricompresso di [TracciaBianca](https://github.com/tel-la/TracciaBianca), Andrea Tellatin; dati © swisstopo, © OpenStreetMap contributors | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), solo uso non commerciale |
