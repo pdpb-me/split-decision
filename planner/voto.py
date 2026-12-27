@@ -13,7 +13,8 @@ Regola (punto di partenza, da tarare). Per ogni punto della traccia (uno ogni 20
 Colore della gita:
   rosso   pericolo 4 su un tratto;
           con pericolo 3: più di 100 m di traccia oltre il limite, o più di 40 m oltre il limite di almeno 5°,
-          o più di 200 m di traccia sotto pendii ripidi nella zona critica;
+          o più di 200 m di traccia sotto pendii ripidi nella zona critica,
+          o più di 200 m di traccia "oltre" (vedi sotto), anche solo per i pendii accanto;
           con pericolo 1-2: più di 40 m di traccia "oltre" (vedi sotto)
   giallo  con pericolo 3: almeno 40 m oltre il limite, o più di 60 m sotto pendii ripidi in zona critica,
           o più di 150 m sotto pendii ripidi fuori zona critica;
@@ -41,7 +42,7 @@ REGOLE = {
     "limiti": {"1": {"critica": 40, "fuori": None}, "2": {"critica": 30, "fuori": 35}, "3": {"critica": 30, "fuori": 30}},
     "margine_forte": 5,
     "oltre": {"1": None, "2": 40, "3": 35},   # metodo di riduzione, nella zona critica
-    "rosso": {"p3_oltre_m": 100, "p3_forte_m": 40, "p3_sopra_critica_m": 200, "p12_oltre_m": 40},
+    "rosso": {"p3_oltre_m": 100, "p3_forte_m": 40, "p3_sopra_critica_m": 200, "p3_metodo_m": 200, "p12_oltre_m": 40},
     "giallo": {"p3_oltre_m": 20, "p3_sopra_critica_m": 60, "sopra_attenzione_m": 150,
                "p12_oltre_critica_m": 40, "p12_oltre_fuori_m": 100, "p12_forte_m": 20},
     "celle_min_sopra": 3,
@@ -228,7 +229,7 @@ def valuta(t, reg, boll, R=REGOLE):
     elif quattro:
         colore = "rosso"
     elif (V3 > R["rosso"]["p3_oltre_m"] or Vs3 > R["rosso"]["p3_forte_m"] or Uc > R["rosso"]["p3_sopra_critica_m"]
-          or O12 > R["rosso"]["p12_oltre_m"]):
+          or O3 > R["rosso"]["p3_metodo_m"] or O12 > R["rosso"]["p12_oltre_m"]):
         colore = "rosso"
     elif len(noti) < n:
         colore = "senza bollettino"
@@ -267,7 +268,9 @@ def valuta(t, reg, boll, R=REGOLE):
             f"{s['lungo_m']} m fino a {s['pend']}° a {qt(s['quota'])} {s['esp']}"
             + (f" in zona {', '.join(eaws.PROB_IT[p] for p in s['problemi'])}" if s["problemi"] else "") for s in big))
     elif noti and not quattro:
-        frasi.append("Nessun tratto oltre il limite di pendenza")
+        frasi.append("La traccia resta sotto il limite di pendenza" if O12 or O3 else "Nessun tratto oltre il limite di pendenza")
+    if O3 and not quattro:
+        frasi.append(f"{O3} m di traccia con pendii di almeno {R['oltre']['3']}° sulla traccia, accanto o sopra, con pericolo 3: oltre i limiti del metodo di riduzione")
     if Uc:
         frasi.append(f"{Uc} m di traccia sotto pendii ripidi nella zona critica")
     if Ua:
@@ -302,6 +305,18 @@ def alza(b):
     return c
 
 
+def nevicata(b):
+    """lo stesso bollettino dopo una grande nevicata: un grado in più e almeno pericolo 3 a tutte le quote, con neve fresca
+    su tutte le esposizioni. È la "quantità critica di neve fresca" dell'opuscolo SLF "Attenzione valanghe!"."""
+    c = alza(b)
+    su = lambda g: max(3, g) if g else g
+    c.gradi = [{**x, "g": su(x["g"])} for x in c.gradi]
+    c.problemi = [{**p, "g": su(p["g"])} for p in c.problemi] + [
+        {"tipo": "new_snow", "asp": [], "lo": None, "hi": None, "quando": "all_day", "g": None, "freq": None, "stab": None, "taglia": None}]
+    c.max = max(3, c.max)
+    return c
+
+
 def tendenza(regione, boll):
     """tendenza ufficiale per il giorno dopo ("steady", "increasing", "decreasing"), se è una sola per la regione. SLF la scrive solo a parole."""
     T = {t.get("tendencyType") for k, b in boll.items() if eaws.regione_di(k) == regione for t in b.raw.get("tendency") or []}
@@ -323,10 +338,12 @@ def calcola(data, boll, manca, relazioni, stazioni, avvisi):
     if not previsioni:
         avvisi = avvisi + ["Previsioni meteo non disponibili."]
     piu1 = {k: alza(b) for k, b in boll.items()}
+    neve3 = {k: nevicata(b) for k, b in boll.items()}
     out = []
     for i, (g, t) in enumerate(zip(cat, T)):
         v = valuta(t, t["reg"], boll)
         v["piu1"] = valuta(t, t["reg"], piu1)["colore"]
+        v["neve3"] = valuta(t, t["reg"], neve3)["colore"]   # dopo una grande nevicata
         v["cella"], v["pts"] = meteo.cella(*t["pts"][0]), t["pts"]
         v["neve"] = neve.stato(t, rels, data, eaws.microregione(*t["pts"][len(t["pts"]) // 2]), (mod[i], mod[len(T) + i]), staz)
         bosco = [b for b in t.get("b", []) if b is not None]

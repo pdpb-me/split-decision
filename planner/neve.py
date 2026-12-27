@@ -240,7 +240,7 @@ def stato(t, rels, giorno, micro=None, mod=None, staz=None):
         return {**base, "stato": st, "quota_neve": qn, "senza_neve_m": p, "prima_scelta": False, "giudizio": None, "motivo": mot,
                 "relazioni": vicine or mostra(sim)}
     mot = f"Nessuna relazione degli ultimi {GIORNI} giorni entro {STIMA_KM} km su esposizioni simili ({esp_txt})"
-    st = "stimata"
+    st = "senza dati"   # né relazioni né stazioni: il modello meteo da solo non basta per una stima
     if mod and mod[0] is not None and mod[1] is not None:
         mot += f". Il modello meteo ICON-D2 dà circa {mod[0]} cm alla partenza e {mod[1]} cm a metà gita: indicazione grossolana, da verificare."
         if mod[0] < 5 and mod[1] < 15:
