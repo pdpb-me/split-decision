@@ -75,7 +75,7 @@ def pagina(V):
     shutil.rmtree(SITO, ignore_errors=True)
     SITO.mkdir()
     shutil.copy(RADICE / "planner" / "pagina.html", SITO / "index.html")
-    for d in ("font", "leaflet", "mappe"):
+    for d in ("font", "leaflet", "mappe", "prova-mappa"):
         shutil.copytree(RADICE / "planner" / d, SITO / d)
     (SITO / "dati.json").write_text(json.dumps(dati, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
