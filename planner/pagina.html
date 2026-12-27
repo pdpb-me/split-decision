@@ -144,8 +144,17 @@ input[type=search]{width:100%;font-size:1rem;min-height:44px}
 #mappa{position:absolute;inset:0;border:0;border-radius:0}
 #f-strato{position:absolute;z-index:1000;top:12px;right:12px;background:var(--bg);box-shadow:0 1px 6px rgba(0,0,0,.25)}
 #f-strato button[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
+#b-filtri{position:absolute;z-index:1000;top:66px;right:12px;min-height:42px;border:0;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+#b-filtri[aria-expanded="true"]{background:var(--ink);color:var(--bg)}
+.chiudi{display:none}
+/* i filtri aperti dalla mappa: riquadro accanto al pulsante, dal basso su schermi stretti */
+.con-mappa.filtri .bar{position:fixed;z-index:20;top:178px;right:12px;width:320px;max-height:calc(100vh - 190px);overflow-y:auto;background:var(--bg);border-radius:10px;box-shadow:0 4px 24px rgba(0,0,0,.35);padding:16px}
+.con-mappa.filtri .altri summary{display:none}
+.con-mappa.filtri .chiudi{display:block;position:sticky;bottom:0;background:var(--ink);color:var(--bg)}
 .chiave{position:absolute;z-index:1000;left:12px;bottom:12px;max-width:min(330px,calc(100% - 24px));background:var(--bg);border-radius:8px;box-shadow:0 1px 6px rgba(0,0,0,.25);padding:9px 12px;font-size:.85rem;display:grid;gap:5px}
 .chiave div{display:flex;flex-wrap:wrap;gap:4px 14px}
+.chiave button{appearance:none;font:inherit;color:inherit;background:none;border:0;padding:5px 0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chiave button[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
 .chiave div span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .chiave .scala{gap:0}.chiave .scala span{flex:1;justify-content:center;padding:2px 7px}
 #breve{display:none}
@@ -160,19 +169,21 @@ input[type=search]{width:100%;font-size:1rem;min-height:44px}
   .con-mappa .voto{padding:9px 10px;gap:0 7px;font-size:.92rem}
   .con-mappa .giorni{flex-wrap:wrap}.con-mappa .giorni button{min-width:112px;flex:1 1 30%;padding:6px 12px}
   .con-mappa .gite{grid-template-columns:minmax(0,1fr);gap:18px}
-  .con-mappa .bar{position:static;max-height:none;overflow:visible;padding:0}
-  .con-mappa .altri summary{display:flex}.con-mappa .altri .campi{padding-top:10px}
+  .con-mappa:not(.filtri) .bar{position:static;max-height:none;overflow:visible;padding:0}
+  .con-mappa:not(.filtri) .altri summary{display:flex}.con-mappa:not(.filtri) .altri .campi{padding-top:10px}
   .con-mappa .row:hover{background:var(--soft);box-shadow:-12px 0 0 var(--soft),12px 0 0 var(--soft)}
   body:has(#v-gite.con-mappa:not([hidden])) .sito .wrap{max-width:none;padding-inline:28px}
 }
 @media (max-width:999px){
   #v-gite.con-mappa{display:flex;flex-direction:column;height:calc(100vh - var(--sopra,57px));height:calc(100dvh - var(--sopra,57px));min-height:480px;padding:10px 0 0}
   .con-mappa > .wrap{flex:none;gap:8px;padding-bottom:10px}
-  .con-mappa :is(.testata,#nevicata,#provvisorio,.voti,#alert,.gite){display:none}
+  .con-mappa :is(.testata,#nevicata,#provvisorio,.voti,#alert),.con-mappa .gite{display:none}
   .con-mappa #breve{display:block;font-size:.85rem;line-height:1.4;color:var(--muted)}
   .con-mappa .giorni button{padding:5px 12px;min-width:104px}
   .con-mappa .quadro{flex:1}
   .con-mappa .chiave{bottom:72px}
+  .con-mappa.filtri .gite{display:block}.con-mappa.filtri .risultati{display:none}
+  .con-mappa.filtri .bar{top:auto;right:0;bottom:0;left:0;width:auto;max-height:78vh;border-radius:14px 14px 0 0;padding:18px 20px 20px}
 }
 @media (max-width:999px) and (max-height:720px){.chiave > .muted{display:none}}
 /* cartellini delle gite sulla mappa */
@@ -297,6 +308,7 @@ td.num{white-space:nowrap}
             <select id="f-piatti" aria-describedby="a-piatti"><option value="99999">vanno bene tutti</option><option value="2000">al massimo 2 km</option><option value="1000">al massimo 1 km</option><option value="500">al massimo 500 m</option></select>
             <span class="aiuto" id="a-piatti">Tratti quasi in piano o in risalita, da spingere con la tavola.</span></div>
         </div></details>
+        <button type="button" class="btn chiudi" id="chiudi-filtri">Chiudi</button>
       </section>
       <section class="risultati" aria-label="Elenco delle gite">
         <div class="sopra"><div class="count" id="count" aria-live="polite"></div></div>
@@ -308,6 +320,7 @@ td.num{white-space:nowrap}
 <section class="quadro" id="quadro" aria-label="Mappa delle gite" hidden>
   <div class="mappa" id="mappa"></div>
   <div class="seg" id="f-strato" role="group" aria-label="Cosa mostra la mappa"><button type="button" data-s="voto">Voto</button><button type="button" data-s="neve">Neve in arrivo</button></div>
+  <button type="button" class="btn" id="b-filtri" aria-expanded="false">Filtri</button>
   <div class="chiave" id="chiave"></div>
 </section>
 </div>
@@ -740,10 +753,10 @@ SITO.vai();
   }
   function mappaTutte(){
     document.querySelectorAll('#f-strato button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === tinta));
-    const tot = c => mostrate.filter(g => colore(g) === c).length;
+    const tot = c => st.col.includes(c) ? mostrate.filter(g => colore(g) === c).length : '';
     $('chiave').innerHTML = tinta === 'neve'
       ? `<b>Neve nuova prevista, in cm</b><span class="muted">Sulle cime, da ${nomeGiorno(0, {weekday:'long'})} sera a ${nomeGiorno(finoA())}.${gi ? '' : ' Scegli un giorno per fermarti prima.'}</span><div class="scala num">${SCALA.map((x, i) => `<span class="n${i}">${x[1]}</span>`).join('')}</div>`
-      : `<div>${COL.map(c => `<span><i class="dot ${c}"></i>${NOME[c]} <span class="num muted">${tot(c)}</span></span>`).join('')}</div>`;
+      : `<div>${COL.map(c => `<button type="button" data-c="${c}" aria-pressed="${st.col.includes(c)}" title="Mostra o nascondi"><i class="dot ${c}"></i>${NOME[c]} <span class="num muted">${tot(c)}</span></button>`).join('')}</div>`;
     conLeaflet().then(() => {
       if ($('quadro').hidden || !$('mappa').clientWidth) return;
       // quanto spazio prendono la barra e gli avvisi sopra la vista: la mappa riempie il resto
@@ -829,16 +842,25 @@ SITO.vai();
     $('altre').hidden = !resto;
     $('altre').textContent = `Mostra altre ${Math.min(PASSO, resto)} (ne restano ${resto})`;
     const attivi = (NEVE.every(c => st.neve.includes(c)) ? 0 : 1) + (st.area ? 1 : 0) + (st.auto < 999 ? 1 : 0) + (st.piatti < 99999 ? 1 : 0);
+    const tutti = attivi + (COL.every(c => st.col.includes(c)) ? 0 : 1);
+    $('b-filtri').textContent = 'Filtri' + (parole.length ? ': ricerca' : tutti ? ` (${tutti})` : '');
+    $('chiudi-filtri').textContent = L.length === 1 ? 'Mostra 1 gita' : `Mostra ${L.length} gite`;
     $('altri-t').textContent = 'Altri filtri: neve, zona, auto, piatti' + (attivi ? ` (${attivi} ${attivi === 1 ? 'attivo' : 'attivi'})` : '');
   }
   const filtra = () => { mostra = PASSO; save(); render(); };
   $('altre').addEventListener('click', () => {
     const i = mostra; mostra += PASSO; render();
     const a = $('list').querySelectorAll('.row .name a')[i]; if (a) a.focus({preventScroll:true}); });
-  const largo = matchMedia('(min-width:900px)'), apri = () => { $('altri').open = largo.matches && vista === 'elenco'; };
+  const largo = matchMedia('(min-width:900px)'), apri = () => { $('altri').open = $('v-gite').classList.contains('filtri') || largo.matches && vista === 'elenco'; };
+  const filtriMappa = si => { $('v-gite').classList.toggle('filtri', si); $('b-filtri').setAttribute('aria-expanded', si); apri(); if (!si && vista === 'mappa') $('b-filtri').focus({preventScroll:true}); };
+  $('b-filtri').addEventListener('click', () => filtriMappa(!$('v-gite').classList.contains('filtri')));
+  $('chiudi-filtri').addEventListener('click', () => filtriMappa(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && $('v-gite').classList.contains('filtri')) filtriMappa(false); });
+  $('mappa').addEventListener('pointerdown', () => { if ($('v-gite').classList.contains('filtri')) filtriMappa(false); });
   largo.addEventListener('change', apri); apri();
-  $('f-col').addEventListener('click', e => { const b = e.target.closest('.voto'); if (!b) return;
-    st.col = st.col.includes(b.dataset.c) ? st.col.filter(c => c !== b.dataset.c) : st.col.concat(b.dataset.c); filtra(); });
+  const cambiaVoto = e => { const b = e.target.closest('button'); if (!b) return;
+    st.col = st.col.includes(b.dataset.c) ? st.col.filter(c => c !== b.dataset.c) : st.col.concat(b.dataset.c); filtra(); };
+  $('f-col').addEventListener('click', cambiaVoto); $('chiave').addEventListener('click', cambiaVoto);
   $('f-neve').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return;
     st.neve = st.neve.includes(b.dataset.c) ? st.neve.filter(c => c !== b.dataset.c) : st.neve.concat(b.dataset.c); filtra(); });
   $('f-cerca').addEventListener('input', e => { q = e.target.value; mostra = PASSO; render(); });
@@ -848,7 +870,7 @@ SITO.vai();
   $('f-piatti').addEventListener('change', e => { st.piatti = Number(e.target.value); filtra(); });
   $('f-vista').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mostraVista(b.dataset.v); });
   const mostraVista = v => { if (v === vista) return;
-    if (vista === 'elenco') { posto = scrollY; } vista = v; apri(); render(); scrollTo(0, v === 'elenco' && !doppio.matches ? posto : 0); };
+    if (vista === 'elenco') { posto = scrollY; } vista = v; filtriMappa(false); render(); scrollTo(0, v === 'elenco' && !doppio.matches ? posto : 0); };
   let posto = 0;
   $('f-strato').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tinta = b.dataset.s; mostraNeve(); mappaTutte(); });
   $('nevicata').addEventListener('click', e => { if (!e.target.closest('button')) return; tinta = 'neve'; if (vista === 'mappa') { mostraNeve(); mappaTutte(); } else mostraVista('mappa'); });
