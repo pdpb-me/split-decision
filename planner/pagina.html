@@ -5,208 +5,450 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Split Decision: voto valanghe per gita</title>
 <meta name="description" content="Gite scialpinistiche in giornata da Milano con un voto verde, giallo o rosso: il bollettino valanghe del giorno incrociato con pendenza, esposizione e quota di ogni tratto della traccia.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-5 0 26 26'%3E%3Cpath d='M7 0v26a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z' fill='%23b04a22'/%3E%3Cpath d='M9 0v26a7 7 0 0 0 7-7V7a7 7 0 0 0-7-7z' fill='%23ffcc00'/%3E%3C/svg%3E">
 <style>
-@font-face{font-family:"Barlow Condensed";font-weight:500;font-display:swap;src:url(font/barlow-condensed-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(font/barlow-condensed-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(font/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Sans";font-weight:500;font-display:swap;src:url(font/ibm-plex-sans-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url(font/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url(font/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url(font/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
-/* Layout: intestazione con data e bollettini, barra dei filtri, elenco di gite a righe con striscia di colore, dettaglio apribile con profilo; in fondo regola e limiti */
+/* Struttura: barra in alto con le voci del sito; una vista alla volta (gite, scheda di una gita, come si legge, fonti), scelta dall'indirizzo dopo il # */
+/* Colori: fondo neutro; mattone (--accent) per link e pulsanti, giallo (--giallo) solo per la voce attiva e il marchio. Verde, giallo e rosso del voto hanno colori propri, per non confonderli con gli accenti */
 :root{
-  --bg:#f3f6f7; --surface:#ffffff; --ink:#14222c; --muted:#5a6a74; --line:#d6dee3; --soft:#e8eef1;
-  --accent:#1c5b86; --accent-ink:#ffffff; --accent-soft:#dbe8f1;
-  --ok:#2c7a4b; --ok-soft:#dcefe3; --warn:#9a6b00; --warn-soft:#f6ebc8; --bad:#a83a2e; --bad-soft:#f5dcd8;
-  --d1:#ccff66; --d2:#ffff00; --d3:#ff9900; --d4:#ff0000; --d5:#660000; --d-ink:#14222c;
-  --p-ok:#7f95a1; --p-over:#d99a00; --p-strong:#c8372d; --p-four:#86398a;
-  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --bg:#ffffff; --ink:#161616; --muted:#666461; --line:#e4e2df; --soft:#f5f4f2;
+  --accent:#b04a22; --giallo:#ffcc00;
+  --ok:#23734a; --ok-soft:#e3f2e9; --warn:#8a6100; --warn-soft:#fbf0cf; --bad:#b3173a; --bad-soft:#fbe4e9;
+  --d1:#ccff66; --d2:#ffff00; --d3:#ff9900; --d4:#ff0000; --d5:#660000; --d-ink:#161616;
+  --neve:#1f5f9e; --neve-soft:#e7f0f8;
+  --p-ok:#9b9894; --p-over:#dc9c00; --p-strong:#c8173f; --p-four:#86398a;
   --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0f171d; --surface:#16222a; --ink:#e6edf1; --muted:#9aabb5; --line:#2a3a44; --soft:#1c2a33;
-  --accent:#7db7de; --accent-ink:#0f171d; --accent-soft:#1d3546;
-  --ok:#6cc792; --ok-soft:#173326; --warn:#e3bd5a; --warn-soft:#3a3016; --bad:#ec8a7d; --bad-soft:#3d1f1b;
-  --d-ink:#14222c; --p-ok:#6f8693; --p-over:#e8c552; --p-strong:#e2584d; --p-four:#b56bb8; color-scheme:dark}}
+  --bg:#141413; --ink:#f0eeeb; --muted:#a3a09b; --line:#33312f; --soft:#211f1e; --accent:#e98455;
+  --ok:#6fcb98; --ok-soft:#17301f; --warn:#e6bd55; --warn-soft:#352b10; --bad:#ff8099; --bad-soft:#3d1620; --neve:#8fc1ee; --neve-soft:#16283a;
+  --p-ok:#7d7a76; --p-over:#e8b93a; --p-strong:#ff5577; --p-four:#b56bb8; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0f171d; --surface:#16222a; --ink:#e6edf1; --muted:#9aabb5; --line:#2a3a44; --soft:#1c2a33;
-  --accent:#7db7de; --accent-ink:#0f171d; --accent-soft:#1d3546;
-  --ok:#6cc792; --ok-soft:#173326; --warn:#e3bd5a; --warn-soft:#3a3016; --bad:#ec8a7d; --bad-soft:#3d1f1b;
-  --d-ink:#14222c; --p-ok:#6f8693; --p-over:#e8c552; --p-strong:#e2584d; --p-four:#b56bb8; color-scheme:dark}
+  --bg:#141413; --ink:#f0eeeb; --muted:#a3a09b; --line:#33312f; --soft:#211f1e; --accent:#e98455;
+  --ok:#6fcb98; --ok-soft:#17301f; --warn:#e6bd55; --warn-soft:#352b10; --bad:#ff8099; --bad-soft:#3d1620; --neve:#8fc1ee; --neve-soft:#16283a;
+  --p-ok:#7d7a76; --p-over:#e8b93a; --p-strong:#ff5577; --p-four:#b56bb8; color-scheme:dark}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body)}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px;display:grid;gap:36px}
-a{color:var(--accent)}
-a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-h1,h2,h3{font-family:var(--f-display);font-weight:600;letter-spacing:.01em;line-height:1.1;margin:0;text-wrap:balance}
-h1{font-size:clamp(2.2rem,6vw,3.4rem);text-transform:uppercase}
-h2{font-size:1.6rem;text-transform:uppercase}
-h3{font-size:1.25rem}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:68px}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body)}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:20px;width:100%}
+[hidden]{display:none !important}
+h1,h2,h3{font-weight:600;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.1;letter-spacing:-.025em}
+h1:focus{outline:none}
+h2{font-size:1.2rem;letter-spacing:-.01em}
+h3{font-size:1.1rem;letter-spacing:-.01em}
 p{margin:0}
-.eyebrow,.lbl{font-family:var(--f-display);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:.82rem;color:var(--muted)}
-.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-.muted{color:var(--muted)}
-header{display:grid;gap:12px}
-.lede{max-width:68ch;font-size:1.05rem}
-.facts{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.9rem;color:var(--muted)}
-.facts b{color:var(--ink);font-weight:600}
-.alert{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;max-width:80ch;font-size:.95rem}
-.alert.stop{border-left-color:var(--bad);background:var(--bad-soft);font-weight:500}
-.alert p + p{margin-top:6px}
+a{color:inherit;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:var(--accent)}
+:is(a,button,select,input,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 section{display:grid;gap:14px}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.lbl{font-weight:500;font-size:.875rem;color:var(--muted)}
+/* barra del sito */
+.salta{position:absolute;left:-9999px}.salta:focus{left:8px;top:8px;z-index:20;background:var(--bg);padding:8px 12px}
+.sito{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.sito .wrap{display:flex;align-items:stretch;gap:4px 28px}
+.marca{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:600;font-size:1.05rem;letter-spacing:-.01em;white-space:nowrap}
+.marca:hover{color:inherit}
+.marca svg{width:16px;height:26px;flex:none}
+.voci{display:flex;gap:24px;margin-left:auto}
+.voci a{display:flex;align-items:center;min-height:56px;color:var(--muted);text-decoration:none;font-weight:500;border-block:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.voci a:hover{color:var(--ink)}
+.voci a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--giallo)}
+/* viste */
+.vista{padding-block:clamp(24px,4vw,44px) 64px}
+.vista > .wrap{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.testata{display:grid;gap:8px}
+.testata p,.facts{color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:.95rem}
+.facts b{color:var(--ink);font-weight:500}
+.alert{background:var(--soft);border-radius:8px;padding:12px 16px;font-size:.95rem}
+.alert.stop{background:var(--bad);color:var(--bg);border-radius:0;font-weight:500;padding-inline:max(20px,calc((100vw - 1080px)/2 + 20px))}
+.pie{margin-top:auto;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.pie .wrap{padding-block:20px 32px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
 /* filtri */
-.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
-.field{display:grid;gap:4px;min-width:0}
+.gite{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
+.bar{grid-template-columns:minmax(0,1fr);gap:18px}
+.altri summary{min-height:36px;display:flex;align-items:center;gap:8px}
+.altri summary::after{content:"+";color:var(--accent);font-size:1.2rem;line-height:1}.altri[open] summary::after{content:"−"}
+.altri .campi{display:grid;gap:18px;padding-top:10px}
+.risultati{grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:900px){
+  .gite{grid-template-columns:250px minmax(0,1fr);gap:56px}
+  .bar{position:sticky;top:80px;max-height:calc(100vh - 96px);overflow-y:auto;padding:3px}
+  .altri summary{display:none}.altri .campi{padding-top:0}
+}
+@media (max-width:899px){.altri .campi{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+.field{display:grid;gap:6px;min-width:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{appearance:none;font:inherit;font-size:.9rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
-.chip:hover{border-color:var(--accent)}
-.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
-.chip .dot{width:10px;height:10px;border-radius:50%}
-.dot.verde{background:var(--ok)}.dot.giallo{background:var(--p-over)}.dot.rosso{background:var(--bad)}.dot.senza{background:var(--line)}
-select,input[type=search]{font:inherit;font-size:.92rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 8px;max-width:100%}
-.field.cerca{flex:1 1 100%}
-.field.cerca input{width:100%;box-sizing:border-box;padding:8px 10px;font-size:1rem}
-input[type=search]:focus{outline:2px solid var(--accent);outline-offset:1px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.seg button{appearance:none;font:inherit;font-size:.9rem;color:var(--ink);background:var(--surface);border:0;padding:5px 12px;cursor:pointer}
-.seg button + button{border-left:1px solid var(--line)}
-.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.chip,.seg button,.btn,select,input[type=search]{appearance:none;font:inherit;font-size:.92rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:6px 12px}
+.chip,.seg button,.btn{cursor:pointer}
+.chip{display:inline-flex;gap:8px;align-items:center;color:var(--muted)}
+.chip:hover,.btn:hover,select:hover,input[type=search]:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--soft);border-color:var(--soft);color:var(--ink);font-weight:500}
+.chip[aria-pressed="false"] .dot{opacity:.35}
+.chip .num{color:var(--muted);font-weight:400}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--line)}
+.dot.verde{background:var(--ok)}.dot.giallo{background:var(--p-over)}.dot.rosso{background:var(--bad)}
+select{width:100%;padding-right:32px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23888' stroke-width='1.6'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center}
+input[type=search]{width:100%;font-size:1rem;min-height:44px}
+.seg{display:inline-flex;background:var(--soft);border-radius:8px;padding:3px}
+.seg button{border:0;background:none;color:var(--muted);min-height:36px;padding:4px 16px;border-radius:6px;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--bg);color:var(--ink);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.btn{font-weight:500;min-height:44px;padding-inline:18px}
 .count{font-size:.9rem;color:var(--muted)}
+.sopra{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.sopra .count{flex:1 1 280px}
+/* titolo e scelta tra elenco e mappa; su schermi stretti la scelta sta sempre in basso, a portata di pollice */
+.capo{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start;justify-content:space-between}
+.capo .testata{flex:1 1 300px}
+@media (max-width:999px){
+  #f-vista{position:fixed;z-index:9;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+  #f-vista button{color:var(--bg);border-radius:999px;min-height:42px;padding-inline:20px}
+  #f-vista button[aria-pressed="true"]{background:var(--bg);color:var(--ink)}
+  #v-gite{padding-bottom:96px}
+}
+.aiuto{font-size:.85rem;color:var(--muted)}
+/* scelta del giorno */
+.giorni{display:flex;gap:8px;overflow-x:auto;padding:3px;margin:0 -3px;scrollbar-width:thin}
+.giorni button{appearance:none;font:inherit;text-align:left;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-width:116px;flex:1 0 auto;cursor:pointer;display:grid;gap:1px;align-content:start}
+.giorni b{font-weight:600}.giorni span{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.giorni .cade{color:var(--neve);font-weight:500}
+.giorni button:hover{border-color:var(--ink)}
+.giorni button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 -4px 0 var(--giallo)}
+/* nevicata in arrivo */
+.nevicata{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;background:var(--neve-soft);border-radius:8px;padding:12px 16px;font-size:.95rem}
+.nevicata p{flex:1 1 320px}
+.nevicata b{color:var(--neve)}
+.nevicata .btn{min-height:40px;background:none;border-color:currentColor;color:var(--neve)}
+/* cosa dice il voto: spiegazione e filtro insieme */
+.voti{display:grid;gap:12px}
+.voti > p{max-width:75ch}
+.voti .tre{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}
+.voto{appearance:none;font:inherit;text-align:left;color:var(--ink);border:1px solid transparent;border-radius:10px;padding:12px 14px;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 10px;align-items:baseline;background:var(--soft)}
+.voto .dot{align-self:center}
+.voto b{font-weight:600}.voto small{grid-column:2/4;font-size:.875rem;color:var(--muted)}
+.voto.verde{background:var(--ok-soft)}.voto.giallo{background:var(--warn-soft)}.voto.rosso{background:var(--bad-soft)}
+.voto:hover{border-color:currentColor}
+.voto[aria-pressed="false"]{background:none;border-color:var(--line)}
+.voto[aria-pressed="false"] :is(b,.num,.dot){opacity:.45}
+.pill.prov{background:none;border:1px dashed currentColor;padding-block:3px}
+/* mappe */
+.mappa{border:1px solid var(--line);border-radius:10px;background:var(--soft);isolation:isolate;font:inherit}
+#mappa-gita{height:400px}   /* poi l'altezza segue le proporzioni dell'immagine */
+/* mappa di tutte le gite: accanto all'elenco su schermi larghi, a tutto schermo su quelli stretti */
+.quadro{position:relative;isolation:isolate;background:var(--soft)}
+#mappa{position:absolute;inset:0;border:0;border-radius:0}
+#f-strato{position:absolute;z-index:1000;top:12px;right:12px;background:var(--bg);box-shadow:0 1px 6px rgba(0,0,0,.25)}
+#f-strato button[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
+#b-filtri{position:absolute;z-index:1000;top:66px;right:12px;min-height:42px;border:0;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+#b-filtri[aria-expanded="true"]{background:var(--ink);color:var(--bg)}
+.chiudi{display:none}
+/* i filtri aperti dalla mappa: riquadro accanto al pulsante, dal basso su schermi stretti */
+.con-mappa.filtri .bar{position:fixed;z-index:20;top:178px;right:12px;width:320px;max-height:calc(100vh - 190px);overflow-y:auto;background:var(--bg);border-radius:10px;box-shadow:0 4px 24px rgba(0,0,0,.35);padding:16px}
+.con-mappa.filtri .altri summary{display:none}
+.con-mappa.filtri .chiudi{display:block;position:sticky;bottom:0;background:var(--ink);color:var(--bg)}
+.chiave{position:absolute;z-index:1000;left:12px;bottom:12px;max-width:min(330px,calc(100% - 24px));background:var(--bg);border-radius:8px;box-shadow:0 1px 6px rgba(0,0,0,.25);padding:9px 12px;font-size:.85rem;display:grid;gap:5px}
+.chiave div{display:flex;flex-wrap:wrap;gap:4px 14px}
+.chiave button{appearance:none;font:inherit;color:inherit;background:none;border:0;padding:5px 0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chiave button[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+.chiave div span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chiave .scala{gap:0}.chiave .scala span{flex:1;justify-content:center;padding:2px 7px}
+#breve{display:none}
+@media (min-width:1000px){
+  #v-gite.con-mappa{display:grid;grid-template-columns:minmax(430px,36%) minmax(0,1fr);padding-block:0;align-items:start}
+  .con-mappa .quadro{position:sticky;top:57px;height:calc(100vh - var(--sopra,57px))}
+  .con-mappa > .wrap{max-width:none;padding:26px 28px 64px;gap:18px}
+  .con-mappa h1{font-size:1.75rem}
+  .con-mappa .nevicata .btn{min-height:0;padding:0;border:0;text-decoration:underline;text-underline-offset:3px}
+  .con-mappa #lede,.con-mappa .voto small{display:none}
+  .con-mappa .voti .tre{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+  .con-mappa .voto{padding:9px 10px;gap:0 7px;font-size:.92rem}
+  .con-mappa .giorni{flex-wrap:wrap}.con-mappa .giorni button{min-width:112px;flex:1 1 30%;padding:6px 12px}
+  .con-mappa .gite{grid-template-columns:minmax(0,1fr);gap:18px}
+  .con-mappa:not(.filtri) .bar{position:static;max-height:none;overflow:visible;padding:0}
+  .con-mappa:not(.filtri) .altri summary{display:flex}.con-mappa:not(.filtri) .altri .campi{padding-top:10px}
+  .con-mappa .row:hover{background:var(--soft);box-shadow:-12px 0 0 var(--soft),12px 0 0 var(--soft)}
+  body:has(#v-gite.con-mappa:not([hidden])) .sito .wrap{max-width:none;padding-inline:28px}
+}
+@media (max-width:999px){
+  #v-gite.con-mappa{display:flex;flex-direction:column;height:calc(100vh - var(--sopra,57px));height:calc(100dvh - var(--sopra,57px));min-height:480px;padding:10px 0 0}
+  .con-mappa > .wrap{flex:none;gap:8px;padding-bottom:10px}
+  .con-mappa :is(.testata,#nevicata,#provvisorio,.voti,#alert),.con-mappa .gite{display:none}
+  .con-mappa #breve{display:block;font-size:.85rem;line-height:1.4;color:var(--muted)}
+  .con-mappa .giorni button{padding:5px 12px;min-width:104px}
+  .con-mappa .quadro{flex:1}
+  .con-mappa .chiave{bottom:72px}
+  .con-mappa.filtri .gite{display:block}.con-mappa.filtri .risultati{display:none}
+  .con-mappa.filtri .bar{top:auto;right:0;bottom:0;left:0;width:auto;max-height:78vh;border-radius:14px 14px 0 0;padding:18px 20px 20px}
+}
+@media (max-width:999px) and (max-height:720px){.chiave > .muted{display:none}}
+/* cartellini delle gite sulla mappa */
+.cart{position:absolute;transform:translate(-50%,calc(-100% - 6px));white-space:nowrap;font:600 .8rem/1 var(--f-body);padding:5px 8px;border-radius:6px;color:#fff;background:#8a8783;box-shadow:0 1px 3px rgba(0,0,0,.4);cursor:pointer}
+.cart::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:inherit}
+.cart.verde{background:#23734a;border-color:#23734a}.cart.giallo{background:#f2b90d;border-color:#f2b90d;color:#161616}.cart.rosso{background:#c8173f;border-color:#c8173f}
+.n0{background:#fff;border-color:#fff;color:#161616}.n1{background:#d3e5f4;border-color:#d3e5f4;color:#161616}.n2{background:#9ec8e8;border-color:#9ec8e8;color:#161616}.n3{background:#5a9bd3;border-color:#5a9bd3;color:#161616}.n4{background:#2a6cae;border-color:#2a6cae;color:#fff}.n5{background:#173f7c;border-color:#173f7c;color:#fff}
+.cartellino:hover{z-index:9999 !important}.cartellino:hover .cart,.cartellino.su .cart{outline:3px solid #161616}
+.mappa.leaflet-container{background:var(--soft)}
+.leaflet-container{font:inherit;font-size:.85rem}
+.leaflet-container a.leaflet-popup-close-button{color:var(--muted)}
+.leaflet-popup-content{margin:14px 16px;display:grid;gap:6px;color:#161616;font-size:.92rem;line-height:1.45}
+.leaflet-popup-content .muted{color:#666461}
+.leaflet-container .leaflet-popup-content a{color:#161616;text-decoration-color:var(--accent)}
+.leaflet-tooltip.luogo{background:none;border:0;box-shadow:none;padding:0;color:#4b4844;font-size:.78rem;font-weight:500;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.leaflet-tooltip.luogo::before{display:none}
+.leaflet-tooltip.punto{color:#161616;font-size:.85rem;font-weight:600}
+.legend .q{width:14px;height:14px;border-radius:3px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .leaflet-image-layer:not(.macchia){filter:brightness(.82)}}
+:root[data-theme="dark"] .leaflet-image-layer:not(.macchia){filter:brightness(.82)}
 /* elenco */
-.list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
-.row{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:6px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
-.row.verde{border-left-color:var(--ok)}.row.giallo{border-left-color:var(--p-over)}.row.rosso{border-left-color:var(--bad)}
-.row .top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;justify-content:space-between}
-.row .name{font-family:var(--f-display);font-weight:600;font-size:1.3rem;line-height:1.15}
-.row .var{color:var(--muted);font-size:.92rem}
+.list{display:grid;grid-template-columns:minmax(0,1fr)}
+.gruppo{display:flex;align-items:center;gap:10px;font-size:1.2rem;padding:36px 0 10px}
+.gruppo:first-child{padding-top:0}
+.gruppo .num{font-weight:400;color:var(--muted)}
+.row{position:relative;border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.row .top{display:flex;gap:6px 16px;align-items:flex-start;justify-content:space-between}
+.row .top > :first-child{min-width:0}
+.row .name{font-weight:600;font-size:1.12rem;letter-spacing:-.01em}
+.row .name a{text-decoration:none}
+.row .name a::after{content:"";position:absolute;inset:0}
+.row:hover .name a{color:var(--accent)}
+.row .name a:focus-visible{outline:0}.row:focus-within{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.row .var{color:var(--muted)}
+.row .apri{color:var(--accent);font-size:1.2rem;line-height:1.2}
 .badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.pill{font-family:var(--f-display);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.82rem;padding:2px 10px;border-radius:999px}
+.row .top .badges{flex:none}
+.pill{font-weight:600;font-size:.85rem;line-height:1.2;padding:4px 10px;border-radius:6px;background:var(--soft)}
 .pill.verde{background:var(--ok-soft);color:var(--ok)}.pill.giallo{background:var(--warn-soft);color:var(--warn)}.pill.rosso{background:var(--bad-soft);color:var(--bad)}
-.tag{font-size:.8rem;border:1px solid var(--line);border-radius:4px;padding:1px 7px;color:var(--muted);white-space:nowrap}
-.tag.nc{border-color:var(--ok);color:var(--ok);background:var(--ok-soft)}.tag.ns{border-color:var(--line);color:var(--ink)}.tag.ni{border-color:var(--bad);color:var(--bad);background:var(--bad-soft)}
-.snow{max-width:88ch;font-size:.92rem;color:var(--muted)}
-.snow b{color:var(--ink);font-weight:500}
-.tag.tl{border-color:var(--warn);color:var(--warn)}
-.tag.dv{border-color:var(--ok);color:var(--ok)}.tag.dg{border-color:var(--warn);color:var(--warn)}.tag.dr{border-color:var(--bad);color:var(--bad)}
-.dgr{display:inline-flex;gap:2px;vertical-align:middle}
-.dgr i{font-style:normal;font-family:var(--f-mono);font-size:.78rem;font-weight:500;width:20px;height:20px;display:grid;place-items:center;color:var(--d-ink);border:1px solid rgba(0,0,0,.25)}
+.tags{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:.875rem;color:var(--muted)}
+.tag.nc{color:var(--ok)}.tag.ni{color:var(--bad)}
+.dgr{display:inline-flex;gap:2px}
+.dgr i{font-style:normal;font-size:.8rem;font-weight:600;width:23px;height:23px;border-radius:5px;display:grid;place-items:center;color:var(--d-ink)}
 .l1{background:var(--d1)}.l2{background:var(--d2)}.l3{background:var(--d3)}.l4{background:var(--d4);color:#fff !important}.l5{background:var(--d5);color:#fff !important}.l0{background:var(--soft)}
-.meta{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.88rem;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:.9rem;color:var(--muted)}
 .meta b{color:var(--ink);font-weight:500}
-.why{max-width:88ch;font-size:.95rem}
-.warnline{font-size:.88rem;color:var(--warn)}
-details{border-top:1px solid var(--line);padding-top:8px}
-summary{cursor:pointer;font-size:.9rem;color:var(--accent);width:max-content;max-width:100%}
-.det{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding-top:10px}
+.why{max-width:75ch;font-size:.95rem}
+.warnline{font-size:.9rem;color:var(--warn)}
+#altre{justify-self:start}
+.empty{padding:28px 0;color:var(--muted);border-top:1px solid var(--line)}
+/* scheda di una gita, come si legge, fonti: blocchi separati da una linea */
+.card{border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-content:start}
+.scheda{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.cima{display:grid;gap:10px}
+.cima .pill{font-size:1rem;padding:6px 14px}
+.cima .dgr i{width:31px;height:31px;font-size:.95rem}
+.azioni{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.dati{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 20px;margin:0}
+.dati dt{font-size:.875rem;color:var(--muted)}.dati dd{margin:0;font-weight:500}
+.det{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.det details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-size:.95rem;font-weight:500;padding-block:4px;width:max-content;max-width:100%}
+summary:hover,summary::marker{color:var(--accent)}
 .prof{width:100%;height:auto;display:block}
-.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.85rem;color:var(--muted)}
 .legend span{display:inline-flex;gap:6px;align-items:center}
 .legend i{display:inline-block;width:18px;height:4px;border-radius:2px}
 .tw{overflow-x:auto}
-table{border-collapse:collapse;font-size:.88rem;width:100%;min-width:520px}
-th{font-family:var(--f-display);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.78rem;color:var(--muted);text-align:left;padding:4px 10px 4px 0;border-bottom:1px solid var(--line)}
-td{padding:4px 10px 4px 0;border-bottom:1px solid var(--soft);vertical-align:top}
+table{border-collapse:collapse;font-size:.9rem;width:100%;min-width:560px}
+th{font-weight:500;font-size:.85rem;color:var(--muted);text-align:left;padding:6px 12px 6px 0;border-bottom:1px solid var(--line)}
+td{padding:6px 12px 6px 0;border-bottom:1px solid var(--soft);vertical-align:top}
 td.num{white-space:nowrap}
-.links{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem}
-.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:6px}
-.rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.rule ul{margin:0;padding-left:18px;display:grid;gap:4px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:10px;align-content:start}
-@media (max-width:480px){.row .name{font-size:1.15rem}}
+.links{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:.95rem}
+.rule{columns:2 340px;column-gap:56px}
+.rule .card{break-inside:avoid;margin-bottom:32px}
+.rule ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.rule li::marker{color:var(--accent)}
+.fonti-lista{margin:0;padding:0;list-style:none;display:grid;gap:12px;max-width:80ch}
+@media (max-width:640px){
+  .marca span{display:none}
+  .voci{flex:1;margin:0;justify-content:space-between;gap:12px;padding-left:12px}
+}
 @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <div class="eyebrow">Split Decision · gite in giornata da Milano</div>
-  <h1>Voto valanghe per gita</h1>
-  <div class="alert stop" id="vecchio" role="alert" hidden></div>
-  <p class="lede" id="lede"></p>
-  <div class="facts" id="facts"></div>
-  <div class="alert"><p><b>Il voto non sostituisce il bollettino.</b> È un calcolo automatico su una traccia approssimata: può sbagliare, e un verde non vuol dire che la gita è sicura. Prima di partire leggi il bollettino ufficiale (<a href="https://bollettini.aineva.it/bulletin/latest" target="_blank" rel="noopener">AINEVA</a>, <a href="https://whiterisk.ch/it/conditions" target="_blank" rel="noopener">SLF</a>) e valuta le condizioni sul posto.</p></div>
-  <div class="alert" id="alert" hidden></div>
-</header>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="sito"><div class="wrap">
+  <a class="marca" href="#gite" aria-label="Split Decision, elenco delle gite"><svg viewBox="0 0 16 26" aria-hidden="true"><path d="M7 0v26a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z" fill="#b04a22"/><path d="M9 0v26a7 7 0 0 0 7-7V7a7 7 0 0 0-7-7z" fill="#ffcc00"/></svg><span>Split Decision</span></a>
+  <nav class="voci" aria-label="Sezioni del sito">
+    <a href="#gite" data-v="gite">Gite</a>
+    <a href="#come-si-legge" data-v="come-si-legge">Come si legge</a>
+    <a href="#fonti" data-v="fonti">Fonti</a>
+  </nav>
+</div></header>
+<div class="alert stop" id="vecchio" role="alert" hidden></div>
 
-<section aria-label="Filtri">
-  <div class="bar">
-    <div class="field cerca"><label class="lbl" for="f-cerca">Cerca una gita</label>
-      <input type="search" id="f-cerca" placeholder="Nome della cima, partenza o zona" autocomplete="off" spellcheck="false"></div>
-    <div class="field"><span class="lbl">Voto</span><div class="chips" id="f-col"></div></div>
-    <div class="field"><span class="lbl">Neve</span><div class="chips" id="f-neve"></div></div>
-    <div class="field"><label class="lbl" for="f-area">Zona</label><select id="f-area"></select></div>
-    <div class="field"><label class="lbl" for="f-auto">Auto da Milano</label>
-      <select id="f-auto"><option value="999">qualsiasi</option><option value="120">fino a 2h</option><option value="150">fino a 2h30</option><option value="180">fino a 3h</option></select></div>
-    <div class="field"><span class="lbl">Discesa in tavola</span>
-      <div class="seg" id="f-peso" role="group" aria-label="Quanto conta la discesa">
-        <button type="button" data-v="1">Conta molto</button><button type="button" data-v="0.3">Conta poco</button><button type="button" data-v="0">Non conta</button></div></div>
-  </div>
-  <div class="count" id="count"></div>
-  <div class="list" id="list"></div>
+<main id="contenuto">
+<!-- elenco delle gite -->
+<div id="v-gite" class="vista"><div class="wrap">
+    <div class="capo"><div class="testata"><h1 id="titolo" tabindex="-1">Gite in giornata da Milano</h1><p id="lede"></p><div class="facts" id="facts"></div></div>
+      <div class="seg" id="f-vista" role="group" aria-label="Come vedere le gite"><button type="button" data-v="elenco">Elenco</button><button type="button" data-v="mappa">Mappa</button></div></div>
+    <div class="giorni" id="giorni" role="group" aria-label="Giorno della gita"></div>
+    <p id="breve"></p>
+    <div class="nevicata" id="nevicata" hidden></div>
+    <div class="alert" id="provvisorio" hidden></div>
+    <div class="voti">
+      <p><b>Il colore dice se la traccia è troppo ripida per il pericolo valanghe di quel giorno.</b> Non dice che la gita è sicura: per decidere leggi il bollettino ufficiale (<a href="https://bollettini.aineva.it/bulletin/latest" target="_blank" rel="noopener">AINEVA</a>, <a href="https://whiterisk.ch/it/conditions" target="_blank" rel="noopener">SLF</a>) e valuta sul posto.</p>
+      <div class="tre" id="f-col" role="group" aria-label="Filtra per voto"></div>
+    </div>
+    <div class="alert" id="alert" hidden></div>
+    <div class="gite">
+      <section class="bar" aria-label="Filtri">
+        <div class="field cerca"><label class="lbl" for="f-cerca">Cerca una gita</label>
+          <input type="search" id="f-cerca" placeholder="Cima, partenza o zona" autocomplete="off" spellcheck="false"></div>
+        <details class="altri" id="altri"><summary id="altri-t">Altri filtri</summary><div class="campi">
+          <div class="field"><span class="lbl">Neve</span><div class="chips" id="f-neve"></div></div>
+          <div class="field"><label class="lbl" for="f-area">Zona</label><select id="f-area"></select></div>
+          <div class="field"><label class="lbl" for="f-auto">Auto da Milano</label>
+            <select id="f-auto"><option value="999">qualsiasi</option><option value="120">fino a 2h</option><option value="150">fino a 2h30</option><option value="180">fino a 3h</option></select></div>
+          <div class="field"><label class="lbl" for="f-piatti">Piatti in discesa</label>
+            <select id="f-piatti" aria-describedby="a-piatti"><option value="99999">vanno bene tutti</option><option value="2000">al massimo 2 km</option><option value="1000">al massimo 1 km</option><option value="500">al massimo 500 m</option></select>
+            <span class="aiuto" id="a-piatti">Tratti quasi in piano o in risalita, da spingere con la tavola.</span></div>
+        </div></details>
+        <button type="button" class="btn chiudi" id="chiudi-filtri">Chiudi</button>
+      </section>
+      <section class="risultati" aria-label="Elenco delle gite">
+        <div class="sopra"><div class="count" id="count" aria-live="polite"></div></div>
+        <div class="list" id="list"></div>
+        <button type="button" class="btn" id="altre" hidden></button>
+      </section>
+    </div>
+</div>
+<section class="quadro" id="quadro" aria-label="Mappa delle gite" hidden>
+  <div class="mappa" id="mappa"></div>
+  <div class="seg" id="f-strato" role="group" aria-label="Cosa mostra la mappa"><button type="button" data-s="voto">Voto</button><button type="button" data-s="neve">Neve in arrivo</button></div>
+  <button type="button" class="btn" id="b-filtri" aria-expanded="false">Filtri</button>
+  <div class="chiave" id="chiave"></div>
 </section>
+</div>
 
-<section>
-  <h2>Come si legge</h2>
+<!-- scheda di una gita: #gita-<gid> -->
+<div id="v-gita" class="vista" hidden><div class="wrap">
+  <div class="azioni"><a href="#gite">← Tutte le gite</a><button type="button" class="btn" id="condividi">Condividi questa gita</button></div>
+  <div class="scheda" id="scheda"></div>
+  <div class="alert"><p><b>Il voto non sostituisce il bollettino.</b> È un calcolo automatico su una traccia approssimata: può sbagliare, e un verde non vuol dire che la gita è sicura. Prima di partire leggi il bollettino ufficiale (<a href="https://bollettini.aineva.it/bulletin/latest" target="_blank" rel="noopener">AINEVA</a>, <a href="https://whiterisk.ch/it/conditions" target="_blank" rel="noopener">SLF</a>) e valuta le condizioni sul posto.</p></div>
+</div></div>
+
+<div id="v-come-si-legge" class="vista" hidden><div class="wrap">
+  <h1 tabindex="-1">Come si legge</h1>
+  <div class="alert"><p><b>Il voto non sostituisce il bollettino.</b> È un calcolo automatico su una traccia approssimata: può sbagliare, e un verde non vuol dire che la gita è sicura. Prima di partire leggi il bollettino ufficiale (<a href="https://bollettini.aineva.it/bulletin/latest" target="_blank" rel="noopener">AINEVA</a>, <a href="https://whiterisk.ch/it/conditions" target="_blank" rel="noopener">SLF</a>) e valuta le condizioni sul posto.</p></div>
   <div class="rule">
     <div class="card"><h3>La regola</h3>
       <p>Ogni 20 m di traccia si confrontano quota, esposizione e pendenza con il bollettino della microregione. La zona critica è quella dove quota ed esposizione cadono dentro un problema valanghivo del bollettino.</p>
       <ul id="rule"></ul></div>
     <div class="card"><h3>I colori</h3>
       <ul>
-        <li><b>Verde:</b> nessun tratto, o al massimo 40 m, oltre il limite.</li>
-        <li><b>Giallo:</b> uno o più passaggi oltre il limite, da valutare sul posto o da aggirare. Con pericolo 3 basta un tratto di 40 m.</li>
-        <li><b>Rosso:</b> pericolo 4 o 5, oppure tratti lunghi oltre il limite: più di 100 m con pericolo 3, più di 100 m oltre il limite di 5° con pericolo 1-2, oppure più di 200 m sotto pendii ripidi in zona critica con pericolo 3.</li>
+        <li><b>Verde, dentro i limiti:</b> nessun tratto, o al massimo 40 m, oltre il limite.</li>
+        <li><b>Giallo, da valutare:</b> uno o più passaggi oltre il limite, da valutare sul posto o da aggirare. Con pericolo 3 basta un tratto di 40 m, o un pendio di 35° accanto alla traccia. La gita dice fin dove si resta dentro i limiti salendo.</li>
+        <li><b>Rosso, oltre i limiti:</b> pericolo 4 o 5, oppure tratti lunghi oltre il limite: più di 100 m con pericolo 3, più di 40 m a 40° o più nella zona critica con pericolo 2, oppure più di 200 m sotto pendii ripidi in zona critica con pericolo 3.</li>
         <li><b>Senza bollettino:</b> manca il grado di pericolo anche solo su un tratto, quindi non c'è voto.</li>
       </ul></div>
     <div class="card"><h3>La neve</h3>
       <ul id="rule-neve"></ul>
       <p class="muted">La quota neve è quella scritta nelle relazioni; se una relazione dice solo che la neve c'era dalla partenza, vale la sua quota di partenza.</p></div>
+    <div class="card"><h3>I giorni senza bollettino</h3>
+      <p>Il bollettino vale fino al giorno dopo ed esce verso le 17. Per i giorni successivi il voto è provvisorio e ha il bordo tratteggiato:</p>
+      <ul>
+        <li>si parte dal pericolo dell'ultimo bollettino;</li>
+        <li>se fino a quel giorno sono previsti almeno 10 cm di neve nuova, o vento di almeno 50 km/h a 3000 m, si calcola con un grado di pericolo in più. Lo stesso se mancano le previsioni;</li>
+        <li>con almeno 30 cm di neve nuova, o senza previsioni, nessuna gita è verde;</li>
+        <li>è una regola prudente nostra, non una previsione valanghe: con molta neve il pericolo può salire di più.</li>
+      </ul></div>
+    <div class="card"><h3>La mappa</h3>
+      <p>Nella mappa di tutte le gite i cartellini con il nome vanno alle gite più in alto nell'elenco, finché c'è posto; le altre sono punti. Ingrandendo ne compaiono di più.</p>
+      <p>"Neve in arrivo" mostra i centimetri di neve nuova previsti da Open-Meteo sulle cime, dalle 17 del giorno del bollettino fino alle 16 del giorno scelto. La macchia azzurra è sfumata tra una gita e l'altra: lontano dalle gite non dice niente. È una previsione, e a più di due o tre giorni può cambiare molto.</p>
+      <p>Nella scheda di ogni gita i colori del terreno sono le classi di pendenza da 30°, misurate solo entro 220 m dalla traccia. Fuori da quella fascia si vede il rilievo, senza pendenze: non vuol dire che sia piano.</p></div>
+    <div class="card"><h3>Le etichette di ogni gita</h3>
+      <ul>
+        <li><b>Numeri su fondo colorato:</b> il grado di pericolo del bollettino sulla gita; due numeri se cambia con la quota o la zona.</li>
+        <li><b>Da spingere:</b> i chilometri di discesa quasi in piano, sotto 5°, o in risalita. È una noia in tavola, non un pericolo. Pesano poco nell'ordine; con il filtro "Piatti in discesa" si tolgono le gite che ne hanno troppi.</li>
+        <li><b>Traversi:</b> tratti di almeno 80 m quasi in piano su un pendio di lato di 20° o più. Medi da 200 m in tutto, lunghi oltre 600 m in tutto o con un tratto di almeno 300 m.</li>
+        <li><b>Profilo:</b> nella scheda di ogni gita, dalla partenza alla cima, con i tratti da valutare e quelli oltre i limiti colorati.</li>
+      </ul></div>
     <div class="card"><h3>Cosa non vede</h3>
       <ul>
         <li>I traversi sono misurati sulla traccia di salita: una strada nel bosco conta come traverso anche se è comoda, e in discesa si può uscire dalla traccia. Soglie ancora da tarare.</li>
+        <li>Le valanghe che partono da più di 350 m sopra la traccia: "dentro i limiti" non le esclude.</li>
         <li>Com'è la neve oggi: le relazioni dicono com'era nei giorni scorsi.</li>
-        <li>Meteo, vento del giorno e visibilità.</li>
+        <li>Meteo, vento e visibilità: li trovi accanto a ogni gita, ma non cambiano il voto del giorno con il bollettino.</li>
         <li>La traccia vera: la linea è quella di Camptocamp o della rete di swisstopo e può scartare di 20-30 m.</li>
         <li>Il bosco è quello della mappa ESA WorldCover (10 m), che non distingue un lariceto rado da un bosco fitto.</li>
         <li>Il terreno in Italia è il modello TINITALY a 10 m, in Svizzera swissALTI3D campionato a 10 m.</li>
       </ul>
       <p class="muted">Il verde dice che il terreno della gita sta dentro la regola con il bollettino di quel giorno. Non sostituisce la valutazione sul posto.</p></div>
   </div>
-</section>
+</div></div>
 
-<section>
-  <h2>Fonti e licenze</h2>
-  <div class="card">
-    <ul>
+<div id="v-fonti" class="vista" hidden><div class="wrap">
+  <h1 tabindex="-1">Fonti</h1>
+  <div class="card"><h2>I dati di questo calcolo</h2><ul class="fonti-lista" id="oggi"></ul></div>
+  <div class="card"><h2>Da dove vengono e con quale licenza</h2>
+    <ul class="fonti-lista">
       <li><b>Pericolo valanghe:</b> <a href="https://www.slf.ch/it/">WSL Istituto per lo studio della neve e delle valanghe SLF</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>) e <a href="https://bollettini.aineva.it">AINEVA</a>: Arpa Piemonte, Regione Valle d'Aosta, Arpa Lombardia (<a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>). Qui si riportano solo grado e problemi, rielaborati nel voto; il testo si legge sui siti ufficiali. Microregioni: <a href="https://gitlab.com/eaws/eaws-regions">EAWS</a> (CC0).</li>
       <li><b>Itinerari:</b> <a href="https://www.camptocamp.org">Camptocamp</a> e i suoi contributori (<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.it">CC BY-SA 3.0</a>), con il link in ogni gita. Le tracce sono state ricampionate e misurate, e con la stessa licenza si possono riusare. Rete degli itinerari di sci: © swisstopo.</li>
       <li><b>Relazioni recenti:</b> uscite Camptocamp degli autori collegati (<a href="https://creativecommons.org/licenses/by-nc-nd/3.0/deed.it">CC BY-NC-ND 3.0</a>). Si citano titolo, data e quota neve, con il link all'originale.</li>
-      <li><b>Neve al suolo:</b> stazioni <a href="https://www.slf.ch/it/">SLF</a> (CC BY 4.0). Modello ICON-D2: <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (CC BY 4.0).</li>
-      <li><b>Terreno:</b> swissALTI3D e swissALTIRegio © swisstopo; <a href="https://doi.org/10.13127/tinitaly/1.1">TINITALY 1.1</a>, Tarquini e altri, INGV 2023 (CC BY 4.0). Bosco: © ESA WorldCover 2021, dati Copernicus Sentinel modificati (CC BY 4.0).</li>
+      <li><b>Neve al suolo:</b> stazioni <a href="https://www.slf.ch/it/">SLF</a> (CC BY 4.0). Modello ICON-D2 e previsioni meteo: <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (CC BY 4.0).</li>
+      <li><b>Terreno:</b> swissALTI3D e swissALTIRegio © swisstopo; <a href="https://doi.org/10.13127/tinitaly/1.1">TINITALY 1.1</a>, Tarquini e altri, INGV 2023 (CC BY 4.0). Bosco: © ESA WorldCover 2021, dati Copernicus Sentinel modificati (CC BY 4.0). Rilievo delle mappe: <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a> di Mapzen su AWS, da SRTM, GMTED2010 ed EU-DEM (prodotto con dati Copernicus, finanziati dall'Unione europea). Mappe disegnate con <a href="https://leafletjs.com">Leaflet</a>.</li>
       <li><b>Elenco delle gite:</b> scelto a partire dalle uscite di <a href="https://www.scuolarighini.it">Scuola Righini</a> e <a href="https://www.caisem.org">CAI SEM</a> e dagli itinerari più frequentati su Camptocamp. Il sito non è collegato a queste associazioni.</li>
     </ul>
   </div>
-</section>
-</div>
+</div></div>
+</main>
+
+<footer class="pie"><div class="wrap"><span>Il voto non sostituisce il bollettino valanghe né la valutazione sul posto.</span><a href="https://github.com/pdpb-me/split-decision" target="_blank" rel="noopener">Codice e dati su GitHub</a></div></footer>
 
 <script id="dati" type="application/json">__DATA__</script>
+<script>
+// Le viste del sito: l'indirizzo dopo il # dice quale mostrare. Funziona anche se i dati delle gite non si caricano.
+const SITO = {vista:null, scroll:0, mostraGita:null, titolo:'Split Decision: voto valanghe per gita'};
+SITO.vai = function(){
+  let h = location.hash.slice(1);
+  try { h = decodeURIComponent(h); } catch(e){}
+  if (h === 'contenuto') return;
+  const gid = h.startsWith('gita-') ? h.slice(5) : null;
+  const v = gid ? 'gita' : ['come-si-legge','fonti'].includes(h) ? h : 'gite';
+  const prima = SITO.vista;
+  if (prima === 'gite' && v !== 'gite') SITO.scroll = SITO.ultimo || 0;
+  for (const x of ['gite','gita','come-si-legge','fonti']) document.getElementById('v-' + x).hidden = x !== v;
+  document.querySelectorAll('.voci a').forEach(a => {
+    if (a.dataset.v === (gid ? 'gite' : v)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  SITO.vista = v;
+  if (v === 'gite' && SITO.mostraGite) SITO.mostraGite();
+  let nome = {'come-si-legge':'Come si legge', fonti:'Fonti'}[v];
+  if (gid) nome = SITO.mostraGita ? SITO.mostraGita(gid) : 'Gita';
+  document.title = nome ? nome + ' · Split Decision' : SITO.titolo;
+  if (prima) {
+    const t = document.querySelector('#v-' + v + ' h1'); if (t) t.focus({preventScroll:true});
+    scrollTo(0, v === 'gite' && prima !== 'gite' ? SITO.scroll : 0);
+  }
+};
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+// il browser può spostare la pagina prima di hashchange: si tiene l'ultima posizione vista nell'elenco
+addEventListener('scroll', () => { if (SITO.vista === 'gite' && !/^#(gita-|come|fonti)/.test(location.hash)) SITO.ultimo = scrollY; }, {passive:true});
+addEventListener('hashchange', SITO.vai);
+SITO.vai();
+</script>
 <script>
 (async function(){
   const raw = document.getElementById('dati').textContent.trim();
   let D;
   try { D = raw && raw[0] === '{' ? JSON.parse(raw) : await (await fetch('dati.json', {cache:'no-cache'})).json(); }
-  catch(e){ document.getElementById('list').innerHTML = '<div class="empty">Non riesco a caricare i dati delle gite. Riprova tra qualche minuto e intanto usa il bollettino ufficiale.</div>'; return; }
+  catch(e){ document.getElementById('list').innerHTML = '<div class="empty">Non riesco a caricare i dati delle gite. Riprova tra qualche minuto e intanto usa il bollettino ufficiale.</div>';
+    document.getElementById('scheda').innerHTML = '<h1 tabindex="-1">Dati non disponibili</h1><p>Non riesco a caricare i dati delle gite. Riprova tra qualche minuto e intanto usa il bollettino ufficiale.</p>'; return; }
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const SB = 'senza bollettino';
   const COL = ['verde','giallo','rosso'].concat(D.gite.some(g => g.colore === SB) ? [SB] : []);
-  const NOME = {verde:'Verde', giallo:'Giallo', rosso:'Rosso', 'senza bollettino':'Senza bollettino'};
+  const NOME = {verde:'Dentro i limiti', giallo:'Da valutare', rosso:'Oltre i limiti', 'senza bollettino':'Senza bollettino'};
+  const SPIEGA = {verde:'Niente di troppo ripido sulla traccia.', giallo:'Passaggi da guardare bene o da aggirare.',
+    rosso:'Tratti lunghi troppo ripidi, o sotto pendii ripidi.', [SB]:'Manca il bollettino almeno su un tratto.'};
   const PEN = {verde:0, giallo:300, rosso:800};
   const NEVE = ['confermata','stimata','improbabile'];
   const NPEN = {confermata:0, stimata:250, improbabile:3000};
-  let st = {col:['verde','giallo','rosso',SB], neve:['confermata','stimata','improbabile'], area:'', auto:999, peso:1};
+  let st = {col:['verde','giallo','rosso',SB], neve:['confermata','stimata','improbabile'], area:'', auto:999, piatti:99999};
   try { const s = JSON.parse(localStorage.getItem('split-decision-filtri')||'null'); if (s) st = Object.assign(st, s); } catch(e){}
   let q = '';
   const norm = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -214,13 +456,31 @@ td.num{white-space:nowrap}
 
   const dt = new Date(D.data + 'T12:00:00');
   const giorno = dt.toLocaleDateString('it-IT', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  // il giorno scelto: 0 è quello del bollettino, gli altri sono provvisori. Non si salva: alla visita dopo si riparte dal bollettino
+  const GIORNI = (D.giorni || [D.data]).map(d => new Date(d + 'T12:00:00'));
+  let gi = 0;
+  const nomeGiorno = (i, o = {weekday:'long', day:'numeric', month:'long'}) => GIORNI[i].toLocaleDateString('it-IT', o);
+  const previsto = (g, i = gi) => (D.meteo && D.meteo[g.cella] || [])[i] || null;
+  // neve e vento fino al giorno scelto: dicono se il pericolo può salire rispetto all'ultimo bollettino
+  function inArrivo(g){
+    const x = previsto(g); if (!x) return null;
+    let vento = 0; for (let i = 1; i <= gi; i++) vento = Math.max(vento, (previsto(g, i) || {vento:0}).vento);
+    return {neve:x.prima + x.neve, vento};
+  }
+  // neve che cade in ogni giorno, contata dalle 16 del giorno prima alle 16 (il primo giorno: solo durante la gita)
+  const caduta = (g, i) => { const x = previsto(g, i), y = i > 1 ? previsto(g, i - 1) : null; return x ? Math.max(0, x.prima + x.neve - (y ? y.prima + y.neve : 0)) : null; };
+  const mediana = v => { const o = v.filter(x => x != null).sort((a, b) => a - b); return o.length ? o[Math.floor((o.length - 1) / 2)] : null; };
+  const CADE = GIORNI.map((d, i) => mediana(D.gite.map(g => caduta(g, i))));
+  const sale = g => { const a = inArrivo(g); return !a || a.neve >= 10 || a.vento >= 50; };
+  const tanta = g => { const a = inArrivo(g); return !a || a.neve >= 30; };   // con tanta neve nuova, o senza previsioni, niente verde, qualunque sia il terreno
+  const colore = g => !gi || g.colore === SB || !sale(g) ? g.colore : g.piu1 === 'verde' && tanta(g) ? 'giallo' : g.piu1;
   // la data la controlla il browser: l'avviso compare anche se il ricalcolo automatico si è fermato
   const oggi = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Rome'}).format(new Date());
   if (D.data < oggi) { $('vecchio').hidden = false; $('vecchio').textContent = `Dati non aggiornati: questi voti valgono per ${giorno}, non per oggi. Non usarli per scegliere una gita.`; }
-  const n = c => D.gite.filter(g => g.colore === c).length;
+  const n = c => D.gite.filter(g => colore(g) === c).length;
   const nn = c => D.gite.filter(g => g.neve && g.neve.stato === c).length;
   const R = D.relazioni || {};
-  $('lede').textContent = `Bollettino valanghe di ${giorno} incrociato con il terreno di ${D.gite.length} gite, tratto per tratto: ${n('verde')} verdi, ${n('giallo')} gialle, ${n('rosso')} rosse${n(SB) ? ', ' + n(SB) + ' senza voto' : ''}. Neve dalle relazioni recenti: ${nn('confermata')} confermate, ${nn('stimata')} stimate, ${nn('improbabile')} ${nn('improbabile') === 1 ? 'improbabile' : 'improbabili'}.`;
+  $('lede').textContent = `${D.gite.length} gite in giornata da Milano, confrontate tratto per tratto con il bollettino valanghe.`;
   $('rule-neve').innerHTML = [
     `<b>Confermata:</b> c'è una relazione degli ultimi ${R.giorni} giorni nella stessa valle e sulla stessa esposizione, con al massimo ${R.portage_max} m di dislivello senza neve.`,
     `<b>Stimata:</b> nella valle non ci sono relazioni su quell'esposizione; la stima viene, nell'ordine, dalla neve al suolo misurata oggi dalle stazioni SLF vicine (solo in Svizzera), dalle relazioni entro ${R.stima_km} km su esposizioni simili, dal modello meteo.`,
@@ -228,7 +488,13 @@ td.num{white-space:nowrap}
     `<b>Prima scelta:</b> solo una gita con neve confermata e al massimo ${R.portage_ok} m a piedi. Le altre vanno prima verificate.`,
     `Relazioni lette: ${R.n} (${Object.entries(R.fonti || {}).map(([k, v]) => v + ' ' + k).join(', ')}), l'ultima del ${R.ultima ? R.ultima.slice(8) + '/' + R.ultima.slice(5, 7) : 'n.d.'}. Stazioni SLF lette: ${R.stazioni || 0}.`
   ].map(x => `<li>${x}</li>`).join('');
-  $('facts').innerHTML = D.fonti.map(f => `<span><b>${esc(f.nome)}</b> ${f.pubblicato ? 'emesso ' + esc(f.pubblicato) : 'non ancora pubblicato'}</span>`).join('') + `<span>Calcolato ${esc(D.creato)}</span>`;
+  // se i bollettini sono usciti tutti alla stessa ora basta una riga; l'elenco completo è in Fonti
+  const ore_boll = [...new Set(D.fonti.map(f => f.pubblicato))];
+  $('facts').innerHTML = ore_boll.length === 1 && ore_boll[0] ? `<span>Bollettini <b>${[...new Set(D.fonti.map(f => esc(f.nome.split(' ')[0])))].join(' e ')}</b> emessi il <b>${esc(ore_boll[0])}</b></span>`
+    : '<span>Bollettini:</span>' + D.fonti.map(f => `<span><b>${esc(f.nome)}</b> ${f.pubblicato ? 'emesso ' + esc(f.pubblicato) : 'non ancora pubblicato'}</span>`).join('');
+  $('oggi').innerHTML = `<li><b>Voti validi per:</b> ${giorno}. Calcolati il ${esc(D.creato)}.</li>`
+    + D.fonti.map(f => `<li><b>Bollettino ${esc(f.nome)}:</b> ${f.pubblicato ? 'emesso il ' + esc(f.pubblicato) : 'non ancora pubblicato'}.</li>`).join('')
+    + `<li><b>Neve:</b> ${R.n || 0} relazioni degli ultimi ${R.giorni || 'n.d.'} giorni e ${R.stazioni || 0} stazioni SLF.</li>`;
   $('f-neve').innerHTML = NEVE.map(c => `<button type="button" class="chip" data-c="${c}">${c[0].toUpperCase() + c.slice(1)} <span class="num">${nn(c)}</span></button>`).join('');
   if (D.avviso) { $('alert').hidden = false; $('alert').textContent = D.avviso; }
   $('rule').innerHTML = D.regola_txt.map(r => `<li>${esc(r)}</li>`).join('');
@@ -236,33 +502,35 @@ td.num{white-space:nowrap}
   $('f-area').innerHTML = '<option value="">tutte</option>' + areas.map(a => `<option>${esc(a)}</option>`).join('');
   $('f-area').value = areas.includes(st.area) ? st.area : '';
   $('f-auto').value = String(st.auto);
-  $('f-col').innerHTML = COL.map(c => `<button type="button" class="chip" data-c="${c}"><span class="dot ${c}"></span>${NOME[c]} <span class="num">${n(c)}</span></button>`).join('');
+  $('giorni').innerHTML = GIORNI.map((d, i) => `<button type="button" data-i="${i}"><b>${nomeGiorno(i, {weekday:'short', day:'numeric', month:'short'})}</b><span>${i ? 'provvisorio' : 'con bollettino'}</span>${CADE.some(c => c >= 1) ? `<span class="cade">${CADE[i] >= 1 ? '❄\uFE0E ' + CADE[i] + ' cm' : ''}</span>` : ''}</button>`).join('');
 
   function dgr(a, b){ const o=[]; for(let i=a;i<=b;i++) o.push(`<i class="l${i}">${i}</i>`); return `<span class="dgr" title="grado di pericolo sulla gita">${o.join('')}</span>`; }
   function km(m){ return (m/1000).toFixed(1).replace('.', ',') + ' km'; }
   function ore(min){ return min == null ? 'n.d.' : Math.floor(min/60) + 'h' + String(min%60).padStart(2,'0'); }
 
   function profilo(g){
-    const z = g.pz, N = z.length, W = 720, H = 170, pl = 44, pr = 8, pt = 14, pb = 26;
+    const z = g.pz, N = z.length, W = innerWidth < 640 ? 360 : 720, H = 170, pl = 44, pr = 8, pt = 14, pb = 26;
     const zmin = Math.min(...z), zmax = Math.max(...z), sp = Math.max(zmax - zmin, 50);
     // salita da sinistra: il punto 0 è la cima
     const X = i => pl + (W - pl - pr) * (N - 1 - i) / Math.max(N - 1, 1);
     const Y = v => pt + (H - pt - pb) * (1 - (v - zmin) / sp);
     const C = {'0':'var(--p-ok)','1':'var(--p-over)','2':'var(--p-strong)','4':'var(--p-four)','-':'var(--line)'};
+    // pd: 0 dentro i limiti, 1 da valutare, 2 oltre; ps dice solo dove manca il bollettino (-) o il pericolo è 4-5
+    const zona = i => '-4'.includes(g.ps[i]) ? g.ps[i] : g.pd[i];
     let s = '';
     for (let i = 0; i < N - 1; i++) {
-      const k = g.ps[i] > g.ps[i+1] ? g.ps[i] : g.ps[i+1];
+      const a = zona(i), b = zona(i + 1), k = a > b ? a : b;
       s += `<line x1="${X(i).toFixed(1)}" y1="${Y(z[i]).toFixed(1)}" x2="${X(i+1).toFixed(1)}" y2="${Y(z[i+1]).toFixed(1)}" stroke="${C[k]}" stroke-width="${k==='0'?2:3.5}" stroke-linecap="round"/>`;
       const gr = g.pg[i];
       s += `<rect x="${X(i+1).toFixed(1)}" y="${H - pb + 6}" width="${(X(i) - X(i+1) + .5).toFixed(1)}" height="5" style="fill:var(--d${gr}, var(--soft))"/>`;
     }
     for (let i = 0; i < N; i++) if (g.pu[i] !== '0')
       s += `<path d="M${X(i).toFixed(1)} ${(Y(z[i]) - 6).toFixed(1)} l-3.5 -7 h7 z" fill="${g.pu[i]==='2'?'var(--p-strong)':'var(--p-over)'}"/>`;
-    const ticks = [zmin, zmax].map(v => `<text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)" font-family="var(--f-mono)">${v}</text><line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-dasharray="2 4"/>`).join('');
+    const ticks = [zmin, zmax].map(v => `<text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)" >${v}</text><line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-dasharray="2 4"/>`).join('');
     const len = (N - 1) * D.passo_profilo;
-    return `<svg class="prof" viewBox="0 0 ${W} ${H}" role="img" aria-label="Profilo della gita dalla partenza alla cima, colorato secondo il limite di pendenza">${ticks}${s}
+    return `<svg class="prof" viewBox="0 0 ${W} ${H}" role="img" aria-label="Profilo della gita dalla partenza alla cima, colorato secondo i limiti del voto">${ticks}${s}
       <text x="${pl}" y="${H-2}" font-size="11" fill="var(--muted)">partenza</text><text x="${W-pr}" y="${H-2}" text-anchor="end" font-size="11" fill="var(--muted)">cima · ${km(len)}</text></svg>
-      <div class="legend"><span><i style="background:var(--p-ok)"></i>dentro il limite</span><span><i style="background:var(--p-over)"></i>oltre il limite</span><span><i style="background:var(--p-strong)"></i>oltre di almeno 5°</span><span><i style="background:var(--p-four)"></i>pericolo 4 o 5</span><span>▼ pendii ripidi sopra la traccia</span><span>fascia in basso: grado di pericolo</span></div>`;
+      <div class="legend"><span><i style="background:var(--p-ok)"></i>dentro i limiti</span><span><i style="background:var(--p-over)"></i>da valutare</span><span><i style="background:var(--p-strong)"></i>oltre i limiti</span><span><i style="background:var(--p-four)"></i>pericolo 4 o 5</span><span>▼ pendii ripidi sopra la traccia</span><span>fascia in basso: grado di pericolo</span></div>`;
   }
 
   // le linee ricostruite citano tutti gli itinerari usati, come chiede la licenza di Camptocamp
@@ -272,25 +540,27 @@ td.num{white-space:nowrap}
     return `<b>ricostruita</b> da ` + [L.length ? 'itinerari Camptocamp ' + L.join(', ') : '', g.linee_swisstopo ? 'rete swisstopo' : ''].filter(Boolean).join(' e ');
   }
 
+  const PROBLEMA = {wind_slab:'neve ventata', persistent_weak_layers:'strati deboli persistenti', new_snow:'neve fresca', wet_snow:'neve bagnata', gliding_snow:'valanghe di slittamento', cornices:'cornici', no_distinct_avalanche_problem:'nessun problema distinto', favourable_situation:'situazione favorevole'};
   function dettagli(g){
-    let h = profilo(g);
-    if (g.tratti_critici.length) h += `<div><div class="lbl">Tratti oltre il limite</div><div class="tw"><table><thead><tr><th>Quota</th><th>Lunghezza</th><th>Pendenza</th><th>Esposizione</th><th>Pericolo</th><th>Limite</th><th>Problema</th></tr></thead><tbody>` +
-      g.tratti_critici.map(t => `<tr><td class="num">${t.quota[1]-t.quota[0] < 10 ? t.quota[0] : t.quota[0] + '-' + t.quota[1]} m</td><td class="num">${t.lungo_m} m</td><td class="num">fino a ${t.pend}°</td><td>${esc(t.esp)}</td><td class="num">${t.grado}</td><td class="num">${t.limite}°</td><td>${esc(t.problemi.join(', ') || 'fuori zona critica')}</td></tr>`).join('') + `</tbody></table></div></div>`;
-    if (g.pendii_sopra.length) h += `<div><div class="lbl">Pendii ripidi che scaricano sulla traccia</div><div class="tw"><table><thead><tr><th>Quota traccia</th><th>Tratto</th><th>Quota pendii</th><th>Pendenza max</th><th>Superficie</th><th>Esposizione</th><th>Zona critica</th></tr></thead><tbody>` +
-      g.pendii_sopra.map(t => `<tr><td class="num">${t.quota_traccia[0]}-${t.quota_traccia[1]} m</td><td class="num">${t.lungo_m} m</td><td class="num">${t.quota_pendii[0]}-${t.quota_pendii[1]} m</td><td class="num">${t.pend_max}°</td><td class="num">${String(t.ettari).replace('.', ',')} ha</td><td>${esc(t.esp)}</td><td>${t.zona_critica ? 'sì' : 'no'}</td></tr>`).join('') + `</tbody></table></div></div>`;
+    let h = '';
+    if (g.tratti_critici.length) h += `<details open><summary>Tratti della traccia da valutare (${g.tratti_critici.length})</summary><div class="tw"><table><thead><tr><th>Quota</th><th>Lunghezza</th><th>Pendenza</th><th>Esposizione</th><th>Pericolo</th><th>Limite</th><th>Problema</th></tr></thead><tbody>` +
+      g.tratti_critici.map(t => `<tr><td class="num">${t.quota[1]-t.quota[0] < 10 ? t.quota[0] : t.quota[0] + '-' + t.quota[1]} m</td><td class="num">${t.lungo_m} m</td><td class="num">fino a ${t.pend}°</td><td>${esc(t.esp)}</td><td class="num">${t.grado}</td><td class="num">${t.limite}°</td><td>${esc(t.problemi.map(p => PROBLEMA[p] || p).join(', ') || 'fuori zona critica')}</td></tr>`).join('') + `</tbody></table></div></details>`;
+    if (g.pendii_sopra.length) h += `<details><summary>Pendii ripidi che scaricano sulla traccia (${g.pendii_sopra.length})</summary><div class="tw"><table><thead><tr><th>Quota traccia</th><th>Tratto</th><th>Quota pendii</th><th>Pendenza max</th><th>Superficie</th><th>Esposizione</th><th>Zona critica</th></tr></thead><tbody>` +
+      g.pendii_sopra.map(t => `<tr><td class="num">${t.quota_traccia[0]}-${t.quota_traccia[1]} m</td><td class="num">${t.lungo_m} m</td><td class="num">${t.quota_pendii[0]}-${t.quota_pendii[1]} m</td><td class="num">${t.pend_max}°</td><td class="num">${String(t.ettari).replace('.', ',')} ha</td><td>${esc(t.esp)}</td><td>${t.zona_critica ? 'sì' : 'no'}</td></tr>`).join('') + `</tbody></table></div></details>`;
     const TV = g.traversi;
-    if (TV && TV.tratti.length) h += `<div><div class="lbl">Traversi (pendio di lato di almeno 20°, traccia quasi in piano)</div><div class="tw"><table><thead><tr><th>Quota</th><th>Lunghezza</th><th>Pendenza di lato</th><th>Pendenza della traccia</th><th>Non scende</th><th>Valle (in discesa)</th><th>Bosco</th></tr></thead><tbody>` +
-      TV.tratti.map(t => `<tr><td class="num">${t.quota[0]}-${t.quota[1]} m</td><td class="num">${t.lungo_m} m</td><td class="num">media ${t.trav_medio}°, max ${t.trav_max}°</td><td class="num">${String(Math.abs(t.pendenza_traccia)).replace('.', ',')}°${t.pendenza_traccia < 0 ? ' in risalita' : ''}</td><td class="num">${t.piano_m} m</td><td>a ${t.valle}</td><td class="num">${t.bosco_pct == null ? 'n.d.' : t.bosco_pct + '%'}</td></tr>`).join('') + `</tbody></table></div></div>`;
+    if (TV && TV.tratti.length) h += `<details><summary>Traversi: pendio di lato di almeno 20°, traccia quasi in piano (${TV.tratti.length})</summary><div class="tw"><table><thead><tr><th>Quota</th><th>Lunghezza</th><th>Pendenza di lato</th><th>Pendenza della traccia</th><th>Non scende</th><th>Valle (in discesa)</th><th>Bosco</th></tr></thead><tbody>` +
+      TV.tratti.map(t => `<tr><td class="num">${t.quota[0]}-${t.quota[1]} m</td><td class="num">${t.lungo_m} m</td><td class="num">media ${t.trav_medio}°, max ${t.trav_max}°</td><td class="num">${String(Math.abs(t.pendenza_traccia)).replace('.', ',')}°${t.pendenza_traccia < 0 ? ' in risalita' : ''}</td><td class="num">${t.piano_m} m</td><td>a ${t.valle}</td><td class="num">${t.bosco_pct == null ? 'n.d.' : t.bosco_pct + '%'}</td></tr>`).join('') + `</tbody></table></div></details>`;
     const N = g.neve;
     const dm = d => d.slice(8) + '/' + d.slice(5, 7);
-    if (N && N.relazioni.length) h += `<div><div class="lbl">Relazioni recenti più vicine</div><div class="tw"><table><thead><tr><th>Data</th><th>Gita</th><th>Distanza</th><th>Esposizione</th><th>Quota neve</th><th>Neve</th><th>Voto</th></tr></thead><tbody>` +
-      N.relazioni.map(r => `<tr><td class="num">${dm(r.data)}</td><td><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.titolo)}</a> <span class="muted">${esc(r.fonte)}</span></td><td class="num">${String(r.km).replace('.', ',')} km</td><td>${esc(r.esp || 'n.d.')}${r.stessa_esp ? '' : ' <span class="muted">(diversa)</span>'}</td><td class="num">${r.quota_neve ? r.quota_neve + ' m' + (r.q_fonte === 'dal basso' ? ' <span class="muted">(partenza)</span>' : '') : 'n.d.'}</td><td>${esc(r.neve || 'n.d.')}${r.valanghe ? '; <b>' + esc(r.valanghe) + '</b>' : ''}</td><td class="num">${r.giudizio ? r.giudizio + '/5' : ''}</td></tr>`).join('') + `</tbody></table></div></div>`;
-    if (N && N.stazioni && N.stazioni.length) h += `<div><div class="lbl">Stazioni neve SLF vicine</div><div class="tw"><table><thead><tr><th>Stazione</th><th>Quota</th><th>Distanza</th><th>Neve al suolo</th><th>Fresca in 24 h</th></tr></thead><tbody>` +
-      N.stazioni.map(x => `<tr><td>${esc(x.nome)} <span class="muted">${esc(x.rete)}</span></td><td class="num">${x.quota} m</td><td class="num">${String(x.km).replace('.', ',')} km</td><td class="num">${x.hs} cm</td><td class="num">${x.hn24 == null ? 'n.d.' : Math.round(x.hn24) + ' cm'}</td></tr>`).join('') + `</tbody></table></div></div>`;
+    if (N && N.relazioni.length) h += `<details><summary>Relazioni recenti più vicine (${N.relazioni.length})</summary><div class="tw"><table><thead><tr><th>Data</th><th>Gita</th><th>Distanza</th><th>Esposizione</th><th>Quota neve</th><th>Neve</th><th>Voto</th></tr></thead><tbody>` +
+      N.relazioni.map(r => `<tr><td class="num">${dm(r.data)}</td><td><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.titolo)}</a> <span class="muted">${esc(r.fonte)}</span></td><td class="num">${String(r.km).replace('.', ',')} km</td><td>${esc(r.esp || 'n.d.')}${r.stessa_esp ? '' : ' <span class="muted">(diversa)</span>'}</td><td class="num">${r.quota_neve ? r.quota_neve + ' m' + (r.q_fonte === 'dal basso' ? ' <span class="muted">(partenza)</span>' : '') : 'n.d.'}</td><td>${esc(r.neve || 'n.d.')}${r.valanghe ? '; <b>' + esc(r.valanghe) + '</b>' : ''}</td><td class="num">${r.giudizio ? r.giudizio + '/5' : ''}</td></tr>`).join('') + `</tbody></table></div></details>`;
+    if (N && N.stazioni && N.stazioni.length) h += `<details><summary>Stazioni neve SLF vicine (${N.stazioni.length})</summary><div class="tw"><table><thead><tr><th>Stazione</th><th>Quota</th><th>Distanza</th><th>Neve al suolo</th><th>Fresca in 24 h</th></tr></thead><tbody>` +
+      N.stazioni.map(x => `<tr><td>${esc(x.nome)} <span class="muted">${esc(x.rete)}</span></td><td class="num">${x.quota} m</td><td class="num">${String(x.km).replace('.', ',')} km</td><td class="num">${x.hs} cm</td><td class="num">${x.hn24 == null ? 'n.d.' : Math.round(x.hn24) + ' cm'}</td></tr>`).join('') + `</tbody></table></div></details>`;
     if (N && N.modello_cm && N.modello_cm[0] != null) h += `<div class="meta"><span>Modello meteo ICON-D2, altezza neve: <b>${N.modello_cm[0]} cm</b> alla partenza, <b>${N.modello_cm[1]} cm</b> a metà gita (indicativo, celle di 2 km)</span><span>Esposizione prevalente della discesa: <b>${esc(N.esposizione)}</b></span></div>`;
     const mr = g.microregioni.map(m => `${esc(m.nome || m.id)} (${esc(m.id)}${m.fonte ? ', ' + esc(m.fonte) : ''})`).join('; ');
     h += `<div class="meta"><span>Microregione: <b>${mr}</b></span><span>Linea: ${linea(g)}</span><span>Bosco sulla discesa: <b>${g.bosco_pct == null ? 'n.d.' : g.bosco_pct + '%'}</b></span><span>Esposizione da catalogo: <b>${esc(g.esposizione || 'n.d.')}</b></span></div>`;
     const L = [];
+    L.push(`<a href="https://opentopomap.org/#map=14/${(g.pt[0] / 1e5).toFixed(4)}/${(g.pt[1] / 1e5).toFixed(4)}" target="_blank" rel="noopener">Zona su OpenTopoMap</a>`);
     if (g.c2c) L.push(`<a href="${esc(g.c2c)}" target="_blank" rel="noopener">Itinerario su Camptocamp</a>`);
     if (g.fonte_url) L.push(`<a href="${esc(g.fonte_url)}" target="_blank" rel="noopener">Scheda della gita</a>`);
     L.push(`<a href="${g.microregioni[0] && g.microregioni[0].id.startsWith('CH') ? 'https://whiterisk.ch/it/conditions' : 'https://bollettini.aineva.it/bulletin/latest'}" target="_blank" rel="noopener">Bollettino ufficiale</a>`);
@@ -300,29 +570,253 @@ td.num{white-space:nowrap}
   // Gulliver non è fra le fonti del calcolo: il link apre la sua ricerca con il nome della cima
   const gulliver = g => 'https://www.gulliver.it/?s=' + encodeURIComponent(g.nome.split(/ \/ | - | \(|, /)[0].replace(/ o .*$/, '').trim());
 
-  function riga(g){
-    const dc = g.discesa_classe;
-    const dtag = dc ? `<span class="tag d${dc[0]}" title="discesa per tavola: tratti a spinta">discesa ${dc === 'verde' ? 'verde' : dc === 'giallo' ? 'gialla' : 'rossa'}${g.push_m != null ? ' · ' + km(g.push_m) + ' a spinta' : ''}</span>` : '';
+  function etichette(g){
+    const dtag = g.push_m != null ? `<span class="tag" title="discesa in tavola: tratti quasi piani o in risalita, da fare a spinta">${km(g.push_m)} da spingere</span>` : '';
     const N = g.neve;
     const TV = g.traversi;
     const ttag = TV && TV.classe !== 'pochi' ? `<span class="tag${TV.classe === 'lunghi' ? ' tl' : ''}" title="traversi: tratti di almeno 80 m con il pendio di lato di 20° o più; il più lungo è di ${TV.traverso_max_m} m, ${TV.aperto_m} m fuori dal bosco">traversi ${TV.classe} · ${km(TV.traversi_m)}</span>` : '';
-    const ntag = N ? `<span class="tag n${N.stato[0]}" title="stato della neve dalle relazioni recenti">neve ${N.stato}${N.stato === 'confermata' && N.senza_neve_m > 50 ? ' da ' + N.quota_neve + ' m' : ''}</span>` : '';
-    const snow = N ? `<p class="snow"><b>Neve.</b> ${esc(N.motivo)}${N.giudizio ? ' Giudizio medio delle relazioni: ' + String(N.giudizio).replace('.', ',') + '/5.' : ''}${N.prima_scelta ? '' : ' <b>Non può essere prima scelta senza verifica.</b>'} <a href="${esc(gulliver(g))}" target="_blank" rel="noopener">Ultime relazioni su Gulliver</a></p>` : '';
-    const valv = N && N.valanghe_viste.length ? `<p class="warnline">Valanghe osservate nella valle: ${esc(N.valanghe_viste.join('; '))}.</p>` : '';
-    return `<article class="row ${g.colore}">
-      <div class="top"><div><span class="name">${esc(g.nome)}</span> <span class="var">${esc(g.variante || '')}</span></div>
-        <div class="badges"><span class="pill ${g.colore}">${NOME[g.colore] || g.colore}</span>${g.grado_max ? dgr(g.grado_min, g.grado_max) : ''}${ntag}${dtag}${ttag}</div></div>
-      <div class="meta"><span>${esc(g.area)}</span>${g.extra && g.extra.startsWith('da ') ? `<span>${esc(g.extra)}</span>` : ''}<span>da <b>${esc(g.partenza || 'n.d.')}</b></span><span><b class="num">${esc(g.dislivello || '?')} m</b> di dislivello</span><span>cima <b class="num">${g.quota_cima} m</b></span><span>auto ${g.auto_stimata ? 'circa ' : ''}<b class="num">${ore(g.auto_min)}</b>${g.auto_stimata ? ' (stima)' : ''}</span><span>${esc(g.livello || '')} ${esc(g.labande || '')}</span></div>
-      <p class="why">${esc(g.motivo)}</p>
-      ${snow}${valv}
-      ${g.avvisi.length ? `<p class="warnline">Attenzione: ${esc(g.avvisi.join('; '))}.</p>` : ''}
-      <details data-g="${esc(g.gid)}"><summary>Profilo, tratti critici, traversi, relazioni e stazioni</summary><div class="det"></div></details>
+    const ntag = N ? `<span class="tag n${N.stato[0]}" title="stato della neve dalle relazioni recenti">neve ${N.stato}${N.stato === 'confermata' && N.senza_neve_m > 50 ? ' da ' + N.quota_neve + ' m' : ''}${N.stato === 'stimata' ? ', da verificare' : ''}</span>` : '';
+    return {dtag, ttag, ntag};
+  }
+  const pericolo = g => `<span class="pill ${COL.includes(colore(g)) ? colore(g) : ''}${gi ? ' prov' : ''}">${NOME[colore(g)] || esc(colore(g))}</span>${g.grado_max && !gi ? dgr(g.grado_min, g.grado_max) : ''}`;
+  const cielo = n => n < 25 ? 'sereno' : n < 60 ? 'poco nuvoloso' : n < 90 ? 'nuvoloso' : 'coperto';
+  function meteo(g){
+    const x = previsto(g); if (!x) return '';
+    return `<div class="tags"><span>${cielo(x.nuvole)}${x.neve ? `, neve ${x.neve} cm` : ''}</span>${x.prima ? `<span><b>${x.prima} cm</b> di neve nuova prima della gita</span>` : ''}<span>vento ${x.vento} km/h a 3000 m</span><span>zero termico ${x.zero} m</span></div>`;
+  }
+  // il perché del voto; nei giorni senza bollettino dice da quale pericolo si parte
+  function perche(g){
+    const base = g.dove ? g.dove.testo : g.motivo;
+    if (!gi || g.colore === SB) return base;
+    const a = inArrivo(g), di = nomeGiorno(0, {weekday:'long'});
+    if (!sale(g)) return `Con il pericolo di ${di}: ${base[0].toLowerCase() + base.slice(1)} Se sale di un grado: ${NOME[g.piu1].toLowerCase()}.`;
+    const causa = !a ? 'Mancano le previsioni meteo' : [a.neve >= 10 ? `${a.neve} cm di neve` : '', a.vento >= 50 ? `vento fino a ${a.vento} km/h` : ''].filter(Boolean).join(' e ');
+    return `${a ? 'Previsti ' + causa : causa}: calcolato con un grado di pericolo in più${!a ? ', e mai verde' : tanta(g) ? ', e mai verde con tanta neve nuova' : ''}. Con il pericolo di ${di} sarebbe ${NOME[g.colore].toLowerCase()}.`;
+  }
+  const auto = g => `${g.auto_stimata ? 'circa ' : ''}${ore(g.auto_min)}`;
+  const attenzione = g => (g.neve && g.neve.valanghe_viste.length ? `<p class="warnline">Valanghe osservate nella valle: ${esc(g.neve.valanghe_viste.join('; '))}.</p>` : '')
+    + (g.avvisi.length ? `<p class="warnline">Attenzione: ${esc(g.avvisi.join('; '))}.</p>` : '');
+
+  // una gita nell'elenco
+  function riga(g){
+    const E = etichette(g);
+    return `<article class="row" data-gid="${esc(g.gid)}">
+      <div class="top"><div><span class="name"><a href="#gita-${encodeURIComponent(g.gid)}">${esc(g.nome)}</a></span> <span class="var">${esc(g.variante || '')}</span></div>
+        <div class="badges">${pericolo(g)}</div></div>
+      <div class="meta"><span>${esc(g.area)}</span><span>da <b>${esc(g.partenza || 'n.d.')}</b></span><span><b class="num">${esc(g.dislivello || '?')} m</b> di dislivello</span><span>auto <b class="num">${auto(g)}</b></span></div>
+      <p class="why">${esc(perche(g))}</p>
+      ${attenzione(g)}${meteo(g)}
+      <div class="top"><div class="tags">${E.ntag}${E.dtag}${E.ttag}</div><span class="apri" aria-hidden="true">→</span></div>
     </article>`;
   }
 
+  // la scheda di una gita, con il suo indirizzo da girare al gruppo
+  let aperta = null;
+  function scheda(g){
+    const E = etichette(g), N = g.neve;
+    const campo = (k, v) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : '';
+    return `<div class="cima"><h1 tabindex="-1">${esc(g.nome)}</h1>
+        ${g.variante ? `<p class="muted">${esc(g.variante)}</p>` : ''}
+        <div class="badges">${pericolo(g)}</div><div class="tags">${E.ntag}${E.dtag}${E.ttag}</div>
+        ${meteo(g)}
+        <p class="muted">${gi ? `Voto provvisorio per ${nomeGiorno(gi)}: il bollettino di quel giorno non c'è ancora` : `Voto per ${giorno}, calcolato il ${esc(D.creato)}`}</p></div>
+      <div class="card"><h2>Perché questo voto</h2><p class="why">${esc(perche(g))}</p>${g.dove || gi ? `<p class="why muted">${gi ? `Bollettino di ${nomeGiorno(0)}. ` : ''}${esc(g.motivo)}</p>` : ''}${attenzione(g)}</div>
+      <div class="card"><h2>Mappa e profilo</h2>${D.mappe && D.mappe[g.gid] ? `<div class="mappa" id="mappa-gita"></div>
+        <div class="legend"><span>Pendenza:</span>${[['#ffdd40','30-35°'],['#f79428','35-40°'],['#de3c3c','40-45°'],['#8c46a0','oltre 45°']].map(c => `<span><i class="q" style="background:${c[0]}"></i>${c[1]}</span>`).join('')}<span>misurata entro 220 m dalla traccia</span></div>` : ''}${profilo(g)}
+        ${gi ? `<p class="aiuto">Traccia e profilo sono colorati con il pericolo di ${nomeGiorno(0)}.</p>` : ''}</div>
+      <div class="card"><h2>La gita</h2><dl class="dati">${campo('Partenza', esc(g.partenza))}${campo('Zona', esc(g.area))}${campo('Dislivello', g.dislivello && esc(g.dislivello) + ' m')}${campo('Cima', g.quota_cima + ' m')}${campo('Auto da Milano', auto(g))}${campo('Difficoltà', esc([g.livello, g.labande].filter(Boolean).join(' · ')))}${campo('Origine', g.extra && g.extra.startsWith('da ') ? esc(g.extra) : '')}</dl></div>
+      ${N ? `<div class="card"><h2>La neve</h2><p class="why">${esc(N.motivo)}${N.giudizio ? ' Giudizio medio delle relazioni: ' + String(N.giudizio).replace('.', ',') + '/5.' : ''}${N.prima_scelta ? '' : ' <b>Non può essere prima scelta senza verifica.</b>'}</p><p><a href="${esc(gulliver(g))}" target="_blank" rel="noopener">Ultime relazioni su Gulliver</a></p></div>` : ''}
+      <div class="card"><h2>Dettagli</h2><div class="det">${dettagli(g)}</div></div>`;
+  }
+  SITO.mostraGita = function(gid){
+    const g = aperta = D.gite.find(x => x.gid === gid) || null;
+    $('condividi').hidden = !g;
+    if (mGita) { mGita.remove(); mGita = null; }
+    $('scheda').innerHTML = g ? scheda(g) : '<h1 tabindex="-1">Gita non trovata</h1><p>Questa gita non è nel calcolo di oggi. Cercala nell\'<a href="#gite">elenco delle gite</a>.</p>';
+    if (g && $('mappa-gita')) mappaGita(g);
+    return g ? g.nome : 'Gita non trovata';
+  };
+  $('condividi').addEventListener('click', async () => {
+    const b = $('condividi'), testo = `${aperta.nome}: ${(NOME[colore(aperta)] || colore(aperta)).toLowerCase()} per ${gi ? nomeGiorno(gi) + ' (provvisorio, senza bollettino)' : giorno}`;
+    let esito = 'Link copiato';
+    try {
+      if (navigator.share) { await navigator.share({title:aperta.nome, text:testo, url:location.href}); return; }
+      await navigator.clipboard.writeText(testo + '\n' + location.href);
+    } catch(e){ if (e.name === 'AbortError') return; esito = 'Copia l\'indirizzo dalla barra del browser'; }
+    b.textContent = esito; setTimeout(() => { b.textContent = 'Condividi questa gita'; }, 2500);
+  });
+
+  // ---- mappe (Leaflet si carica solo quando serve)
+  let leaflet = null, mTutte = null, strato = null, mGita = null;
+  const conLeaflet = () => leaflet || (leaflet = new Promise((ok, no) => {
+    const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'leaflet/leaflet.css'; document.head.append(c);
+    const j = document.createElement('script'); j.src = 'leaflet/leaflet.js'; j.onload = ok; j.onerror = no; document.head.append(j);
+  }));
+  const TINTA = {verde:'#23734a', giallo:'#dc9c00', rosso:'#c8173f', [SB]:'#8a8783'};
+  const LUOGHI = [['Aosta',45.737,7.315,1],['Courmayeur',45.791,6.972],['Martigny',46.103,7.073],['Sion',46.233,7.36,1],['Zermatt',46.021,7.749],['Briga',46.316,7.988],['Domodossola',46.115,8.291,1],['Verbania',45.93,8.552],['Biella',45.566,8.053],['Airolo',46.528,8.612],['Andermatt',46.636,8.594,1],['Bellinzona',46.194,9.024,1],['Splügen',46.553,9.323],['Chiavenna',46.32,9.398],['Lecco',45.856,9.397],['Sondrio',46.169,9.87,1],['St. Moritz',46.498,9.838,1],['Coira',46.851,9.532],['Edolo',46.178,10.33],['Milano',45.464,9.19,1],['Torino',45.07,7.686,1]];
+  const punti = g => { const P = [[g.pt[0], g.pt[1]]]; for (let i = 2; i < g.pt.length; i += 2) { const u = P[P.length - 1]; P.push([u[0] + g.pt[i], u[1] + g.pt[i + 1]]); } return P.map(p => [p[0] / 1e5, p[1] / 1e5]); };
+  const limiti = l => [[l[0], l[1]], [l[2], l[3]]];
+  const guasto = id => () => { const x = $(id); if (x) { x.style.height = 'auto'; x.innerHTML = '<p style="padding:16px">Non riesco a caricare la mappa.</p>'; } };
+
+  // altezza secondo le proporzioni dell'immagine, così non restano bande vuote
+  const altezza = (id, l, min, max) => {
+    const y = v => Math.log(Math.tan(Math.PI / 4 + v * Math.PI / 360)), e = $(id);
+    e.style.height = Math.round(Math.min(max, Math.max(min, e.clientWidth * (y(l[2]) - y(l[0])) / ((l[3] - l[1]) * Math.PI / 180)))) + 'px';
+  };
+
+  // ---- la nevicata: quanta neve nuova è prevista fino al giorno scelto (dal giorno del bollettino: fino all'ultimo giorno)
+  const ULTIMO = GIORNI.length - 1;
+  const finoA = () => gi || ULTIMO;
+  const nuova = (g, i = finoA()) => { const x = i ? previsto(g, i) : null; return x ? x.prima + x.neve : null; };
+  const SCALA = [[0,'<5'],[5,'5'],[10,'10'],[20,'20'],[30,'30'],[50,'50+']];
+  const classe = cm => { let k = 0; SCALA.forEach((s, i) => { if (cm >= s[0]) k = i; }); return k; };
+  const BLU = [[255,255,255],[211,229,244],[158,200,232],[90,155,211],[42,108,174],[23,63,124]];
+  function avvisoNeve(){
+    const i = finoA(), aree = [...new Set(D.gite.map(g => g.area))].map(a => [a, mediana(D.gite.filter(g => g.area === a).map(g => nuova(g, i)))]).filter(x => x[1] != null).sort((a, b) => b[1] - a[1]);
+    if (!aree.length || aree[0][1] < 10) return '';
+    const cm = mediana(D.gite.map(g => nuova(g, i))), forte = Math.max(...CADE.slice(1, i + 1)), quando = CADE.map((c, k) => k && k <= i && c >= forte * .6 ? nomeGiorno(k, {weekday:'long'}) : '').filter(Boolean);
+    const cima = aree[0], fondo = aree[aree.length - 1];
+    return `<p><b>❄︎ Nevicata in arrivo.</b> ${cm >= 5 ? `Entro ${nomeGiorno(i)} sono previsti circa ${cm} cm di neve nuova sulle cime, soprattutto ${quando.join(' e ')}.` : `Entro ${nomeGiorno(i)} nevica solo in alcune zone.`} ${cima[1] - fondo[1] >= 5 ? `La zona con più neve: ${esc(cima[0])}, circa ${cima[1]} cm.` : ''}</p>
+      ${vista === 'mappa' && tinta === 'neve' ? '' : '<button type="button" class="btn" id="vedi-neve">Vedi sulla mappa</button>'}`;
+  }
+  // macchia azzurra: neve prevista nelle zone delle gite, sfumata tra una e l'altra; lontano dalle gite non si disegna niente
+  function macchia(){
+    const S = [44.9, 6.3, 47.4, 11], W = 190, my = v => Math.log(Math.tan(Math.PI / 4 + v * Math.PI / 360)), y0 = my(S[2]), y1 = my(S[0]);
+    const H = Math.round(W * (y0 - y1) / ((S[3] - S[1]) * Math.PI / 180)), celle = new Map();
+    D.gite.forEach(g => { const cm = nuova(g); if (cm != null && !celle.has(g.cella)) celle.set(g.cella, [...g.cella.split(',').map(Number), cm]); });
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d'), im = x.createImageData(W, H), C = [...celle.values()];
+    for (let r = 0; r < H; r++) {
+      const lat = (Math.atan(Math.exp(y0 + (y1 - y0) * (r + .5) / H)) * 2 - Math.PI / 2) * 180 / Math.PI;
+      for (let k = 0; k < W; k++) {
+        const lon = S[1] + (S[3] - S[1]) * (k + .5) / W;
+        let p = 0, t = 0, vicino = 9;
+        for (const q of C) { const d2 = (q[0] - lat) ** 2 + ((q[1] - lon) * .694) ** 2; vicino = Math.min(vicino, d2); const w = 1 / (d2 + .004) ** 1.5; p += w; t += w * q[2]; }
+        const cm = t / p, f = Math.max(0, Math.min(1, (.42 - Math.sqrt(vicino)) / .27)), o = (r * W + k) * 4, b = BLU[classe(cm)];
+        im.data[o] = b[0]; im.data[o + 1] = b[1]; im.data[o + 2] = b[2]; im.data[o + 3] = cm < 5 ? 0 : 175 * f;
+      }
+    }
+    x.putImageData(im, 0, 0);
+    return L.imageOverlay(c.toDataURL(), limiti(S), {interactive:false, className:'macchia'});
+  }
+
+  let mostrate = [], tinta = 'voto', cartelli = new Map(), anello = null;
+  const breve = g => { const t = g.nome.split(/ \/ | - | \(/)[0]; return t.length > 24 ? t.slice(0, 23).trim() + '…' : t; };
+  function creaMappa(){
+    const B = limiti(D.mappe.fondo), V = L.latLngBounds(D.gite.map(g => punti(g)[0]));
+    mTutte = L.map('mappa', {maxBounds:B, maxBoundsViscosity:1, maxZoom:13, zoomSnap:.25, attributionControl:false});
+    L.imageOverlay('mappe/fondo.webp', B, {alt:''}).addTo(mTutte);
+    L.imageOverlay('mappe/rilievo.webp', limiti(D.mappe.rilievo), {alt:'Rilievo delle Alpi tra Valle d\'Aosta ed Engadina'}).addTo(mTutte);
+    mTutte.setMinZoom(Math.max(6, mTutte.getBoundsZoom(B, true)));
+    mTutte.fitBounds(V, {paddingTopLeft:[30, doppio.matches ? 56 : 84], paddingBottomRight:[30, doppio.matches ? 40 : 150]});
+    mTutte.on('zoomend', disegna);
+  }
+  // come su un sito di alberghi: cartellini per le gite più in alto nell'elenco, finché c'è posto; punti per le altre
+  function disegna(){
+    if (strato) strato.remove();
+    strato = L.layerGroup().addTo(mTutte); cartelli = new Map(); anello = null;
+    const z = mTutte.getZoom(), neve = tinta === 'neve', presi = [];
+    const libero = q => presi.every(p => q[2] < p[0] || q[0] > p[2] || q[3] < p[1] || q[1] > p[3]);
+    if (neve) macchia().addTo(strato);
+    LUOGHI.forEach(l => { if (!l[3] && z < 9) return;
+      const p = mTutte.project([l[1], l[2]], z), w = l[0].length * 3.6; presi.push([p.x - w, p.y - 9, p.x + w, p.y + 9]);
+      L.tooltip([l[1], l[2]], {permanent:true, direction:'center', className:'luogo', interactive:false}).setContent(l[0]).addTo(strato); });
+    const dietro = [], POP = {maxWidth:260, autoPanPaddingTopLeft:[12, 66], autoPanPaddingBottomRight:[12, 12]};   // sotto i pulsanti della mappa
+    mostrate.forEach((g, i) => {
+      const P = punti(g), c = colore(g), cm = nuova(g), testo = neve ? (cm == null ? 'n.d.' : cm + ' cm') : breve(g);
+      const p = mTutte.project(P[0], z), w = testo.length * 3.8 + 10, q = [p.x - w, p.y - 32, p.x + w, p.y + 1];
+      const pop = `<b>${esc(g.nome)}</b><span class="muted">${esc(g.variante || '')}</span><div class="badges">${pericolo(g)}</div><span class="muted">${esc(g.dislivello || '?')} m di dislivello, auto ${auto(g)}</span>${cm ? `<span>${cm} cm di neve nuova previsti entro ${nomeGiorno(finoA(), {weekday:'long'})}</span>` : ''}<a href="#gita-${encodeURIComponent(g.gid)}">Apri la scheda</a>`;
+      if (z >= 10) L.polyline(P, {color:TINTA[c], weight:3, opacity:.9}).bindPopup(pop, POP).addTo(strato);
+      let m;
+      if (libero(q)) {
+        presi.push(q);
+        m = L.marker(P[0], {title:g.nome, alt:g.nome, zIndexOffset:1000 - i, icon:L.divIcon({className:'cartellino', iconSize:[0, 0], html:`<div class="cart ${neve ? 'n' + classe(cm || 0) : c === SB ? '' : c}">${esc(testo)}</div>`})});
+        m.bindPopup(pop, {...POP, offset:[0, -26]});
+      } else {
+        m = L.circleMarker(P[0], {radius:6, color:neve ? '#173f7c' : '#fff', weight:neve ? 1 : 2, fillColor:neve ? `rgb(${BLU[classe(cm || 0)]})` : TINTA[c], fillOpacity:1});
+        m.bindPopup(pop, POP).bindTooltip(esc(g.nome) + (neve ? ', ' + testo : ''));
+        dietro.push(m);
+      }
+      cartelli.set(g.gid, m); if (m.options.icon) m.addTo(strato);
+    });
+    // i primi dell'elenco sopra gli altri
+    dietro.reverse().forEach(m => m.addTo(strato));
+  }
+  // passando su una gita dell'elenco si vede dov'è
+  function evidenzia(gid){
+    document.querySelectorAll('.cartellino.su').forEach(e => e.classList.remove('su'));
+    if (anello) { anello.remove(); anello = null; }
+    const m = gid && cartelli.get(gid); if (!m) return;
+    if (m._icon) m._icon.classList.add('su');
+    anello = L.circleMarker(m.getLatLng(), {radius:11, color:'#161616', weight:3, fill:false, interactive:false}).addTo(mTutte);
+    if (!m._icon) anello.bindTooltip(esc(D.gite.find(g => g.gid === gid).nome), {permanent:true, direction:'top', offset:[0, -10]});
+  }
+  function mappaTutte(){
+    document.querySelectorAll('#f-strato button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === tinta));
+    const tot = c => st.col.includes(c) ? mostrate.filter(g => colore(g) === c).length : '';
+    $('chiave').innerHTML = tinta === 'neve'
+      ? `<b>Neve nuova prevista, in cm</b><span class="muted">Sulle cime, da ${nomeGiorno(0, {weekday:'long'})} sera a ${nomeGiorno(finoA())}.${gi ? '' : ' Scegli un giorno per fermarti prima.'}</span><div class="scala num">${SCALA.map((x, i) => `<span class="n${i}">${x[1]}</span>`).join('')}</div>`
+      : `<div>${COL.map(c => `<button type="button" data-c="${c}" aria-pressed="${st.col.includes(c)}" title="Mostra o nascondi"><i class="dot ${c}"></i>${NOME[c]} <span class="num muted">${tot(c)}</span></button>`).join('')}</div>`;
+    conLeaflet().then(() => {
+      if ($('quadro').hidden || !$('mappa').clientWidth) return;
+      // quanto spazio prendono la barra e gli avvisi sopra la vista: la mappa riempie il resto
+      $('v-gite').style.setProperty('--sopra', Math.round($('v-gite').getBoundingClientRect().top + scrollY) + 'px');
+      if (!mTutte) creaMappa(); else mTutte.invalidateSize({pan:false});
+      mTutte.closePopup(); disegna();
+    }).catch(guasto('mappa'));
+  }
+
+  function mappaGita(g){
+    conLeaflet().then(() => {
+      if (aperta !== g || !$('mappa-gita') || mGita) return;
+      const B = limiti(D.mappe[g.gid]), P = punti(g);
+      altezza('mappa-gita', D.mappe[g.gid], 200, 560);
+      // con un dito si scorre la pagina, con due si muove la mappa
+      mGita = L.map('mappa-gita', {maxBounds:B, maxBoundsViscosity:1, zoomSnap:.1, maxZoom:17, scrollWheelZoom:false, dragging:!L.Browser.mobile, attributionControl:false});
+      L.imageOverlay(`mappe/${encodeURIComponent(g.gid)}.webp`, B, {alt:'Rilievo e pendenze attorno alla traccia'}).addTo(mGita);
+      mGita.fitBounds(L.latLngBounds(P), {padding:[30, 26]});   // la traccia si vede sempre tutta
+      mGita.setMinZoom(Math.min(mGita.getZoom(), mGita.getBoundsZoom(B)));
+      L.polyline(P, {color:'#fff', weight:8, opacity:.95}).addTo(mGita);
+      L.polyline(P, {color:'#161616', weight:4}).addTo(mGita);
+      // tratti da valutare e oltre i limiti, gli stessi del profilo
+      for (let i = 0; i < P.length - 1; ) {
+        const z = Math.max(+g.pd[i], +g.pd[i + 1]); let j = i + 1;
+        while (j < P.length - 1 && Math.max(+g.pd[j], +g.pd[j + 1]) === z) j++;
+        if (z) L.polyline(P.slice(i, j + 1), {color:z === 2 ? '#e0104a' : '#ffb000', weight:4, lineCap:'butt'}).addTo(mGita);
+        i = j;
+      }
+      // vicino al bordo la scritta si sposta verso l'interno, così non viene tagliata
+      const scosta = x => { const l = mGita.getSize().x, p = mGita.latLngToContainerPoint(x[0]).x, m = x[1].length * 4 + 8; return Math.max(m, Math.min(l - m, p)) - p; };
+      [[P[0], 'cima ' + g.quota_cima + ' m'], [P[P.length - 1], 'partenza']].forEach(x => L.circleMarker(x[0], {radius:6, color:'#161616', weight:3, fillColor:'#fff', fillOpacity:1}).addTo(mGita)
+        .bindTooltip(x[1], {permanent:true, direction:'top', offset:[scosta(x), -6], className:'luogo punto'}));
+    }).catch(guasto('mappa-gita'));
+  }
+
+  const doppio = matchMedia('(min-width:1000px)');   // c'è posto per elenco e mappa insieme
+  let vista = doppio.matches && D.mappe && D.mappe.fondo ? 'mappa' : 'elenco';
+  const PASSO = 10;
+  let mostra = PASSO;
+  function avvisoGiorno(){
+    const quando = GIORNI[gi - 1].toLocaleDateString('it-IT', {weekday:'long'});
+    const nevi = D.gite.map(inArrivo).filter(Boolean).map(a => a.neve);
+    const cm = mediana(nevi);
+    const neve = cm == null ? ' Mancano le previsioni meteo: tutte le gite sono calcolate con un grado di pericolo in più e nessuna è verde.'
+      : cm >= 30 ? ' Con la neve prevista il pericolo può salire anche di più di un grado.' : cm >= 10 ? ' Con la neve prevista il pericolo può salire.' : ' È prevista poca neve nuova.';
+    const T = {steady:'stabile', increasing:'in aumento', decreasing:'in calo', varia:'diversa da zona a zona'};
+    const ten = gi === 1 ? D.fonti.filter(f => T[f.tendenza]).map(f => `${esc(f.nome.replace('AINEVA ', ''))} ${T[f.tendenza]}`).join(', ') : '';
+    return `<p><b>Voto provvisorio.</b> Il bollettino di ${nomeGiorno(gi)} esce ${quando} verso le 17: allora ricontrolla.${neve}${ten ? ` Tendenza del pericolo secondo AINEVA: ${ten}.` : ''} <a href="#come-si-legge">Come si calcola</a></p>`;
+  }
+  const mostraNeve = () => { const h = avvisoNeve(); $('nevicata').innerHTML = h; $('nevicata').hidden = !h; };
   function render(){
-    document.querySelectorAll('#f-col .chip').forEach(b => b.setAttribute('aria-pressed', st.col.includes(b.dataset.c)));
-    document.querySelectorAll('#f-peso button').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.v) === Number(st.peso)));
+    $('titolo').textContent = 'Gite per ' + nomeGiorno(gi);
+    document.querySelectorAll('#giorni button').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.i) === gi));
+    mostraNeve();
+    $('breve').innerHTML = (gi ? `<b>Voto provvisorio:</b> il bollettino di ${nomeGiorno(gi, {weekday:'long'})} non c'è ancora. ` : '') + (ore_boll.length === 1 && ore_boll[0] ? `Bollettini emessi il ${esc(ore_boll[0])}. ` : '') + 'Un verde non vuol dire che la gita è sicura: leggi il bollettino.';
+    $('provvisorio').hidden = !gi;
+    if (gi) $('provvisorio').innerHTML = avvisoGiorno();
+    $('f-col').innerHTML = COL.map(c => `<button type="button" class="voto ${c === SB ? '' : c}" data-c="${c}" aria-pressed="${st.col.includes(c)}"><span class="dot ${c}"></span><b>${NOME[c]}</b><span class="num">${n(c)}</span><small>${SPIEGA[c]}</small></button>`).join('');
+    document.querySelectorAll('#f-vista button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === vista));
+    const PESO = 0.3;   // quanto contano i piatti nell'ordine, a parità di voto
     const ord = {verde:0, giallo:1, rosso:2, [SB]:3};
     document.querySelectorAll('#f-neve .chip').forEach(b => b.setAttribute('aria-pressed', st.neve.includes(b.dataset.c)));
     const np = g => g.neve ? NPEN[g.neve.stato] + (g.neve.senza_neve_m || 0) : 250;
@@ -330,26 +824,63 @@ td.num{white-space:nowrap}
     const parole = norm(q).split(' ').filter(Boolean);
     const testo = g => g._t || (g._t = norm([g.nome, g.variante, g.partenza, g.area, g.zona].filter(Boolean).join(' ')));
     const L = D.gite.filter(g => parole.length ? parole.every(w => testo(g).includes(w))
-        : st.col.includes(g.colore) && (!g.neve || st.neve.includes(g.neve.stato)) && (!st.area || g.area === st.area) && (g.auto_min == null || g.auto_min <= st.auto))
-      .sort((a, b) => (ord[a.colore] - ord[b.colore]) || ((a.punteggio + np(a) + st.peso * (PEN[a.discesa_classe] ?? 400)) - (b.punteggio + np(b) + st.peso * (PEN[b.discesa_classe] ?? 400))));
+        : st.col.includes(colore(g)) && (g.push_m == null || g.push_m <= st.piatti) && (!g.neve || st.neve.includes(g.neve.stato)) && (!st.area || g.area === st.area) && (g.auto_min == null || g.auto_min <= st.auto))
+      // nei giorni provvisori, a parità di voto, prima le gite che reggono un grado in più
+      .sort((a, b) => (ord[colore(a)] - ord[colore(b)]) || (gi ? ord[a.piu1] - ord[b.piu1] : 0) || ((a.punteggio + np(a) + PESO * (PEN[a.discesa_classe] ?? 400)) - (b.punteggio + np(b) + PESO * (PEN[b.discesa_classe] ?? 400))));
+    mostrate = L;
+    $('quadro').hidden = vista !== 'mappa'; $('v-gite').classList.toggle('con-mappa', vista === 'mappa');
+    if (vista === 'mappa') mappaTutte();
     $('count').textContent = parole.length ? `${L.length} gite su ${D.gite.length} con "${q.trim()}". La ricerca guarda tutte le gite, senza gli altri filtri.`
-      : `${L.length} gite su ${D.gite.length}. In ordine di voto, poi neve confermata e terreno più tranquillo` + (Number(st.peso) ? ', poi discesa migliore.' : '.');
-    $('list').innerHTML = L.length ? L.map(riga).join('') : (parole.length ? '<div class="empty">Nessuna gita con questo nome. Prova una parola sola, per esempio la cima o il paese di partenza.</div>'
+      : `${L.length} gite su ${D.gite.length}. ` + 'In ordine di voto, poi neve confermata, terreno più tranquillo e pochi piatti.';
+    // titolo di gruppo a ogni cambio di voto; nella ricerca l'elenco è già corto
+    const tot = c => L.filter(g => colore(g) === c).length;
+    const V = L.slice(0, mostra);
+    $('list').innerHTML = V.length ? V.map((g, i) => (i && colore(V[i-1]) === colore(g) ? '' : `<h2 class="gruppo"><span class="dot ${colore(g)}"></span>${NOME[colore(g)] || esc(colore(g))} <span class="num">${tot(colore(g))}</span></h2>`) + riga(g)).join('')
+      : (parole.length ? '<div class="empty">Nessuna gita con questo nome. Prova una parola sola, per esempio la cima o il paese di partenza.</div>'
       : '<div class="empty">Nessuna gita con questi filtri. Allarga la zona, la neve o il tempo d\'auto.</div>');
-    $('list').querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => {
-      const box = d.querySelector('.det');
-      if (d.open && !box.innerHTML) box.innerHTML = dettagli(D.gite.find(g => g.gid === d.dataset.g));
-    }));
+    const resto = L.length - V.length;
+    $('altre').hidden = !resto;
+    $('altre').textContent = `Mostra altre ${Math.min(PASSO, resto)} (ne restano ${resto})`;
+    const attivi = (NEVE.every(c => st.neve.includes(c)) ? 0 : 1) + (st.area ? 1 : 0) + (st.auto < 999 ? 1 : 0) + (st.piatti < 99999 ? 1 : 0);
+    const tutti = attivi + (COL.every(c => st.col.includes(c)) ? 0 : 1);
+    $('b-filtri').textContent = 'Filtri' + (parole.length ? ': ricerca' : tutti ? ` (${tutti})` : '');
+    $('chiudi-filtri').textContent = L.length === 1 ? 'Mostra 1 gita' : `Mostra ${L.length} gite`;
+    $('altri-t').textContent = 'Altri filtri: neve, zona, auto, piatti' + (attivi ? ` (${attivi} ${attivi === 1 ? 'attivo' : 'attivi'})` : '');
   }
-  $('f-col').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return;
-    st.col = st.col.includes(b.dataset.c) ? st.col.filter(c => c !== b.dataset.c) : st.col.concat(b.dataset.c); save(); render(); });
+  const filtra = () => { mostra = PASSO; save(); render(); };
+  $('altre').addEventListener('click', () => {
+    const i = mostra; mostra += PASSO; render();
+    const a = $('list').querySelectorAll('.row .name a')[i]; if (a) a.focus({preventScroll:true}); });
+  const largo = matchMedia('(min-width:900px)'), apri = () => { $('altri').open = $('v-gite').classList.contains('filtri') || largo.matches && vista === 'elenco'; };
+  const filtriMappa = si => { $('v-gite').classList.toggle('filtri', si); $('b-filtri').setAttribute('aria-expanded', si); apri(); if (!si && vista === 'mappa') $('b-filtri').focus({preventScroll:true}); };
+  $('b-filtri').addEventListener('click', () => filtriMappa(!$('v-gite').classList.contains('filtri')));
+  $('chiudi-filtri').addEventListener('click', () => filtriMappa(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && $('v-gite').classList.contains('filtri')) filtriMappa(false); });
+  $('mappa').addEventListener('pointerdown', () => { if ($('v-gite').classList.contains('filtri')) filtriMappa(false); });
+  largo.addEventListener('change', apri); apri();
+  const cambiaVoto = e => { const b = e.target.closest('button'); if (!b) return;
+    st.col = st.col.includes(b.dataset.c) ? st.col.filter(c => c !== b.dataset.c) : st.col.concat(b.dataset.c); filtra(); };
+  $('f-col').addEventListener('click', cambiaVoto); $('chiave').addEventListener('click', cambiaVoto);
   $('f-neve').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return;
-    st.neve = st.neve.includes(b.dataset.c) ? st.neve.filter(c => c !== b.dataset.c) : st.neve.concat(b.dataset.c); save(); render(); });
-  $('f-cerca').addEventListener('input', e => { q = e.target.value; render(); });
-  $('f-area').addEventListener('change', e => { st.area = e.target.value; save(); render(); });
-  $('f-auto').addEventListener('change', e => { st.auto = Number(e.target.value); save(); render(); });
-  $('f-peso').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.peso = Number(b.dataset.v); save(); render(); });
+    st.neve = st.neve.includes(b.dataset.c) ? st.neve.filter(c => c !== b.dataset.c) : st.neve.concat(b.dataset.c); filtra(); });
+  $('f-cerca').addEventListener('input', e => { q = e.target.value; mostra = PASSO; render(); });
+  $('f-area').addEventListener('change', e => { st.area = e.target.value; filtra(); });
+  $('f-auto').addEventListener('change', e => { st.auto = Number(e.target.value); filtra(); });
+  $('f-piatti').value = String(st.piatti);
+  $('f-piatti').addEventListener('change', e => { st.piatti = Number(e.target.value); filtra(); });
+  $('f-vista').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mostraVista(b.dataset.v); });
+  const mostraVista = v => { if (v === vista) return;
+    if (vista === 'elenco') { posto = scrollY; } vista = v; filtriMappa(false); render(); scrollTo(0, v === 'elenco' && !doppio.matches ? posto : 0); };
+  let posto = 0;
+  $('f-strato').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tinta = b.dataset.s; mostraNeve(); mappaTutte(); });
+  $('nevicata').addEventListener('click', e => { if (!e.target.closest('button')) return; tinta = 'neve'; if (vista === 'mappa') { mostraNeve(); mappaTutte(); } else mostraVista('mappa'); });
+  $('list').addEventListener('mouseover', e => { if (vista === 'mappa' && mTutte) { const x = e.target.closest('.row'); evidenzia(x && x.dataset.gid); } });
+  $('list').addEventListener('mouseleave', () => { if (vista === 'mappa' && mTutte) evidenzia(null); });
+  SITO.mostraGite = () => { if (vista === 'mappa') mappaTutte(); };
+  let attesa; addEventListener('resize', () => { clearTimeout(attesa); attesa = setTimeout(() => { if (mTutte && !$('quadro').hidden) mTutte.invalidateSize(); }, 150); });
+  $('giorni').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; gi = Number(b.dataset.i); mostra = PASSO; render(); });
   render();
+  if (SITO.vista === 'gita') SITO.vai();
 })();
 </script>
 </body>
