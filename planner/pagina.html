@@ -133,6 +133,10 @@ input[type=search]{width:100%;font-size:1rem;min-height:44px}
 /* mappe */
 .mappa{border:1px solid var(--line);border-radius:10px;background:var(--soft);isolation:isolate;font:inherit}
 #mappa-gita{height:400px}   /* poi l'altezza segue le proporzioni dell'immagine */
+#mappa-gita .leaflet-tile{width:257px!important;height:257px!important;mix-blend-mode:normal}   /* un pixel in più: a zoom intermedi si vedrebbero righe bianche tra i riquadri */
+#sotto-mappa{display:grid;gap:10px}
+#sotto-mappa p{margin:0}
+#sotto-mappa details p{margin-top:6px}
 /* mappa di tutte le gite: accanto all'elenco su schermi larghi, a tutto schermo su quelli stretti */
 .quadro{position:relative;isolation:isolate;background:var(--soft)}
 #mappa{position:absolute;inset:0;border:0;border-radius:0}
@@ -376,7 +380,8 @@ td.num{white-space:nowrap}
     <div class="card"><h3>La mappa</h3>
       <p>Nella mappa di tutte le gite i cartellini con il nome vanno alle gite più in alto nell'elenco, finché c'è posto; le altre sono punti. Ingrandendo ne compaiono di più.</p>
       <p>"Neve in arrivo" mostra i centimetri di neve nuova previsti da Open-Meteo sulle cime, dalle 17 del giorno del bollettino fino alle 16 del giorno scelto. La macchia azzurra è sfumata tra una gita e l'altra: lontano dalle gite non dice niente. È una previsione, e a più di due o tre giorni può cambiare molto.</p>
-      <p>Nella scheda di ogni gita i colori del terreno sono le classi di pendenza da 30°, misurate solo entro 220 m dalla traccia. Fuori da quella fascia si vede il rilievo, senza pendenze: non vuol dire che sia piano.</p></div>
+      <p>Nella scheda di ogni gita i colori del terreno sono le classi di pendenza da 30°. La mappa è la stessa che si salva sul telefono: è calcolata su celle da 5 m, tranne in Lombardia, dove il terreno è a 10 m. Il voto e i colori della traccia vengono invece da un modello a 10 m, quindi su qualche pendio mappa e traccia possono non coincidere. Nel dubbio considera il più ripido.</p>
+      <p>I pendii senza colore sono sotto i 30°, ma canalini e salti più piccoli di una cella non si vedono.</p></div>
     <div class="card"><h3>Le etichette di ogni gita</h3>
       <ul>
         <li><b>Numeri su fondo colorato:</b> il grado di pericolo del bollettino sulla gita; due numeri se cambia con la quota o la zona.</li>
@@ -407,7 +412,7 @@ td.num{white-space:nowrap}
       <li><b>Itinerari:</b> <a href="https://www.camptocamp.org">Camptocamp</a> e i suoi contributori (<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.it">CC BY-SA 3.0</a>), con il link in ogni gita. Le tracce sono state ricampionate e misurate, e con la stessa licenza si possono riusare. Rete degli itinerari di sci: © swisstopo.</li>
       <li><b>Relazioni recenti:</b> uscite Camptocamp degli autori collegati (<a href="https://creativecommons.org/licenses/by-nc-nd/3.0/deed.it">CC BY-NC-ND 3.0</a>). Si citano titolo, data, quote, dislivello, esposizione, condizioni e valanghe segnalate, con il link all'originale.</li>
       <li><b>Neve al suolo:</b> stazioni <a href="https://www.slf.ch/it/">SLF</a> (CC BY 4.0). Modello ICON-D2 e previsioni meteo: <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (CC BY 4.0).</li>
-      <li><b>Terreno:</b> swissALTI3D e swissALTIRegio © swisstopo; <a href="https://doi.org/10.13127/tinitaly/1.1">TINITALY 1.1</a>, Tarquini e altri, INGV 2023 (CC BY 4.0). Bosco: © ESA WorldCover 2021, dati Copernicus Sentinel modificati (CC BY 4.0). Rilievo delle mappe: <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a> di Mapzen su AWS, da SRTM, GMTED2010 ed EU-DEM (prodotto con dati Copernicus, finanziati dall'Unione europea). Mappe disegnate con <a href="https://leafletjs.com">Leaflet</a>.</li>
+      <li><b>Terreno:</b> swissALTI3D e swissALTIRegio © swisstopo; <a href="https://doi.org/10.13127/tinitaly/1.1">TINITALY 1.1</a>, Tarquini e altri, INGV 2023 (CC BY 4.0). Bosco: © ESA WorldCover 2021, dati Copernicus Sentinel modificati (CC BY 4.0). Mappe delle gite: terreno swisstopo, Regione Piemonte e Regione autonoma Valle d'Aosta (CC BY 4.0), rielaborato; nomi, strade e sentieri © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), estratto Overture Maps; rifugi da Camptocamp (CC BY-SA). Rilievo della mappa generale: <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a> di Mapzen su AWS, da SRTM, GMTED2010 ed EU-DEM (prodotto con dati Copernicus, finanziati dall'Unione europea). Mappe disegnate con <a href="https://leafletjs.com">Leaflet</a>.</li>
       <li><b>Elenco delle gite:</b> scelto a partire dalle uscite di <a href="https://www.scuolarighini.it">Scuola Righini</a> e <a href="https://www.caisem.org">CAI SEM</a> e dagli itinerari più frequentati su Camptocamp. Il sito non è collegato a queste associazioni.</li>
     </ul>
   </div>
@@ -637,6 +642,13 @@ SITO.vai();
 
   // la scheda di una gita, con il suo indirizzo da girare al gruppo
   let aperta = null;
+  const nostra = g => !!(D.offline && D.offline[g.gid]);   // la mappa che si salva sul telefono; senza, resta l'immagine con la fascia misurata
+  const conMappa = g => D.mappe && D.mappe[g.gid];
+  const sottoMappa = (g, n, note = '') => `<div class="legend"><span>Pendenza:</span>${(n ? ['#f8d957','#f6a14d','#df5b5b','#9560aa'] : ['#ffdd40','#f79428','#de3c3c','#8c46a0']).map((c, i) => `<span><i class="q" style="background:${c}"></i>${['30-35°','35-40°','40-45°','oltre 45°'][i]}</span>`).join('')}${n ? '' : '<span>misurata entro 220 m dalla traccia</span>'}</div>
+        ${n ? `<p><a href="offline/#${encodeURIComponent(g.gid)}">Apri a tutto schermo o salva sul telefono</a> <span class="muted">${(D.offline[g.gid] / 1e6).toFixed(1).replace('.', ',')} MB, poi funziona senza rete</span></p>
+        <p class="aiuto">Le pendenze della mappa e i colori della traccia vengono da due modelli del terreno diversi: su qualche pendio possono non coincidere. Nel dubbio considera il più ripido.</p>
+        <details class="aiuto"><summary>Fonti della mappa</summary><p>${esc(note || 'Terreno: swisstopo, Regione Piemonte, Regione autonoma Valle d\'Aosta. Nomi, strade e sentieri: © OpenStreetMap contributors (ODbL).')}</p></details>` : ''}`;
+
   function scheda(g){
     const E = etichette(g), N = g.neve;
     const campo = (k, v) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : '';
@@ -646,9 +658,7 @@ SITO.vai();
         ${meteo(g)}
         <p class="muted">${gi ? `Voto provvisorio per ${nomeGiorno(gi)}: il bollettino di quel giorno non c'è ancora` : `Voto per ${giorno}, calcolato il ${esc(D.creato)}`}</p></div>
       <div class="card"><h2>Perché questo voto</h2><p class="why">${esc(perche(g))}</p>${g.dove || gi ? `<p class="why muted">${gi ? `Bollettino di ${nomeGiorno(0)}. ` : ''}${esc(g.motivo)}</p>` : ''}${attenzione(g)}</div>
-      <div class="card"><h2>Mappa e profilo</h2>${D.mappe && D.mappe[g.gid] ? `<div class="mappa" id="mappa-gita"></div>
-        <div class="legend"><span>Pendenza:</span>${[['#ffdd40','30-35°'],['#f79428','35-40°'],['#de3c3c','40-45°'],['#8c46a0','oltre 45°']].map(c => `<span><i class="q" style="background:${c[0]}"></i>${c[1]}</span>`).join('')}<span>misurata entro 220 m dalla traccia</span></div>` : ''}${profilo(g)}
-        ${D.offline && D.offline[g.gid] ? `<p><a href="offline/#${encodeURIComponent(g.gid)}">Mappa offline</a> <span class="muted">da salvare sul telefono, ${(D.offline[g.gid] / 1e6).toFixed(1).replace('.', ',')} MB</span></p>` : ''}
+      <div class="card"><h2>Mappa e profilo</h2>${conMappa(g) ? `<div class="mappa" id="mappa-gita"></div><div id="sotto-mappa">${sottoMappa(g, nostra(g))}</div>` : ''}${profilo(g)}
         ${gi ? `<p class="aiuto">Traccia e profilo sono colorati con il pericolo di ${nomeGiorno(0)}.</p>` : ''}</div>
       <div class="card"><h2>La gita</h2><dl class="dati">${campo('Partenza', esc(g.partenza))}${campo('Zona', esc(g.area))}${campo('Dislivello', g.dislivello && esc(g.dislivello) + ' m')}${campo('Cima', g.quota_cima + ' m')}${campo('Auto da Milano', auto(g))}${campo('Difficoltà', esc([g.livello, g.labande].filter(Boolean).join(' · ')))}${campo('Origine', g.extra && g.extra.startsWith('da ') ? esc(g.extra) : '')}</dl></div>
       ${N ? `<div class="card"><h2>La neve</h2><p class="why">${esc(N.motivo)}${N.giudizio ? ' Giudizio medio delle relazioni: ' + String(N.giudizio).replace('.', ',') + '/5.' : ''}${N.prima_scelta ? '' : ' <b>Non può essere prima scelta senza verifica.</b>'}</p><p><a href="${esc(gulliver(g))}" target="_blank" rel="noopener">Ultime relazioni su Gulliver</a></p></div>` : ''}
@@ -815,16 +825,58 @@ SITO.vai();
     }).catch(guasto('mappa'));
   }
 
+  // Il file della mappa offline pesa circa 2 MB: qui si scaricano solo l'indice e i riquadri che si vedono.
+  // Se la gita è già salvata sul telefono si usa quella copia; se il server ignora le richieste parziali arriva il file intero e si usa quello.
+  async function apriPezzi(gid){
+    const url = new URL(`offline/${encodeURIComponent(gid)}.mappa`, location.href).href;
+    const salvata = window.caches ? await caches.match(url).catch(() => null) : null;
+    let tutto = salvata ? await salvata.arrayBuffer() : null;
+    const leggi = async (da, a) => {
+      if (tutto) return tutto.slice(da, a);
+      const r = await fetch(url, {headers:{Range:`bytes=${da}-${a - 1}`}});
+      if (!r.ok) throw Error('mappa offline: errore ' + r.status);
+      const b = await r.arrayBuffer();
+      if (r.status === 206) return b;
+      tutto = b;
+      return b.slice(da, a);
+    };
+    let testa = await leggi(0, 16384);
+    const n = new DataView(testa).getUint32(0, true);
+    if (n > 1e6) throw Error('mappa offline: indice non valido');
+    if (4 + n > testa.byteLength) testa = await leggi(0, 4 + n);
+    const I = JSON.parse(new TextDecoder().decode(new Uint8Array(testa, 4, n)));
+    return {I, tessera:k => I.tessere[k] ? leggi(4 + n + I.tessere[k][0], 4 + n + I.tessere[k][0] + I.tessere[k][1]) : Promise.resolve(null)};
+  }
+  function stratoPezzi(M, B){
+    const Strato = L.GridLayer.extend({createTile(c, fatto){
+      const im = document.createElement('img'); im.alt = '';
+      M.tessera(`${c.z}/${c.x}/${c.y}`).then(b => {
+        if (!b) { fatto(null, im); return; }
+        const u = URL.createObjectURL(new Blob([b], {type:'image/webp'}));
+        im.onload = im.onerror = () => { URL.revokeObjectURL(u); fatto(null, im); };
+        im.src = u;
+      }).catch(e => fatto(e, im));
+      return im;
+    }});
+    return new Strato({minNativeZoom:M.I.zoom[0], maxNativeZoom:M.I.zoom[1], maxZoom:17, bounds:B});
+  }
+
   function mappaGita(g){
     conLeaflet().then(() => {
       if (aperta !== g || !$('mappa-gita') || mGita) return;
-      const B = limiti(D.mappe[g.gid]), P = punti(g);
-      altezza('mappa-gita', D.mappe[g.gid], 200, 560);
-      // con un dito si scorre la pagina, con due si muove la mappa
-      mGita = L.map('mappa-gita', {maxBounds:B, maxBoundsViscosity:1, zoomSnap:.1, maxZoom:17, scrollWheelZoom:false, dragging:!L.Browser.mobile, attributionControl:false});
-      L.imageOverlay(`mappe/${encodeURIComponent(g.gid)}.webp`, B, {alt:'Rilievo e pendenze attorno alla traccia'}).addTo(mGita);
-      mGita.fitBounds(L.latLngBounds(P), {padding:[30, 26]});   // la traccia si vede sempre tutta
-      mGita.setMinZoom(Math.min(mGita.getZoom(), mGita.getBoundsZoom(B)));
+      const P = punti(g), m = mGita = (altezza('mappa-gita', D.mappe[g.gid], 280, 560),
+        // con un dito si scorre la pagina, con due si muove la mappa
+        L.map('mappa-gita', {maxBoundsViscosity:1, zoomSnap:.1, maxZoom:17, scrollWheelZoom:false, dragging:!L.Browser.mobile, attributionControl:false}));
+      m.fitBounds(L.latLngBounds(P), {padding:[30, 26]});   // la traccia si vede sempre tutta
+      const confini = B => { m.setMaxBounds(B); m.setMinZoom(Math.min(m.getZoom(), m.getBoundsZoom(B))); };
+      const immagine = () => { const B = limiti(D.mappe[g.gid]); L.imageOverlay(`mappe/${encodeURIComponent(g.gid)}.webp`, B, {alt:'Rilievo e pendenze attorno alla traccia'}).addTo(m); confini(B); };
+      if (!nostra(g)) immagine();
+      else apriPezzi(g.gid).then(M => {
+        if (mGita !== m) return;
+        const B = limiti(M.I.limiti);
+        stratoPezzi(M, B).addTo(m); confini(B);
+        $('sotto-mappa').innerHTML = sottoMappa(g, true, M.I.fonti);
+      }).catch(() => { if (mGita === m) { immagine(); $('sotto-mappa').innerHTML = sottoMappa(g, false); } });
       L.polyline(P, {color:'#fff', weight:8, opacity:.95}).addTo(mGita);
       L.polyline(P, {color:'#161616', weight:4}).addTo(mGita);
       // tratti da valutare e oltre i limiti, gli stessi del profilo
@@ -836,7 +888,7 @@ SITO.vai();
       }
       // vicino al bordo la scritta si sposta verso l'interno, così non viene tagliata
       const scosta = x => { const l = mGita.getSize().x, p = mGita.latLngToContainerPoint(x[0]).x, m = x[1].length * 4 + 8; return Math.max(m, Math.min(l - m, p)) - p; };
-      [[P[0], 'cima ' + g.quota_cima + ' m'], [P[P.length - 1], 'partenza']].forEach(x => L.circleMarker(x[0], {radius:6, color:'#161616', weight:3, fillColor:'#fff', fillOpacity:1}).addTo(mGita)
+      [[P[0], nostra(g) ? 'cima' : `cima ${g.quota_cima} m`], [P[P.length - 1], 'partenza']].forEach(x => L.circleMarker(x[0], {radius:6, color:'#161616', weight:3, fillColor:'#fff', fillOpacity:1}).addTo(mGita)
         .bindTooltip(x[1], {permanent:true, direction:'top', offset:[scosta(x), -6], className:'luogo punto'}));
     }).catch(guasto('mappa-gita'));
   }
