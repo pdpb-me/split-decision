@@ -37,4 +37,4 @@ python3 -m http.server -d _site
 | Bollettini italiani | [AINEVA](https://bollettini.aineva.it) | CC BY 4.0 |
 | Relazioni recenti | uscite Camptocamp | CC BY-NC-ND 3.0; si citano titolo, data e quota neve con il link, niente è salvato qui |
 | Modello neve | [Open-Meteo](https://open-meteo.com), ICON-D2 | CC BY 4.0, uso non commerciale |
-| Caratteri (`planner/font/`) | Barlow Condensed, IBM Plex | SIL OFL 1.1 |
+| Caratteri (`planner/font/`) | IBM Plex Sans | SIL OFL 1.1 |
