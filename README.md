@@ -15,7 +15,7 @@ GitHub Actions (`.github/workflows/aggiorna.yml`) ricalcola tutto da novembre a 
 - `planner/neve.py`, `relazioni.py`, `stazioni.py`: stato della neve.
 - `planner/pagina.html`: il sito. Le viste (`#gite`, `#gita-<gid>`, `#come-si-legge`, `#fonti`) stanno nello stesso file e leggono `dati.json`.
 - `planner/mappe/`: immagini di fondo delle mappe (`fondo` e `rilievo` per quella con tutte le gite, una per ogni gita), disegnate da `strumenti/mappe.py`. Si rifanno a mano quando cambia il catalogo; una gita senza immagine resta senza mappa.
-- `planner/prova-mappa/`: pagina di prova, senza link dal resto del sito, con la mappa di una gita che si salva sul telefono. I ritagli li fa `strumenti/mappe_offline.py`.
+- `planner/offline/`: le mappe che si salvano sul telefono e si aprono senza rete, una per gita (`offline/#<gid>`), e l'elenco di quelle salvate. Le disegna a mano `strumenti/mappe_offline.py`, dopo `strumenti/scarica_terreno.py` e `strumenti/scarica_dati_mappe.py`. I file `.mappa` pesano circa 260 MB in tutto e stanno nel ramo `mappe-offline`; `pesi.json` dice quali gite ce l'hanno.
 - `planner/leaflet/`: la libreria delle mappe, inclusa così com'è.
 - `dati/`: catalogo delle gite e terreno già misurato ogni 20 m di traccia.
 - `dati/escluse.json`: gite tolte dal sito, con il motivo. I dati restano nel catalogo: per rimettere una gita basta cancellare la sua riga.
@@ -43,6 +43,8 @@ python3 -m http.server -d _site
 | Relazioni recenti | uscite Camptocamp | CC BY-NC-ND 3.0; si citano titolo, data e campi strutturati (quote, dislivello, esposizione, condizioni, valanghe) con il link, niente è salvato qui |
 | Modello neve, previsioni | [Open-Meteo](https://open-meteo.com) (ICON-D2 per la neve al suolo) | CC BY 4.0, uso non commerciale |
 | Rilievo delle mappe | [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) di Mapzen su AWS, da SRTM, GMTED2010 ed EU-DEM | con [citazione delle fonti](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) |
-| Mappa offline (`planner/prova-mappa/gita.mappa`) | ritaglio ricompresso di [TracciaBianca](https://github.com/tel-la/TracciaBianca), Andrea Tellatin; dati © swisstopo, © OpenStreetMap contributors | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), solo uso non commerciale |
+| Mappe offline, terreno | © swisstopo (swissALTI3D 2 m, swissALTIRegio 10 m); [Regione Piemonte](https://www.geoportale.piemonte.it/geonetwork/srv/api/records/r_piemon:224de2ac-023e-441c-9ae0-ea493b217a8e), DTM ICE 2009-2011 a 5 m; dati estratti dal [Modello Digitale del Terreno (DTM) della Regione Autonoma Valle d'Aosta](https://geoportale.regione.vda.it/download/dtm/), 2005/2008; il resto TINITALY 1.1 e RGE ALTI (IGN). Tutto rielaborato su celle da 5 m | dati aperti con citazione della fonte (swisstopo, IGN); CC BY 4.0 (Piemonte, Valle d'Aosta, TINITALY) |
+| Mappe offline, strade, sentieri, nomi | © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), estratto [Overture Maps](https://overturemaps.org) | ODbL 1.0 |
+| Mappe offline, rifugi | Camptocamp | CC BY-SA 3.0 |
 | Mappe (`planner/leaflet/`) | [Leaflet](https://leafletjs.com) 1.9.4 | BSD 2-Clause |
 | Caratteri (`planner/font/`) | IBM Plex Sans | SIL OFL 1.1 |

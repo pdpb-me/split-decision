@@ -35,6 +35,13 @@ jobs:
       - name: Calcola il voto
         id: voto
         run: python3 planner/aggiorna.py
+      # Le mappe offline (circa 260 MB) stanno nel ramo mappe-offline, non in quello del sito. Se il download fallisce il sito esce lo stesso.
+      - name: Aggiungi le mappe offline
+        if: steps.voto.outputs.pubblica == 'true'
+        continue-on-error: true
+        run: |
+          git clone -q --depth 1 --branch mappe-offline "https://github.com/$GITHUB_REPOSITORY" /tmp/mappe
+          cp /tmp/mappe/*.mappa _site/offline/
       - uses: actions/upload-pages-artifact@v5
         if: steps.voto.outputs.pubblica == 'true'
         with:

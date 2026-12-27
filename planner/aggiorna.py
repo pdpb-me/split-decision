@@ -96,10 +96,12 @@ def pagina(V, relazioni_c2c):
               "ultime": ultime(relazioni_c2c, V["gite"])}
     # limiti geografici delle immagini delle mappe; una gita senza immagine resta senza mappa
     dati["mappe"] = json.loads((RADICE / "planner" / "mappe" / "mappe.json").read_text(encoding="utf-8"))
+    # peso in byte delle mappe offline; i file stanno nel ramo mappe-offline, li aggiunge il workflow
+    dati["offline"] = json.loads((RADICE / "planner" / "offline" / "pesi.json").read_text(encoding="utf-8"))
     shutil.rmtree(SITO, ignore_errors=True)
     SITO.mkdir()
     shutil.copy(RADICE / "planner" / "pagina.html", SITO / "index.html")
-    for d in ("font", "leaflet", "mappe", "prova-mappa"):
+    for d in ("font", "leaflet", "mappe", "offline"):
         shutil.copytree(RADICE / "planner" / d, SITO / d)
     (SITO / "dati.json").write_text(json.dumps(dati, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
