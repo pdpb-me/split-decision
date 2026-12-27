@@ -46,16 +46,18 @@ def compatta(g):
     out["pz"] = [g["prof_z"][i] for i in idx]
     out["ps"] = "".join(peggio(g["prof_stato"], i) for i in idx)
     out["pu"] = "".join(max(g["prof_sopra"][i:i + K]) for i in idx)
+    out["pd"] = "".join(max(g["prof_zona"][i:i + K]) for i in idx)
     out["pg"] = "".join(max(g["prof_grado"][i:i + K]) for i in idx)
     return out
 
 
 def pagina(V):
-    L = V["regole"]["limiti"]
+    L, O = V["regole"]["limiti"], V["regole"]["oltre"]
     regola = [
         f"Pericolo 1: {L['1']['critica']}° nella zona critica, nessun limite fuori.",
         f"Pericolo 2: {L['2']['critica']}° nella zona critica, {L['2']['fuori']}° fuori.",
         f"Pericolo 3: {L['3']['critica']}° ovunque, e niente pendii di 30° o più che scaricano sulla traccia.",
+        f"Oltre questi limiti un passaggio è da valutare. È oltre i limiti del metodo di riduzione a {O['2']}° con pericolo 2 e a {O['3']}° con pericolo 3, dove conta tutto il pendio e non solo la traccia. Fuori dalla zona critica vale un grado in meno.",
         "Pericolo 4 o 5: non si va.",
         "La pendenza è quella del terreno entro 20 m dalla traccia (almeno 300 m² a quella pendenza), senza contare i fianchi sotto una cresta.",
         "Un pendio sopra la traccia conta se la linea di massima pendenza arriva entro 30 m dalla traccia in meno di 350 m, con un angolo di almeno 22°. Quelli nel bosco valgono come nota.",

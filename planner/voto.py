@@ -14,13 +14,21 @@ Colore della gita:
   rosso   pericolo 4 su un tratto;
           con pericolo 3: più di 100 m di traccia oltre il limite, o più di 40 m oltre il limite di almeno 5°,
           o più di 200 m di traccia sotto pendii ripidi nella zona critica;
-          con pericolo 1-2: più di 100 m oltre il limite di almeno 5° (cioè 35° in zona critica con pericolo 2)
+          con pericolo 1-2: più di 40 m di traccia "oltre" (vedi sotto)
   giallo  con pericolo 3: almeno 40 m oltre il limite, o più di 60 m sotto pendii ripidi in zona critica,
           o più di 150 m sotto pendii ripidi fuori zona critica;
           con pericolo 1-2: più di 40 m oltre il limite in zona critica, o più di 100 m fuori, o più di 20 m oltre
-          il limite di 5°, o più di 150 m sotto pendii di almeno 35° in zona critica
+          il limite di 5°, o più di 150 m sotto pendii di almeno 35° in zona critica;
+          con pericolo 3 anche il verde diventa giallo se c'è un punto "oltre"
   verde   il resto
   senza bollettino   se manca il pericolo anche solo su un tratto (e il resto non è già rosso): mai un verde a metà
+"Oltre" = limiti del metodo di riduzione (https://files.bergpunkt.ch/mb_hangneigungsmesser.pdf):
+        pericolo 2: 40° entro 20 m dalla traccia
+        pericolo 3: 35° su tutto il pendio (entro 70 m dalla traccia, o sopra se scarica sulla traccia)
+        pericolo 4-5: sempre
+  Fuori dalla zona critica vale un grado in meno; la quota si sconta una volta sola, perché il grado cambia già con lei.
+Per ogni gita si dice anche dove comincia il problema salendo: "dentro i limiti" fin dove non c'è niente da valutare,
+poi "da valutare", poi "oltre".
 I pendii ripidi sopra la traccia coperti da bosco (ESA WorldCover) non fanno scattare il rosso: contano come nota.
 """
 import collections, datetime, json
@@ -32,7 +40,8 @@ SECT = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"]
 REGOLE = {
     "limiti": {"1": {"critica": 40, "fuori": None}, "2": {"critica": 30, "fuori": 35}, "3": {"critica": 30, "fuori": 30}},
     "margine_forte": 5,
-    "rosso": {"p3_oltre_m": 100, "p3_forte_m": 40, "p3_sopra_critica_m": 200, "p12_forte_m": 100},
+    "oltre": {"1": None, "2": 40, "3": 35},   # metodo di riduzione, nella zona critica
+    "rosso": {"p3_oltre_m": 100, "p3_forte_m": 40, "p3_sopra_critica_m": 200, "p12_oltre_m": 40},
     "giallo": {"p3_oltre_m": 20, "p3_sopra_critica_m": 60, "sopra_attenzione_m": 150,
                "p12_oltre_critica_m": 40, "p12_oltre_fuori_m": 100, "p12_forte_m": 20},
     "celle_min_sopra": 3,
@@ -54,6 +63,97 @@ def tratti_contigui(flags):
 
 def esp_txt(sett):
     return "-".join(SECT[s] for s in sorted(set(sett), key=lambda s: (s + 4) % 8)) if sett else ""
+
+
+def grado_locale(b, z, sett):
+    """grado del metodo di riduzione: uno in meno fuori dalla zona critica."""
+    d = b.grado(z)
+    pr = [p for p in b.problemi if p["tipo"] not in ("no_distinct_avalanche_problem", "favourable_situation")]
+    if d in (0, 4, 5) or not pr or sett is None or b.critici(z, sett):
+        return d
+    if d < b.max and any(not p["asp"] or sett in p["asp"] for p in pr):
+        return d   # la quota è già scontata nel grado
+    return max(1, d - 1)
+
+
+def oltre_metodo(t, k, b, R):
+    """pendii oltre i limiti del metodo di riduzione al punto k: [(dove, pendenza, settore, quota)]."""
+    z, sett, L, out = t["z"][k], t["a"][k], R["oltre"], []
+    if b.grado(z) >= 4:
+        return [("traccia", t["sv"][k], sett, z)]
+    lim = L.get(str(grado_locale(b, z, sett)))
+    if lim and t["sv"][k] >= lim:
+        out.append(("traccia", t["sv"][k], sett, z))
+    for sc, n30, n35, n40, zmin, zmax, smax, n30b in t["up"][k]:
+        if n30 - n30b < R["celle_min_sopra"]:
+            continue
+        if b.grado(zmax) >= 4 or (grado_locale(b, zmax, sc) == 3 and n35 >= R["celle_min_sopra"]):
+            out.append(("sopra", smax, sc, zmax))
+    for sc, sl, zz in t["lato"][k]:
+        if b.grado(zz) < 4 and grado_locale(b, zz, sc) == 3 and sl >= L["3"]:
+            out.append(("accanto", sl, sc, zz))
+    return out
+
+
+def fin_dove(t, zone, livello):
+    """salendo dal fondo: indice del primo punto di un tratto di almeno 40 m con zona >= livello, o None."""
+    di_fila = 0
+    for k in range(t["n"] - 1, -1, -1):
+        di_fila = di_fila + 1 if zone[k] >= livello else 0
+        if di_fila == 2:
+            return k + 1
+    return None
+
+
+def dove(t, reg, boll, zone, oltre, over, up):
+    """dove comincia il problema salendo dalla partenza, in dati e in una frase."""
+    z, n, fondo = t["z"], t["n"], t["z"][-1]
+    tappe = {}
+    for nome, liv in (("valutare", 1), ("oltre", 2)):
+        k = fin_dove(t, zone, liv)
+        if k is None:
+            tappe[nome] = None
+            continue
+        a = k
+        while a > 0 and (zone[a - 1] >= liv or (a > 1 and zone[a - 2] >= liv)):
+            a -= 1
+        ent = []
+        for j in range(a, k + 1):
+            if zone[j] < liv:
+                continue
+            ent += oltre[j]
+            if liv == 1 and over[j]:
+                ent.append(("traccia", t["sv"][j], t["a"][j], z[j]))
+            if liv == 1 and up[j]:
+                ent += [("sopra", e[6], e[0], e[5]) for e in t["up"][j] if e[1] - e[7] >= REGOLE["celle_min_sopra"]]
+        b = boll[reg[k]]
+        quota = max(z[k:])
+        tappe[nome] = {"quota": quota, "salita_m": quota - fondo, "lungo_m": (k - a + 1) * PASSO, "quota_tratto": [min(z[a:k + 1]), max(z[a:k + 1])],
+                       "pend": max(e[1] for e in ent), "esp": esp_txt([e[2] for e in ent if e[2] is not None]),
+                       "tipo": [x for x in ("traccia", "sopra", "accanto") if any(e[0] == x for e in ent)],
+                       "grado": max(b.grado(e[3]) for e in ent),
+                       "problemi": sorted({eaws.PROB_IT[p] for e in ent if e[2] is not None for p in b.critici(e[3], e[2])})}
+    v, o = tappe["valutare"], tappe["oltre"]
+
+    def pezzo(x):
+        luogo = {"traccia": "sulla traccia", "sopra": "sopra la traccia", "accanto": "accanto alla traccia"}
+        if len(x["tipo"]) > 1:
+            luogo |= {"sopra": "sopra", "accanto": "accanto"}
+        q = x["quota_tratto"]
+        return (f"pendii fino a {x['pend']}° " + " e ".join(luogo[i] for i in x["tipo"]) + (f", esposizione {x['esp']}" if x["esp"] else "")
+                + f", tra {q[0]} e {q[1]} m" + (f" ({', '.join(x['problemi'])})" if x["problemi"] else ""))
+    if not v:
+        testo = "Dentro i limiti fino in cima."
+    else:
+        testo = (f"Dentro i limiti fino a {v['quota']} m ({v['salita_m']} m di salita)." if v["salita_m"] >= 100
+                 else "Da valutare quasi dalla partenza.")
+        if not o:
+            testo += f" Primo passaggio da valutare: {pezzo(v)}."
+        elif o["quota"] - v["quota"] < 30:
+            testo += f" Da lì oltre i limiti: {pezzo(o)}."
+        else:
+            testo += f" Primo passaggio da valutare: {pezzo(v)}. Oltre i limiti da {o['quota']} m ({o['salita_m']} m di salita): {pezzo(o)}."
+    return {"testo": testo, **tappe}
 
 
 def valuta(t, reg, boll, R=REGOLE):
@@ -101,6 +201,10 @@ def valuta(t, reg, boll, R=REGOLE):
     noti = [d for d in D if d]
     dmax, dmin = (max(noti), min(noti)) if noti else (None, None)
 
+    oltre = [oltre_metodo(t, k, boll[reg[k]], R) if reg[k] in boll else [] for k in range(n)]
+    zone = [2 if oltre[k] else 1 if over[k] or up_core[k] or up_att[k] else 0 for k in range(n)]
+    O12 = m([bool(oltre[k]) and D[k] in (1, 2) for k in range(n)]); O3 = m([bool(oltre[k]) and D[k] == 3 for k in range(n)])
+
     # tratti critici (per il motivo e per la scheda)
     segm = []
     for a, b_ in tratti_contigui(over):
@@ -124,12 +228,13 @@ def valuta(t, reg, boll, R=REGOLE):
     elif quattro:
         colore = "rosso"
     elif (V3 > R["rosso"]["p3_oltre_m"] or Vs3 > R["rosso"]["p3_forte_m"] or Uc > R["rosso"]["p3_sopra_critica_m"]
-          or Vs12 > R["rosso"]["p12_forte_m"]):
+          or O12 > R["rosso"]["p12_oltre_m"]):
         colore = "rosso"
     elif len(noti) < n:
         colore = "senza bollettino"
     elif (V3 > R["giallo"]["p3_oltre_m"] or Uc > R["giallo"]["p3_sopra_critica_m"] or Ua > R["giallo"]["sopra_attenzione_m"]
-          or Vc12 > R["giallo"]["p12_oltre_critica_m"] or Vf12 > R["giallo"]["p12_oltre_fuori_m"] or Vs12 > R["giallo"]["p12_forte_m"]):
+          or Vc12 > R["giallo"]["p12_oltre_critica_m"] or Vf12 > R["giallo"]["p12_oltre_fuori_m"] or Vs12 > R["giallo"]["p12_forte_m"]
+          or O12 or O3):
         colore = "giallo"
     else:
         colore = "verde"
@@ -175,10 +280,12 @@ def valuta(t, reg, boll, R=REGOLE):
         "colore": colore, "motivo": ". ".join(frasi) + ".", "grado_max": dmax, "grado_min": dmin,
         "oltre_m": Vt, "oltre_critica_m": Vc, "oltre_fuori_m": Vf, "forte_m": Vs, "sopra_critica_m": Uc, "sopra_attenzione_m": Ua, "sopra_bosco_m": Ub,
         "tratti_critici": segm, "pendii_sopra": sopra,
+        "dove": dove(t, reg, boll, zone, oltre, over, [x or y for x, y in zip(up_core, up_att)]) if len(noti) == n else None,
         # per il profilo: quota e stato di ogni punto (0 ok, 1 oltre il limite, 2 oltre di 5°, 4 pericolo 4, - senza bollettino)
         "prof_z": t["z"],
         "prof_stato": "".join("-" if D[k] is None else "4" if D[k] >= 4 else "2" if strong[k] else "1" if over[k] else "0" for k in range(n)),
         "prof_sopra": "".join("2" if up_core[k] else "1" if up_att[k] else "0" for k in range(n)),
+        "prof_zona": "".join(map(str, zone)),   # 0 dentro i limiti, 1 da valutare, 2 oltre
         "prof_grado": "".join(str(d or 0) for d in D),
         "microregioni": [{"id": r, "nome": bs[r].nome, "fonte": bs[r].fonte} for r in bs] or [{"id": r} for r in dict.fromkeys(reg)],
         "punteggio": (5000 if quattro else 0) + 3 * V3 + Vc12 + Vf12 // 2 + 2 * Vs + 2 * Uc + Ua // 2,

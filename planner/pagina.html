@@ -156,8 +156,8 @@ td.num{white-space:nowrap}
     <div class="card"><h3>I colori</h3>
       <ul>
         <li><b>Verde:</b> nessun tratto, o al massimo 40 m, oltre il limite.</li>
-        <li><b>Giallo:</b> uno o più passaggi oltre il limite, da valutare sul posto o da aggirare. Con pericolo 3 basta un tratto di 40 m.</li>
-        <li><b>Rosso:</b> pericolo 4 o 5, oppure tratti lunghi oltre il limite: più di 100 m con pericolo 3, più di 100 m oltre il limite di 5° con pericolo 1-2, oppure più di 200 m sotto pendii ripidi in zona critica con pericolo 3.</li>
+        <li><b>Giallo:</b> uno o più passaggi oltre il limite, da valutare sul posto o da aggirare. Con pericolo 3 basta un tratto di 40 m, o un pendio di 35° accanto alla traccia. La gita dice fin dove si resta dentro i limiti salendo.</li>
+        <li><b>Rosso:</b> pericolo 4 o 5, oppure tratti lunghi oltre il limite: più di 100 m con pericolo 3, più di 40 m a 40° o più nella zona critica con pericolo 2, oppure più di 200 m sotto pendii ripidi in zona critica con pericolo 3.</li>
         <li><b>Senza bollettino:</b> manca il grado di pericolo anche solo su un tratto, quindi non c'è voto.</li>
       </ul></div>
     <div class="card"><h3>La neve</h3>
@@ -166,6 +166,7 @@ td.num{white-space:nowrap}
     <div class="card"><h3>Cosa non vede</h3>
       <ul>
         <li>I traversi sono misurati sulla traccia di salita: una strada nel bosco conta come traverso anche se è comoda, e in discesa si può uscire dalla traccia. Soglie ancora da tarare.</li>
+        <li>Le valanghe che partono da più di 350 m sopra la traccia: "dentro i limiti" non le esclude.</li>
         <li>Com'è la neve oggi: le relazioni dicono com'era nei giorni scorsi.</li>
         <li>Meteo, vento del giorno e visibilità.</li>
         <li>La traccia vera: la linea è quella di Camptocamp o della rete di swisstopo e può scartare di 20-30 m.</li>
@@ -206,7 +207,7 @@ td.num{white-space:nowrap}
   const PEN = {verde:0, giallo:300, rosso:800};
   const NEVE = ['confermata','stimata','improbabile'];
   const NPEN = {confermata:0, stimata:250, improbabile:3000};
-  let st = {col:['verde','giallo','rosso',SB], neve:['confermata','stimata','improbabile'], area:'', auto:999, peso:1};
+  let st = {col:['verde','giallo','rosso',SB], neve:['confermata','stimata','improbabile'], area:'', auto:999, peso:0.3};
   try { const s = JSON.parse(localStorage.getItem('split-decision-filtri')||'null'); if (s) st = Object.assign(st, s); } catch(e){}
   let q = '';
   const norm = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -273,7 +274,7 @@ td.num{white-space:nowrap}
   }
 
   function dettagli(g){
-    let h = profilo(g);
+    let h = `<p class="why">${esc(g.motivo)}</p>` + profilo(g);
     if (g.tratti_critici.length) h += `<div><div class="lbl">Tratti oltre il limite</div><div class="tw"><table><thead><tr><th>Quota</th><th>Lunghezza</th><th>Pendenza</th><th>Esposizione</th><th>Pericolo</th><th>Limite</th><th>Problema</th></tr></thead><tbody>` +
       g.tratti_critici.map(t => `<tr><td class="num">${t.quota[1]-t.quota[0] < 10 ? t.quota[0] : t.quota[0] + '-' + t.quota[1]} m</td><td class="num">${t.lungo_m} m</td><td class="num">fino a ${t.pend}°</td><td>${esc(t.esp)}</td><td class="num">${t.grado}</td><td class="num">${t.limite}°</td><td>${esc(t.problemi.join(', ') || 'fuori zona critica')}</td></tr>`).join('') + `</tbody></table></div></div>`;
     if (g.pendii_sopra.length) h += `<div><div class="lbl">Pendii ripidi che scaricano sulla traccia</div><div class="tw"><table><thead><tr><th>Quota traccia</th><th>Tratto</th><th>Quota pendii</th><th>Pendenza max</th><th>Superficie</th><th>Esposizione</th><th>Zona critica</th></tr></thead><tbody>` +
@@ -301,8 +302,7 @@ td.num{white-space:nowrap}
   const gulliver = g => 'https://www.gulliver.it/?s=' + encodeURIComponent(g.nome.split(/ \/ | - | \(|, /)[0].replace(/ o .*$/, '').trim());
 
   function riga(g){
-    const dc = g.discesa_classe;
-    const dtag = dc ? `<span class="tag d${dc[0]}" title="discesa per tavola: tratti a spinta">discesa ${dc === 'verde' ? 'verde' : dc === 'giallo' ? 'gialla' : 'rossa'}${g.push_m != null ? ' · ' + km(g.push_m) + ' a spinta' : ''}</span>` : '';
+    const dtag = g.push_m != null ? `<span class="tag" title="discesa per tavola: tratti quasi piani o in risalita, da fare a spinta">${km(g.push_m)} a spinta</span>` : '';
     const N = g.neve;
     const TV = g.traversi;
     const ttag = TV && TV.classe !== 'pochi' ? `<span class="tag${TV.classe === 'lunghi' ? ' tl' : ''}" title="traversi: tratti di almeno 80 m con il pendio di lato di 20° o più; il più lungo è di ${TV.traverso_max_m} m, ${TV.aperto_m} m fuori dal bosco">traversi ${TV.classe} · ${km(TV.traversi_m)}</span>` : '';
@@ -313,7 +313,7 @@ td.num{white-space:nowrap}
       <div class="top"><div><span class="name">${esc(g.nome)}</span> <span class="var">${esc(g.variante || '')}</span></div>
         <div class="badges"><span class="pill ${g.colore}">${NOME[g.colore] || g.colore}</span>${g.grado_max ? dgr(g.grado_min, g.grado_max) : ''}${ntag}${dtag}${ttag}</div></div>
       <div class="meta"><span>${esc(g.area)}</span>${g.extra && g.extra.startsWith('da ') ? `<span>${esc(g.extra)}</span>` : ''}<span>da <b>${esc(g.partenza || 'n.d.')}</b></span><span><b class="num">${esc(g.dislivello || '?')} m</b> di dislivello</span><span>cima <b class="num">${g.quota_cima} m</b></span><span>auto ${g.auto_stimata ? 'circa ' : ''}<b class="num">${ore(g.auto_min)}</b>${g.auto_stimata ? ' (stima)' : ''}</span><span>${esc(g.livello || '')} ${esc(g.labande || '')}</span></div>
-      <p class="why">${esc(g.motivo)}</p>
+      <p class="why">${esc(g.dove ? g.dove.testo : g.motivo)}</p>
       ${snow}${valv}
       ${g.avvisi.length ? `<p class="warnline">Attenzione: ${esc(g.avvisi.join('; '))}.</p>` : ''}
       <details data-g="${esc(g.gid)}"><summary>Profilo, tratti critici, traversi, relazioni e stazioni</summary><div class="det"></div></details>
