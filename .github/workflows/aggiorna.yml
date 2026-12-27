@@ -1,0 +1,68 @@
+# Ricalcola il voto e pubblica il sito su GitHub Pages.
+# Il bollettino del giorno dopo esce verso le 17 ora italiana; SLF lo aggiorna verso le 8.
+# I cron sono in UTC: 16:23 = 17:23 d'inverno (18:23 con l'ora legale). Minuti lontani dall'ora piena, dove GitHub ritarda di più.
+# Se il calcolo fallisce resta online l'ultima pagina, che mostra la sua data e avvisa da sola quando è vecchia.
+name: Aggiorna il sito
+
+on:
+  schedule:
+    - cron: "23 16 * 11,12,1-5 *"
+    - cron: "23 18 * 11,12,1-5 *"
+    - cron: "37 7 * 11,12,1-5 *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: sito
+  cancel-in-progress: false
+
+jobs:
+  calcola:
+    if: github.ref_name == 'main'   # solo dal ramo pubblicato
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write   # salva il voto del giorno in storico/
+    outputs:
+      pubblica: ${{ steps.voto.outputs.pubblica }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Calcola il voto
+        id: voto
+        run: python3 planner/aggiorna.py
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.voto.outputs.pubblica == 'true'
+        with:
+          path: _site
+      # Lo storico serve a rivedere le soglie; il commit evita anche che GitHub sospenda il cron dopo 60 giorni senza attività.
+      - name: Salva lo storico
+        if: steps.voto.outputs.pubblica == 'true'
+        continue-on-error: true
+        env:
+          DATA: ${{ steps.voto.outputs.data }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add storico
+          git diff --cached --quiet && exit 0
+          git commit -m "Voto del $DATA"
+          git push
+
+  pubblica:
+    needs: calcola
+    if: needs.calcola.outputs.pubblica == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

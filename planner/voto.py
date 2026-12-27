@@ -1,0 +1,220 @@
+"""Voto valanghe per gita: incrocia il bollettino del giorno con il terreno misurato tratto per tratto.
+
+Input: dati/catalogo.json e dati/tratti.json (terreno già misurato), bollettini EAWS (eaws.py), neve (neve.py).
+
+Regola (punto di partenza, da tarare). Per ogni punto della traccia (uno ogni 20 m):
+  - grado di pericolo alla quota del punto, nella microregione del punto;
+  - "zona critica" = esposizione e quota del punto dentro quelle di un problema valanghivo del bollettino;
+  - limite di pendenza entro 20 m dalla traccia:
+        pericolo 1: 40° nella zona critica, nessun limite fuori
+        pericolo 2: 30° nella zona critica, 35° fuori
+        pericolo 3: 30° ovunque, e niente pendii >= 30° che scaricano sulla traccia
+        pericolo 4-5: no
+Colore della gita:
+  rosso   pericolo 4 su un tratto;
+          con pericolo 3: più di 100 m di traccia oltre il limite, o più di 40 m oltre il limite di almeno 5°,
+          o più di 200 m di traccia sotto pendii ripidi nella zona critica;
+          con pericolo 1-2: più di 100 m oltre il limite di almeno 5° (cioè 35° in zona critica con pericolo 2)
+  giallo  con pericolo 3: almeno 40 m oltre il limite, o più di 60 m sotto pendii ripidi in zona critica,
+          o più di 150 m sotto pendii ripidi fuori zona critica;
+          con pericolo 1-2: più di 40 m oltre il limite in zona critica, o più di 100 m fuori, o più di 20 m oltre
+          il limite di 5°, o più di 150 m sotto pendii di almeno 35° in zona critica
+  verde   il resto
+  senza bollettino   se manca il pericolo anche solo su un tratto (e il resto non è già rosso): mai un verde a metà
+I pendii ripidi sopra la traccia coperti da bosco (ESA WorldCover) non fanno scattare il rosso: contano come nota.
+"""
+import collections, datetime, json
+from zoneinfo import ZoneInfo
+
+import eaws, neve
+
+SECT = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"]
+REGOLE = {
+    "limiti": {"1": {"critica": 40, "fuori": None}, "2": {"critica": 30, "fuori": 35}, "3": {"critica": 30, "fuori": 30}},
+    "margine_forte": 5,
+    "rosso": {"p3_oltre_m": 100, "p3_forte_m": 40, "p3_sopra_critica_m": 200, "p12_forte_m": 100},
+    "giallo": {"p3_oltre_m": 20, "p3_sopra_critica_m": 60, "sopra_attenzione_m": 150,
+               "p12_oltre_critica_m": 40, "p12_oltre_fuori_m": 100, "p12_forte_m": 20},
+    "celle_min_sopra": 3,
+}
+PASSO = 20
+
+
+def tratti_contigui(flags):
+    """gruppi di punti consecutivi (tollerando un buco di un punto)."""
+    out, cur = [], None
+    for i, f in enumerate(flags):
+        if f:
+            if cur and i - cur[1] <= 2:
+                cur[1] = i
+            else:
+                cur = [i, i]; out.append(cur)
+    return out
+
+
+def esp_txt(sett):
+    return "-".join(SECT[s] for s in sorted(set(sett), key=lambda s: (s + 4) % 8)) if sett else ""
+
+
+def valuta(t, reg, boll, R=REGOLE):
+    n = t["n"]
+    D, crit, lim, over, strong, up_core, up_att, up_bosco = [], [], [], [], [], [], [], []
+    manca = set()
+    for k in range(n):
+        b = boll.get(reg[k])
+        z, sett = t["z"][k], t["a"][k]
+        if not b:
+            manca.add(reg[k]); D.append(None); crit.append([]); lim.append(None)
+            over.append(False); strong.append(False); up_core.append(False); up_att.append(False); up_bosco.append(False)
+            continue
+        d = b.grado(z); c = b.critici(z, sett)
+        D.append(d); crit.append(c)
+        L = None
+        if d in (1, 2, 3):
+            L = R["limiti"][str(d)]["critica" if c else "fuori"]
+        lim.append(L)
+        sv = t["sv"][k]
+        over.append(L is not None and sv >= L)
+        strong.append(L is not None and sv >= L + R["margine_forte"])
+        uc = ua = ub = False
+        for sc, n30, n35, n40, zmin, zmax, smax, n30b in t["up"][k]:
+            du = b.grado(zmax); cu = b.critici(zmax, sc)
+            aperte = n30 - n30b
+            if du >= 3:
+                if aperte >= R["celle_min_sopra"]:
+                    if cu: uc = True
+                    else: ua = True
+                elif n30 >= R["celle_min_sopra"]:
+                    ub = True
+            elif du == 2 and cu and n35 >= R["celle_min_sopra"] and aperte >= R["celle_min_sopra"]:
+                ua = True
+        up_core.append(uc); up_att.append(ua); up_bosco.append(ub)
+
+    m = lambda fl: PASSO * sum(fl)
+    Vt, Vs, Uc, Ua, Ub = m(over), m(strong), m(up_core), m(up_att), m(up_bosco)
+    V3 = m([over[k] and D[k] == 3 for k in range(n)]); Vs3 = m([strong[k] and D[k] == 3 for k in range(n)])
+    Vc12 = m([over[k] and D[k] in (1, 2) and bool(crit[k]) for k in range(n)])
+    Vf12 = m([over[k] and D[k] in (1, 2) and not crit[k] for k in range(n)])
+    Vs12 = Vs - Vs3
+    Vc = V3 + Vc12; Vf = Vf12
+    quattro = [k for k in range(n) if D[k] and D[k] >= 4]
+    noti = [d for d in D if d]
+    dmax, dmin = (max(noti), min(noti)) if noti else (None, None)
+
+    # tratti critici (per il motivo e per la scheda)
+    segm = []
+    for a, b_ in tratti_contigui(over):
+        ks = [k for k in range(a, b_ + 1) if over[k]]
+        segm.append({"da_m": a * PASSO, "lungo_m": (b_ - a + 1) * PASSO, "quota": [min(t["z"][a:b_ + 1]), max(t["z"][a:b_ + 1])],
+                     "pend": max(t["sv"][k] for k in ks), "esp": esp_txt([t["a"][k] for k in ks if t["a"][k] is not None]),
+                     "grado": max(D[k] for k in ks), "limite": min(lim[k] for k in ks),
+                     "problemi": sorted({p for k in ks for p in crit[k]})})
+    sopra = []
+    for a, b_ in tratti_contigui([x or y for x, y in zip(up_core, up_att)]):
+        ent = [e for k in range(a, b_ + 1) for e in t["up"][k]]
+        if not ent:
+            continue
+        sopra.append({"da_m": a * PASSO, "lungo_m": (b_ - a + 1) * PASSO, "quota_traccia": [min(t["z"][a:b_ + 1]), max(t["z"][a:b_ + 1])],
+                      "quota_pendii": [min(e[4] for e in ent), max(e[5] for e in ent)], "pend_max": max(e[6] for e in ent),
+                      "ettari": round(sum(e[1] for e in ent) / 100, 1), "esp": esp_txt([e[0] for e in ent]),
+                      "zona_critica": any(up_core[a:b_ + 1])})
+
+    if not noti:
+        colore = "senza bollettino"
+    elif quattro:
+        colore = "rosso"
+    elif (V3 > R["rosso"]["p3_oltre_m"] or Vs3 > R["rosso"]["p3_forte_m"] or Uc > R["rosso"]["p3_sopra_critica_m"]
+          or Vs12 > R["rosso"]["p12_forte_m"]):
+        colore = "rosso"
+    elif len(noti) < n:
+        colore = "senza bollettino"
+    elif (V3 > R["giallo"]["p3_oltre_m"] or Uc > R["giallo"]["p3_sopra_critica_m"] or Ua > R["giallo"]["sopra_attenzione_m"]
+          or Vc12 > R["giallo"]["p12_oltre_critica_m"] or Vf12 > R["giallo"]["p12_oltre_fuori_m"] or Vs12 > R["giallo"]["p12_forte_m"]):
+        colore = "giallo"
+    else:
+        colore = "verde"
+
+    # motivo in chiaro
+    bs = {reg[k]: boll[reg[k]] for k in range(n) if reg[k] in boll}
+    b0 = boll.get(reg[0]) or (list(bs.values())[0] if bs else None)
+    frasi = []
+    if b0:
+        if dmax == dmin:
+            frasi.append(f"Pericolo {dmax} su tutta la gita")
+        else:
+            soglia = min(t["z"][k] for k in range(n) if D[k] == dmax)
+            frasi.append(f"Pericolo {dmax} sopra {round(soglia, -1)} m circa, {dmin} sotto")
+        pr = []
+        for p in b0.problemi:
+            if p["tipo"] in eaws.PROB_IT and p["tipo"] not in ("no_distinct_avalanche_problem", "favourable_situation"):
+                q = (f" sopra {p['lo']} m" if p["lo"] else "") + (f" sotto {p['hi']} m" if p["hi"] else "")
+                e = "tutte le esposizioni" if len(p["asp"]) in (0, 8) else esp_txt(p["asp"])
+                pr.append(f"{eaws.PROB_IT[p['tipo']]} ({e}{q})")
+        if pr:
+            frasi.append("Problemi: " + "; ".join(dict.fromkeys(pr)))
+    if quattro:
+        frasi.append(f"Pericolo 4 tra {min(t['z'][k] for k in quattro)} e {max(t['z'][k] for k in quattro)} m: non si va")
+    if segm:
+        big = sorted(segm, key=lambda s: -s["lungo_m"])[:3]
+        extra = [x for x in (f"{Vc} m in zona critica" if Vc else "", f"{Vs} m di almeno 5°" if Vs else "") if x]
+        qt = lambda q: f"{q[0]} m" if q[1] - q[0] < 10 else f"{q[0]}-{q[1]} m"
+        frasi.append(f"{Vt} m di traccia oltre il limite" + (f" ({', '.join(extra)})" if extra else "") + ": " + "; ".join(
+            f"{s['lungo_m']} m fino a {s['pend']}° a {qt(s['quota'])} {s['esp']}"
+            + (f" in zona {', '.join(eaws.PROB_IT[p] for p in s['problemi'])}" if s["problemi"] else "") for s in big))
+    elif noti and not quattro:
+        frasi.append("Nessun tratto oltre il limite di pendenza")
+    if Uc:
+        frasi.append(f"{Uc} m di traccia sotto pendii ripidi nella zona critica")
+    if Ua:
+        frasi.append(f"{Ua} m di traccia sotto pendii ripidi da tenere d'occhio")
+    if Ub:
+        frasi.append(f"{Ub} m di traccia sotto pendii ripidi boscati")
+    if manca:
+        frasi.append("Bollettino mancante per " + ", ".join(sorted(x or "zona senza microregione" for x in manca)))
+    return {
+        "colore": colore, "motivo": ". ".join(frasi) + ".", "grado_max": dmax, "grado_min": dmin,
+        "oltre_m": Vt, "oltre_critica_m": Vc, "oltre_fuori_m": Vf, "forte_m": Vs, "sopra_critica_m": Uc, "sopra_attenzione_m": Ua, "sopra_bosco_m": Ub,
+        "tratti_critici": segm, "pendii_sopra": sopra,
+        # per il profilo: quota e stato di ogni punto (0 ok, 1 oltre il limite, 2 oltre di 5°, 4 pericolo 4, - senza bollettino)
+        "prof_z": t["z"],
+        "prof_stato": "".join("-" if D[k] is None else "4" if D[k] >= 4 else "2" if strong[k] else "1" if over[k] else "0" for k in range(n)),
+        "prof_sopra": "".join("2" if up_core[k] else "1" if up_att[k] else "0" for k in range(n)),
+        "prof_grado": "".join(str(d or 0) for d in D),
+        "microregioni": [{"id": r, "nome": bs[r].nome, "fonte": bs[r].fonte} for r in bs] or [{"id": r} for r in dict.fromkeys(reg)],
+        "punteggio": (5000 if quattro else 0) + 3 * V3 + Vc12 + Vf12 // 2 + 2 * Vs + 2 * Uc + Ua // 2,
+    }
+
+
+def calcola(data, boll, manca, relazioni, stazioni, avvisi):
+    """voto di tutte le gite del catalogo: dizionario pronto per la pagina."""
+    cat = json.loads((eaws.DATI / "catalogo.json").read_text(encoding="utf-8"))
+    tratti = {t["gid"]: t for t in json.loads((eaws.DATI / "tratti.json").read_text(encoding="utf-8"))}
+    T = [tratti[g["gid"]] for g in cat]
+    rels, staz = neve.prepara_relazioni(relazioni), neve.prepara_stazioni(stazioni)
+    mod = neve.modello([tuple(t["pts"][-1]) for t in T] + [tuple(t["pts"][len(t["pts"]) // 2]) for t in T], data)
+    if all(x is None for x in mod):
+        avvisi = avvisi + ["Modello meteo della neve non disponibile."]
+    out = []
+    for i, (g, t) in enumerate(zip(cat, T)):
+        v = valuta(t, t["reg"], boll)
+        v["neve"] = neve.stato(t, rels, data, eaws.microregione(*t["pts"][len(t["pts"]) // 2]), (mod[i], mod[len(T) + i]), staz)
+        bosco = [b for b in t.get("b", []) if b is not None]
+        v.update(g)
+        v.update({"quota_cima": t["z"][0], "quota_fondo": t["z"][-1], "bosco_pct": round(sum(bosco) / len(bosco)) if bosco else None})
+        out.append(v)
+    ordine = {"verde": 0, "giallo": 1, "rosso": 2, "senza bollettino": 3}
+    out.sort(key=lambda v: (ordine[v["colore"]], v["punteggio"]))
+    roma = ZoneInfo("Europe/Rome")
+    fonti = []
+    for r in eaws.REGIONI:
+        b = next((x for k, x in boll.items() if eaws.regione_di(k) == r), None)
+        pub = None
+        if b and b.pubblicato:
+            pub = datetime.datetime.fromisoformat(b.pubblicato.replace("Z", "+00:00")).astimezone(roma).strftime("%d/%m alle %H:%M")
+        fonti.append({"regione": r, "nome": eaws.NOMI[r], "pubblicato": pub})
+    print(data, dict(collections.Counter(v["colore"] for v in out)), dict(collections.Counter(v["neve"]["stato"] for v in out)))
+    return {"data": data, "creato": datetime.datetime.now(roma).strftime("%d/%m/%Y alle %H:%M"), "regole": REGOLE,
+            "bollettini_mancanti": [eaws.NOMI[r] for r in manca], "fonti": fonti, "avvisi": avvisi, "gite": out,
+            "relazioni": {"n": len(rels), "fonti": dict(collections.Counter(r["fonte"] for r in rels)),
+                          "ultima": max((r["data"] for r in rels), default=None), "giorni": neve.GIORNI,
+                          "stazioni": len(staz), "portage_ok": neve.PORTAGE_OK, "portage_max": neve.PORTAGE_MAX, "stima_km": neve.STIMA_KM}}

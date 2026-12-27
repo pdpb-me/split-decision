@@ -1,0 +1,7726 @@
+[
+ {
+  "gid": "buelenhorn-da-monstein-per-la-inneralp-47420",
+  "nome": "Büelenhorn",
+  "variante": "da Monstein per la Inneralp",
+  "area": "Engadina e Bregaglia",
+  "zona": "Engadina e Bregaglia",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S3 / PD",
+  "dislivello": "1181",
+  "esposizione": "NE",
+  "partenza": "Monstein",
+  "auto_min": 166,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 1080,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/47420",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 3 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1920,
+   "traverso_max_m": 620,
+   "aperto_m": 360,
+   "forte_m": 660,
+   "piano_m": 540,
+   "tratti": [
+    {
+     "da_m": 3680,
+     "lungo_m": 200,
+     "quota": [
+      1849,
+      1859
+     ],
+     "trav_max": 40,
+     "trav_medio": 30,
+     "forte_m": 80,
+     "piano_m": 80,
+     "pendenza_traccia": 3.4,
+     "valle": "sinistra",
+     "bosco_pct": 11
+    },
+    {
+     "da_m": 3960,
+     "lungo_m": 520,
+     "quota": [
+      1779,
+      1836
+     ],
+     "trav_max": 42,
+     "trav_medio": 32,
+     "forte_m": 280,
+     "piano_m": 60,
+     "pendenza_traccia": 6.2,
+     "valle": "sinistra",
+     "bosco_pct": 69
+    },
+    {
+     "da_m": 4520,
+     "lungo_m": 620,
+     "quota": [
+      1698,
+      1771
+     ],
+     "trav_max": 31,
+     "trav_medio": 26,
+     "forte_m": 20,
+     "piano_m": 80,
+     "pendenza_traccia": 6.6,
+     "valle": "sinistra",
+     "bosco_pct": 76
+    },
+    {
+     "da_m": 5180,
+     "lungo_m": 260,
+     "quota": [
+      1675,
+      1694
+     ],
+     "trav_max": 36,
+     "trav_medio": 30,
+     "forte_m": 140,
+     "piano_m": 100,
+     "pendenza_traccia": 4.3,
+     "valle": "sinistra",
+     "bosco_pct": 99
+    },
+    {
+     "da_m": 5480,
+     "lungo_m": 160,
+     "quota": [
+      1654,
+      1666
+     ],
+     "trav_max": 35,
+     "trav_medio": 30,
+     "forte_m": 80,
+     "piano_m": 60,
+     "pendenza_traccia": 3.7,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 5680,
+     "lungo_m": 160,
+     "quota": [
+      1646,
+      1648
+     ],
+     "trav_max": 35,
+     "trav_medio": 28,
+     "forte_m": 60,
+     "piano_m": 160,
+     "pendenza_traccia": -1.4,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "chaiserstuel-traversata-da-bannalp-per-la-isenthal-con-rient-52308",
+  "nome": "Chaiserstuel",
+  "variante": "Traversata da Bannalp per la Isenthal con rientro per il Sinsgäuer Schonegg",
+  "area": "Uri e Oberalp",
+  "zona": "Nidwald - Alpi Urane - Svizzera",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S3 / PD+",
+  "dislivello": "1150",
+  "esposizione": "NE",
+  "partenza": "Sankt Jakob - Schattenberg  (Isenthal)",
+  "auto_min": 178,
+  "auto_stimata": false,
+  "discesa_classe": "giallo",
+  "push_m": 2140,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/52308",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2714",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1220,
+   "traverso_max_m": 640,
+   "aperto_m": 100,
+   "forte_m": 520,
+   "piano_m": 240,
+   "tratti": [
+    {
+     "da_m": 1640,
+     "lungo_m": 100,
+     "quota": [
+      2021,
+      2026
+     ],
+     "trav_max": 31,
+     "trav_medio": 26,
+     "forte_m": 20,
+     "piano_m": 100,
+     "pendenza_traccia": -5.3,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4400,
+     "lungo_m": 240,
+     "quota": [
+      1357,
+      1391
+     ],
+     "trav_max": 41,
+     "trav_medio": 32,
+     "forte_m": 200,
+     "piano_m": 0,
+     "pendenza_traccia": 9.0,
+     "valle": "destra",
+     "bosco_pct": 79
+    },
+    {
+     "da_m": 5720,
+     "lungo_m": 640,
+     "quota": [
+      1113,
+      1194
+     ],
+     "trav_max": 35,
+     "trav_medio": 28,
+     "forte_m": 280,
+     "piano_m": 40,
+     "pendenza_traccia": 7.2,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 6600,
+     "lungo_m": 160,
+     "quota": [
+      1090,
+      1097
+     ],
+     "trav_max": 27,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 80,
+     "pendenza_traccia": 3.1,
+     "valle": "sinistra",
+     "bosco_pct": 89
+    },
+    {
+     "da_m": 7080,
+     "lungo_m": 80,
+     "quota": [
+      1032,
+      1038
+     ],
+     "trav_max": 30,
+     "trav_medio": 27,
+     "forte_m": 20,
+     "piano_m": 20,
+     "pendenza_traccia": 4.0,
+     "valle": "sinistra",
+     "bosco_pct": 54
+    }
+   ]
+  }
+ },
+ {
+  "gid": "chlin-hureli-cresta-ne-252805",
+  "nome": "Chlin Hüreli",
+  "variante": "cresta NE",
+  "area": "Spluga, S. Bernardino, Avers",
+  "zona": "Nufenen - Grigioni (CH)",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S3 / PD-",
+  "dislivello": "892",
+  "esposizione": "Nord",
+  "partenza": "Pürt/Pürd - Val d'Avers",
+  "auto_min": 172,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 0,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/252805",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=3480",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 0,
+   "traverso_max_m": 0,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": []
+  }
+ },
+ {
+  "gid": "cima-vallocci-dalla-val-lunga-46691",
+  "nome": "Cima Vallocci",
+  "variante": "dalla Val Lunga",
+  "area": "Lario, Valtellina, Orobie",
+  "zona": "Alpi Orobie - Piana (Tartano, SO)",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S3 / PD",
+  "dislivello": "1200",
+  "esposizione": "W",
+  "partenza": "Val Lunga (Tartano SO)",
+  "auto_min": 136,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 820,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/46691",
+  "fonte_url": "https://www.caisem.org/sezione/gite.asp?pr=S#622",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 820,
+   "traverso_max_m": 280,
+   "aperto_m": 660,
+   "forte_m": 200,
+   "piano_m": 220,
+   "tratti": [
+    {
+     "da_m": 500,
+     "lungo_m": 240,
+     "quota": [
+      2300,
+      2328
+     ],
+     "trav_max": 40,
+     "trav_medio": 34,
+     "forte_m": 200,
+     "piano_m": 20,
+     "pendenza_traccia": 8.0,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3560,
+     "lungo_m": 160,
+     "quota": [
+      1504,
+      1520
+     ],
+     "trav_max": 24,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 5.7,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 4360,
+     "lungo_m": 280,
+     "quota": [
+      1436,
+      1451
+     ],
+     "trav_max": 25,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 120,
+     "pendenza_traccia": 3.2,
+     "valle": "sinistra",
+     "bosco_pct": 19
+    },
+    {
+     "da_m": 4760,
+     "lungo_m": 140,
+     "quota": [
+      1411,
+      1418
+     ],
+     "trav_max": 26,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 80,
+     "pendenza_traccia": 1.0,
+     "valle": "sinistra",
+     "bosco_pct": 17
+    }
+   ]
+  }
+ },
+ {
+  "gid": "col-n-de-menouve-versant-n-708755",
+  "nome": "Col N de Menouve",
+  "variante": "Versant N",
+  "area": "Vallese",
+  "zona": "Vallese",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S3 / PD",
+  "dislivello": "840",
+  "esposizione": "N",
+  "partenza": "Bourg Saint Bernard",
+  "auto_min": 179,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 100,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/708755",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 4 uscite dal 2022, vicino a impianti",
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 120,
+   "traverso_max_m": 120,
+   "aperto_m": 120,
+   "forte_m": 0,
+   "piano_m": 20,
+   "tratti": [
+    {
+     "da_m": 1920,
+     "lungo_m": 120,
+     "quota": [
+      2113,
+      2128
+     ],
+     "trav_max": 30,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 6.9,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "col-s-de-menouve-versant-nw-46115",
+  "nome": "Col S de Menouve",
+  "variante": "Versant NW",
+  "area": "Vallese",
+  "zona": "Vallese",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S4 / PD+",
+  "dislivello": "800",
+  "esposizione": "NW",
+  "partenza": "Bourg Saint Bernard",
+  "auto_min": 174,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 60,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/46115",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 5 uscite dal 2022",
+  "avvisi": [
+   "grado S4 / PD+, oltre BS"
+  ],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 200,
+   "traverso_max_m": 200,
+   "aperto_m": 200,
+   "forte_m": 20,
+   "piano_m": 20,
+   "tratti": [
+    {
+     "da_m": 1840,
+     "lungo_m": 200,
+     "quota": [
+      2114,
+      2143
+     ],
+     "trav_max": 30,
+     "trav_medio": 25,
+     "forte_m": 20,
+     "piano_m": 20,
+     "pendenza_traccia": 9.0,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "col-serena-versante-ne-da-mottes-crevacol-45853",
+  "nome": "Col Serena",
+  "variante": "Versante NE - da Mottes / Crevacol",
+  "area": "Valle d'Aosta",
+  "zona": "Gran San Bernardo",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S2 / PD",
+  "dislivello": "900",
+  "esposizione": "NE",
+  "partenza": "Les Mottes / Crevacol",
+  "auto_min": 166,
+  "auto_stimata": false,
+  "discesa_classe": "giallo",
+  "push_m": 1220,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/45853",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2893",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 200,
+   "traverso_max_m": 200,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 40,
+   "tratti": [
+    {
+     "da_m": 3480,
+     "lungo_m": 200,
+     "quota": [
+      1839,
+      1852
+     ],
+     "trav_max": 25,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 4.7,
+     "valle": "destra",
+     "bosco_pct": 66
+    }
+   ]
+  }
+ },
+ {
+  "gid": "col-w-de-barasson-versante-ne-45695",
+  "nome": "Col W de Barasson",
+  "variante": "Versante NE",
+  "area": "Vallese",
+  "zona": "Vallese",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S2 / F",
+  "dislivello": "700",
+  "esposizione": "NE",
+  "partenza": "Bourg Saint Bernard",
+  "auto_min": 168,
+  "auto_stimata": true,
+  "discesa_classe": "giallo",
+  "push_m": 1120,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/45695",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 9 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1140,
+   "traverso_max_m": 320,
+   "aperto_m": 820,
+   "forte_m": 180,
+   "piano_m": 240,
+   "tratti": [
+    {
+     "da_m": 2100,
+     "lungo_m": 80,
+     "quota": [
+      2296,
+      2307
+     ],
+     "trav_max": 30,
+     "trav_medio": 26,
+     "forte_m": 20,
+     "piano_m": 0,
+     "pendenza_traccia": 10.3,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3280,
+     "lungo_m": 140,
+     "quota": [
+      2145,
+      2156
+     ],
+     "trav_max": 28,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 5.4,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3460,
+     "lungo_m": 140,
+     "quota": [
+      2128,
+      2139
+     ],
+     "trav_max": 31,
+     "trav_medio": 27,
+     "forte_m": 60,
+     "piano_m": 20,
+     "pendenza_traccia": 6.2,
+     "valle": "sinistra",
+     "bosco_pct": 3
+    },
+    {
+     "da_m": 4000,
+     "lungo_m": 160,
+     "quota": [
+      2080,
+      2094
+     ],
+     "trav_max": 26,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 5.1,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4860,
+     "lungo_m": 120,
+     "quota": [
+      2000,
+      2012
+     ],
+     "trav_max": 22,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 5.8,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 5020,
+     "lungo_m": 180,
+     "quota": [
+      1984,
+      1996
+     ],
+     "trav_max": 35,
+     "trav_medio": 27,
+     "forte_m": 60,
+     "piano_m": 120,
+     "pendenza_traccia": 3.1,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 5240,
+     "lungo_m": 320,
+     "quota": [
+      1946,
+      1977
+     ],
+     "trav_max": 36,
+     "trav_medio": 26,
+     "forte_m": 40,
+     "piano_m": 80,
+     "pendenza_traccia": 5.5,
+     "valle": "sinistra",
+     "bosco_pct": 88
+    }
+   ]
+  }
+ },
+ {
+  "gid": "col-du-bastillon-combe-de-drone-48750",
+  "nome": "Col du Bastillon",
+  "variante": "Combe de Drône",
+  "area": "Vallese",
+  "zona": "Vallese",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S2 / F",
+  "dislivello": "827",
+  "esposizione": "NE",
+  "partenza": "Bourg Saint Bernard",
+  "auto_min": 177,
+  "auto_stimata": true,
+  "discesa_classe": "giallo",
+  "push_m": 1300,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/48750",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 6 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 520,
+   "traverso_max_m": 520,
+   "aperto_m": 0,
+   "forte_m": 120,
+   "piano_m": 260,
+   "tratti": [
+    {
+     "da_m": 3500,
+     "lungo_m": 520,
+     "quota": [
+      1955,
+      1995
+     ],
+     "trav_max": 38,
+     "trav_medio": 26,
+     "forte_m": 120,
+     "piano_m": 260,
+     "pendenza_traccia": 3.1,
+     "valle": "sinistra",
+     "bosco_pct": 50
+    }
+   ]
+  }
+ },
+ {
+  "gid": "colle-del-gran-san-bernardo-versant-n-par-la-route-du-col-de-45136",
+  "nome": "Colle del Gran San Bernardo",
+  "variante": "Versant N par la route du Col - depuis l'entrée N du tunnel",
+  "area": "Vallese",
+  "zona": "Vallese",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S1 / F",
+  "dislivello": "550",
+  "esposizione": "N",
+  "partenza": "Bourg Saint Bernard",
+  "auto_min": 172,
+  "auto_stimata": true,
+  "discesa_classe": "giallo",
+  "push_m": 2240,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/45136",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 3 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 2120,
+   "traverso_max_m": 700,
+   "aperto_m": 2120,
+   "forte_m": 600,
+   "piano_m": 660,
+   "tratti": [
+    {
+     "da_m": 100,
+     "lungo_m": 380,
+     "quota": [
+      2423,
+      2460
+     ],
+     "trav_max": 48,
+     "trav_medio": 31,
+     "forte_m": 200,
+     "piano_m": 80,
+     "pendenza_traccia": 6.0,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 740,
+     "lungo_m": 360,
+     "quota": [
+      2368,
+      2398
+     ],
+     "trav_max": 49,
+     "trav_medio": 34,
+     "forte_m": 200,
+     "piano_m": 160,
+     "pendenza_traccia": 3.8,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 1160,
+     "lungo_m": 120,
+     "quota": [
+      2353,
+      2355
+     ],
+     "trav_max": 35,
+     "trav_medio": 25,
+     "forte_m": 20,
+     "piano_m": 60,
+     "pendenza_traccia": 0.8,
+     "valle": "destra",
+     "bosco_pct": 4
+    },
+    {
+     "da_m": 1680,
+     "lungo_m": 100,
+     "quota": [
+      2279,
+      2284
+     ],
+     "trav_max": 31,
+     "trav_medio": 28,
+     "forte_m": 40,
+     "piano_m": 80,
+     "pendenza_traccia": -1.6,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2420,
+     "lungo_m": 100,
+     "quota": [
+      2222,
+      2237
+     ],
+     "trav_max": 36,
+     "trav_medio": 29,
+     "forte_m": 40,
+     "piano_m": 0,
+     "pendenza_traccia": 7.7,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3200,
+     "lungo_m": 80,
+     "quota": [
+      2150,
+      2156
+     ],
+     "trav_max": 26,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 5.6,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3400,
+     "lungo_m": 120,
+     "quota": [
+      2124,
+      2129
+     ],
+     "trav_max": 32,
+     "trav_medio": 27,
+     "forte_m": 20,
+     "piano_m": 40,
+     "pendenza_traccia": 5.0,
+     "valle": "sinistra",
+     "bosco_pct": 2
+    },
+    {
+     "da_m": 3860,
+     "lungo_m": 160,
+     "quota": [
+      2081,
+      2095
+     ],
+     "trav_max": 25,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 4.8,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4740,
+     "lungo_m": 700,
+     "quota": [
+      1944,
+      2009
+     ],
+     "trav_max": 39,
+     "trav_medio": 25,
+     "forte_m": 80,
+     "piano_m": 220,
+     "pendenza_traccia": 5.1,
+     "valle": "sinistra",
+     "bosco_pct": 40
+    }
+   ]
+  }
+ },
+ {
+  "gid": "corno-gries-dalla-val-corno-per-la-cresta-ne-51590",
+  "nome": "Corno Gries",
+  "variante": "dalla Val Corno per la Cresta NE",
+  "area": "Ossola e Sempione",
+  "zona": "Alpes Tessinoises - Conches - Goms / Province du Verbano-Cusio-Ossola / Tessin / Italie / Suisse / - Alpes Tessinoises - Conches - Goms / Province du Verbano-Cusio-Ossola / Tessin / Italie / Suisse /",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S4 / AD-",
+  "dislivello": "1250",
+  "esposizione": "SE",
+  "partenza": "All'Acqua",
+  "auto_min": 132,
+  "auto_stimata": false,
+  "discesa_classe": "rosso",
+  "push_m": 5120,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/51590",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2750",
+  "extra": null,
+  "avvisi": [
+   "grado S4 / AD-, oltre BS"
+  ],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 380,
+   "traverso_max_m": 140,
+   "aperto_m": 300,
+   "forte_m": 40,
+   "piano_m": 220,
+   "tratti": [
+    {
+     "da_m": 140,
+     "lungo_m": 140,
+     "quota": [
+      2856,
+      2864
+     ],
+     "trav_max": 31,
+     "trav_medio": 29,
+     "forte_m": 40,
+     "piano_m": 140,
+     "pendenza_traccia": -2.8,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4280,
+     "lungo_m": 80,
+     "quota": [
+      2158,
+      2159
+     ],
+     "trav_max": 25,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 60,
+     "pendenza_traccia": 1.4,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 6700,
+     "lungo_m": 80,
+     "quota": [
+      2383,
+      2389
+     ],
+     "trav_max": 28,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 6.6,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 11920,
+     "lungo_m": 80,
+     "quota": [
+      1773,
+      1778
+     ],
+     "trav_max": 25,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 6.6,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    }
+   ]
+  }
+ },
+ {
+  "gid": "cote-de-sereina-pointe-n-2785-m-1100126",
+  "nome": "Côte de Sereina",
+  "variante": "Pointe N  2785 m",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S2 / PD",
+  "dislivello": "1030",
+  "esposizione": "S",
+  "partenza": "La Salle - frazione Morge - Planaval",
+  "auto_min": 166,
+  "auto_stimata": true,
+  "discesa_classe": "giallo",
+  "push_m": 1300,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/1100126",
+  "fonte_url": "",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1140,
+   "traverso_max_m": 360,
+   "aperto_m": 1140,
+   "forte_m": 120,
+   "piano_m": 580,
+   "tratti": [
+    {
+     "da_m": 760,
+     "lungo_m": 160,
+     "quota": [
+      2594,
+      2608
+     ],
+     "trav_max": 27,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 5.5,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 1140,
+     "lungo_m": 180,
+     "quota": [
+      2535,
+      2542
+     ],
+     "trav_max": 37,
+     "trav_medio": 30,
+     "forte_m": 80,
+     "piano_m": 80,
+     "pendenza_traccia": 2.4,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 1400,
+     "lungo_m": 340,
+     "quota": [
+      2496,
+      2518
+     ],
+     "trav_max": 29,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 120,
+     "pendenza_traccia": 4.2,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3260,
+     "lungo_m": 100,
+     "quota": [
+      2112,
+      2118
+     ],
+     "trav_max": 31,
+     "trav_medio": 27,
+     "forte_m": 40,
+     "piano_m": 60,
+     "pendenza_traccia": -0.5,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4440,
+     "lungo_m": 360,
+     "quota": [
+      1761,
+      1769
+     ],
+     "trav_max": 26,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 300,
+     "pendenza_traccia": 1.2,
+     "valle": "destra",
+     "bosco_pct": 5
+    }
+   ]
+  }
+ },
+ {
+  "gid": "dents-du-grand-le-par-la-combe-de-drone-45315",
+  "nome": "Dents du Grand Lé",
+  "variante": "Par la Combe de Drône",
+  "area": "Vallese",
+  "zona": "Vallese",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S3 / PD+",
+  "dislivello": "957",
+  "esposizione": "SE",
+  "partenza": "Bourg Saint Bernard",
+  "auto_min": 177,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 1060,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/45315",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 12 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 640,
+   "traverso_max_m": 540,
+   "aperto_m": 100,
+   "forte_m": 120,
+   "piano_m": 260,
+   "tratti": [
+    {
+     "da_m": 2720,
+     "lungo_m": 100,
+     "quota": [
+      2188,
+      2196
+     ],
+     "trav_max": 29,
+     "trav_medio": 29,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 5.9,
+     "valle": "sinistra",
+     "bosco_pct": 10
+    },
+    {
+     "da_m": 3660,
+     "lungo_m": 540,
+     "quota": [
+      1953,
+      1998
+     ],
+     "trav_max": 36,
+     "trav_medio": 27,
+     "forte_m": 120,
+     "piano_m": 240,
+     "pendenza_traccia": 3.5,
+     "valle": "sinistra",
+     "bosco_pct": 50
+    }
+   ]
+  }
+ },
+ {
+  "gid": "einshorn-wannagrat-da-nufenen-121133",
+  "nome": "Einshorn - Wannagrat",
+  "variante": "Da Nufenen",
+  "area": "Spluga, S. Bernardino, Avers",
+  "zona": "S.Bernardino - Coira",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S3 / PD",
+  "dislivello": "1075",
+  "esposizione": "E",
+  "partenza": "Nufenen (Gr)",
+  "auto_min": 131,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 240,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/121133",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2855",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 0,
+   "traverso_max_m": 0,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": []
+  }
+ },
+ {
+  "gid": "forcella-per-il-versante-s-e-la-cresta-nw-51595",
+  "nome": "Forcella",
+  "variante": "Per il versante S e la cresta NW",
+  "area": "Ossola e Sempione",
+  "zona": "Ticino",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S3 / PD+",
+  "dislivello": "1230",
+  "esposizione": "S",
+  "partenza": "All'acqua",
+  "auto_min": 132,
+  "auto_stimata": true,
+  "discesa_classe": "rosso",
+  "push_m": 2360,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/51595",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 3 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1580,
+   "traverso_max_m": 540,
+   "aperto_m": 1580,
+   "forte_m": 700,
+   "piano_m": 480,
+   "tratti": [
+    {
+     "da_m": 2140,
+     "lungo_m": 540,
+     "quota": [
+      2136,
+      2186
+     ],
+     "trav_max": 47,
+     "trav_medio": 32,
+     "forte_m": 360,
+     "piano_m": 200,
+     "pendenza_traccia": 5.1,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2780,
+     "lungo_m": 120,
+     "quota": [
+      2102,
+      2111
+     ],
+     "trav_max": 38,
+     "trav_medio": 29,
+     "forte_m": 60,
+     "piano_m": 40,
+     "pendenza_traccia": 6.1,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3000,
+     "lungo_m": 120,
+     "quota": [
+      2068,
+      2088
+     ],
+     "trav_max": 32,
+     "trav_medio": 28,
+     "forte_m": 60,
+     "piano_m": 0,
+     "pendenza_traccia": 9.9,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3180,
+     "lungo_m": 140,
+     "quota": [
+      2042,
+      2048
+     ],
+     "trav_max": 29,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 80,
+     "pendenza_traccia": 2.4,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3620,
+     "lungo_m": 440,
+     "quota": [
+      1949,
+      2006
+     ],
+     "trav_max": 34,
+     "trav_medio": 29,
+     "forte_m": 180,
+     "piano_m": 100,
+     "pendenza_traccia": 7.0,
+     "valle": "destra",
+     "bosco_pct": 2
+    },
+    {
+     "da_m": 5680,
+     "lungo_m": 220,
+     "quota": [
+      1758,
+      1772
+     ],
+     "trav_max": 32,
+     "trav_medio": 24,
+     "forte_m": 40,
+     "piano_m": 60,
+     "pendenza_traccia": 4.7,
+     "valle": "destra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "foisc-versante-w-46258",
+  "nome": "Föisc",
+  "variante": "Versante W",
+  "area": "Ticino",
+  "zona": "Svizzera - Ticino",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S2 / F",
+  "dislivello": "970",
+  "esposizione": "W",
+  "partenza": "Brugnasco  (Madrano)",
+  "auto_min": 126,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 640,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/46258",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2515",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1460,
+   "traverso_max_m": 540,
+   "aperto_m": 80,
+   "forte_m": 840,
+   "piano_m": 440,
+   "tratti": [
+    {
+     "da_m": 2100,
+     "lungo_m": 540,
+     "quota": [
+      1670,
+      1696
+     ],
+     "trav_max": 39,
+     "trav_medio": 30,
+     "forte_m": 280,
+     "piano_m": 240,
+     "pendenza_traccia": 2.3,
+     "valle": "destra",
+     "bosco_pct": 91
+    },
+    {
+     "da_m": 2900,
+     "lungo_m": 80,
+     "quota": [
+      1606,
+      1613
+     ],
+     "trav_max": 27,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 3.7,
+     "valle": "destra",
+     "bosco_pct": 7
+    },
+    {
+     "da_m": 3020,
+     "lungo_m": 240,
+     "quota": [
+      1575,
+      1598
+     ],
+     "trav_max": 41,
+     "trav_medio": 37,
+     "forte_m": 240,
+     "piano_m": 60,
+     "pendenza_traccia": 5.0,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 3380,
+     "lungo_m": 120,
+     "quota": [
+      1540,
+      1556
+     ],
+     "trav_max": 36,
+     "trav_medio": 33,
+     "forte_m": 120,
+     "piano_m": 0,
+     "pendenza_traccia": 9.9,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 3820,
+     "lungo_m": 480,
+     "quota": [
+      1392,
+      1438
+     ],
+     "trav_max": 37,
+     "trav_medio": 30,
+     "forte_m": 200,
+     "piano_m": 100,
+     "pendenza_traccia": 5.6,
+     "valle": "destra",
+     "bosco_pct": 65
+    }
+   ]
+  }
+ },
+ {
+  "gid": "galehorn-per-ritzitalli-1400095",
+  "nome": "Galehorn",
+  "variante": "per Ritzitälli",
+  "area": "Ossola e Sempione",
+  "zona": "Passo Sempione",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S3 / PD+",
+  "dislivello": "1000",
+  "esposizione": "E",
+  "partenza": "",
+  "auto_min": 138,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 480,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/1400095",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2853",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 0,
+   "traverso_max_m": 0,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": []
+  }
+ },
+ {
+  "gid": "galehorn-versante-se-ritzitalli-45732",
+  "nome": "Galehorn",
+  "variante": "versante SE (Ritzitälli)",
+  "area": "Ossola e Sempione",
+  "zona": "Ossola e Sempione",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S4 / PD+",
+  "dislivello": "1020",
+  "esposizione": "E",
+  "partenza": "Engiloch",
+  "auto_min": 137,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 780,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/45732",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 6 uscite dal 2022",
+  "avvisi": [
+   "grado S4 / PD+, oltre BS"
+  ],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 0,
+   "traverso_max_m": 0,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": []
+  }
+ },
+ {
+  "gid": "galenstock-per-il-tiefengletscher-49282",
+  "nome": "Galenstock",
+  "variante": "Per il Tiefengletscher",
+  "area": "Ossola e Sempione",
+  "zona": "Furka",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S4 / AD",
+  "dislivello": "1043",
+  "esposizione": "SE,N,E",
+  "partenza": "Tiefenbach (Furka)",
+  "auto_min": 154,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 1020,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/49282",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2372",
+  "extra": null,
+  "avvisi": [
+   "la linea misurata copre 1471 m su 1043 di dislivello: da verificare",
+   "grado S4 / AD, oltre BS"
+  ],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 100,
+   "traverso_max_m": 100,
+   "aperto_m": 100,
+   "forte_m": 0,
+   "piano_m": 60,
+   "tratti": [
+    {
+     "da_m": 4840,
+     "lungo_m": 100,
+     "quota": [
+      2276,
+      2279
+     ],
+     "trav_max": 27,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 60,
+     "pendenza_traccia": 3.7,
+     "valle": "destra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "gandhorn-versant-sw-165340",
+  "nome": "Gandhorn",
+  "variante": "Versant SW",
+  "area": "Ossola e Sempione",
+  "zona": "Ossola e Sempione",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S2 / PD",
+  "dislivello": "950",
+  "esposizione": "SW",
+  "partenza": "Fäld (Binn)",
+  "auto_min": 140,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 120,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/165340",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 3 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 220,
+   "traverso_max_m": 140,
+   "aperto_m": 0,
+   "forte_m": 120,
+   "piano_m": 40,
+   "tratti": [
+    {
+     "da_m": 2360,
+     "lungo_m": 80,
+     "quota": [
+      1826,
+      1829
+     ],
+     "trav_max": 38,
+     "trav_medio": 33,
+     "forte_m": 60,
+     "piano_m": 20,
+     "pendenza_traccia": 5.4,
+     "valle": "sinistra",
+     "bosco_pct": 93
+    },
+    {
+     "da_m": 2780,
+     "lungo_m": 140,
+     "quota": [
+      1710,
+      1723
+     ],
+     "trav_max": 35,
+     "trav_medio": 30,
+     "forte_m": 60,
+     "piano_m": 20,
+     "pendenza_traccia": 6.0,
+     "valle": "sinistra",
+     "bosco_pct": 53
+    }
+   ]
+  }
+ },
+ {
+  "gid": "grande-chenalette-en-boucle-depuis-l-hospice-479808",
+  "nome": "Grande Chenalette",
+  "variante": "en boucle depuis l'Hospice",
+  "area": "Vallese",
+  "zona": "Vallese",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S4 / PD+",
+  "dislivello": "900",
+  "esposizione": "W",
+  "partenza": "Bourg Saint Bernard",
+  "auto_min": 172,
+  "auto_stimata": true,
+  "discesa_classe": "giallo",
+  "push_m": 1640,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/479808",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 4 uscite dal 2022, vicino a impianti",
+  "avvisi": [
+   "grado S4 / PD+, oltre BS"
+  ],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1380,
+   "traverso_max_m": 640,
+   "aperto_m": 1380,
+   "forte_m": 320,
+   "piano_m": 400,
+   "tratti": [
+    {
+     "da_m": 800,
+     "lungo_m": 280,
+     "quota": [
+      2474,
+      2503
+     ],
+     "trav_max": 42,
+     "trav_medio": 31,
+     "forte_m": 100,
+     "piano_m": 100,
+     "pendenza_traccia": 6.8,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2200,
+     "lungo_m": 80,
+     "quota": [
+      2302,
+      2304
+     ],
+     "trav_max": 30,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 60,
+     "pendenza_traccia": 2.3,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3720,
+     "lungo_m": 140,
+     "quota": [
+      2128,
+      2141
+     ],
+     "trav_max": 33,
+     "trav_medio": 28,
+     "forte_m": 60,
+     "piano_m": 0,
+     "pendenza_traccia": 6.1,
+     "valle": "sinistra",
+     "bosco_pct": 3
+    },
+    {
+     "da_m": 4140,
+     "lungo_m": 160,
+     "quota": [
+      2080,
+      2094
+     ],
+     "trav_max": 25,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 5.3,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4340,
+     "lungo_m": 80,
+     "quota": [
+      2068,
+      2074
+     ],
+     "trav_max": 21,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 3.8,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 5000,
+     "lungo_m": 640,
+     "quota": [
+      1954,
+      2011
+     ],
+     "trav_max": 39,
+     "trav_medio": 27,
+     "forte_m": 160,
+     "piano_m": 200,
+     "pendenza_traccia": 4.8,
+     "valle": "sinistra",
+     "bosco_pct": 42
+    }
+   ]
+  }
+ },
+ {
+  "gid": "grivola-punta-rossa-traversata-dal-rifugio-vittorio-sella-co-46659",
+  "nome": "Grivola - Punta Rossa",
+  "variante": "traversata dal rifugio Vittorio Sella con discesa su Crétaz",
+  "area": "Valle d'Aosta",
+  "zona": "Grand Paradiso - Valnontey - Valle d'Aosta",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S4 / AD",
+  "dislivello": "1080",
+  "esposizione": "SE",
+  "partenza": "Cretaz  (Cogne)",
+  "auto_min": 160,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 1040,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/46659",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2646",
+  "extra": null,
+  "avvisi": [
+   "la linea misurata copre 2140 m su 1080 di dislivello: da verificare",
+   "grado S4 / AD, oltre BS"
+  ],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 700,
+   "traverso_max_m": 620,
+   "aperto_m": 80,
+   "forte_m": 80,
+   "piano_m": 460,
+   "tratti": [
+    {
+     "da_m": 140,
+     "lungo_m": 80,
+     "quota": [
+      3560,
+      3566
+     ],
+     "trav_max": 28,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 2.4,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 5040,
+     "lungo_m": 620,
+     "quota": [
+      1929,
+      1940
+     ],
+     "trav_max": 34,
+     "trav_medio": 28,
+     "forte_m": 80,
+     "piano_m": 420,
+     "pendenza_traccia": -0.3,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    }
+   ]
+  }
+ },
+ {
+  "gid": "grosshorn-val-d-avers-da-purt-47784",
+  "nome": "Grosshorn (Val d'Avers)",
+  "variante": "da Pürt",
+  "area": "Spluga, S. Bernardino, Avers",
+  "zona": "Val D'Avers - Svizzera",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S3 / PD-",
+  "dislivello": "860",
+  "esposizione": "NE",
+  "partenza": "Pürt/Pürd - Val d'Avers",
+  "auto_min": 172,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 0,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/47784",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2762",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 0,
+   "traverso_max_m": 0,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": []
+  }
+ },
+ {
+  "gid": "guggilihorn-dal-zwischbergental-48596",
+  "nome": "Guggilihorn",
+  "variante": "Dal Zwischbergental",
+  "area": "Ossola e Sempione",
+  "zona": "Sempione",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S2 / PD",
+  "dislivello": "1000",
+  "esposizione": "E",
+  "partenza": "Zwischbergen",
+  "auto_min": 132,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 340,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/48596",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2661",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 380,
+   "traverso_max_m": 380,
+   "aperto_m": 0,
+   "forte_m": 140,
+   "piano_m": 80,
+   "tratti": [
+    {
+     "da_m": 2680,
+     "lungo_m": 380,
+     "quota": [
+      1291,
+      1330
+     ],
+     "trav_max": 36,
+     "trav_medio": 28,
+     "forte_m": 140,
+     "piano_m": 80,
+     "pendenza_traccia": 5.7,
+     "valle": "destra",
+     "bosco_pct": 94
+    }
+   ]
+  }
+ },
+ {
+  "gid": "hohture-versante-nw-per-wase-116957",
+  "nome": "Hohture",
+  "variante": "Versante NW, per Wase",
+  "area": "Ossola e Sempione",
+  "zona": "Sempione - Svizzera",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S2 / F",
+  "dislivello": "679",
+  "esposizione": "N",
+  "partenza": "Rothwald",
+  "auto_min": 147,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 300,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/116957",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=3462",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 380,
+   "traverso_max_m": 200,
+   "aperto_m": 180,
+   "forte_m": 80,
+   "piano_m": 80,
+   "tratti": [
+    {
+     "da_m": 2160,
+     "lungo_m": 80,
+     "quota": [
+      1988,
+      1993
+     ],
+     "trav_max": 24,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 4.3,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2980,
+     "lungo_m": 100,
+     "quota": [
+      1817,
+      1824
+     ],
+     "trav_max": 32,
+     "trav_medio": 28,
+     "forte_m": 40,
+     "piano_m": 0,
+     "pendenza_traccia": 8.9,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3620,
+     "lungo_m": 200,
+     "quota": [
+      1648,
+      1661
+     ],
+     "trav_max": 33,
+     "trav_medio": 26,
+     "forte_m": 40,
+     "piano_m": 40,
+     "pendenza_traccia": 4.6,
+     "valle": "destra",
+     "bosco_pct": 70
+    }
+   ]
+  }
+ },
+ {
+  "gid": "horlini-per-il-versante-sud-da-guttet-110095",
+  "nome": "Horlini",
+  "variante": "Per il versante Sud da Guttet.",
+  "area": "Vallese",
+  "zona": "Vallese",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S2 / F",
+  "dislivello": "1100",
+  "esposizione": "SE",
+  "partenza": "Guttet",
+  "auto_min": 177,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 0,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/110095",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 3 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 620,
+   "traverso_max_m": 400,
+   "aperto_m": 220,
+   "forte_m": 160,
+   "piano_m": 100,
+   "tratti": [
+    {
+     "da_m": 3320,
+     "lungo_m": 400,
+     "quota": [
+      1451,
+      1490
+     ],
+     "trav_max": 36,
+     "trav_medio": 29,
+     "forte_m": 160,
+     "piano_m": 100,
+     "pendenza_traccia": 5.8,
+     "valle": "destra",
+     "bosco_pct": 88
+    },
+    {
+     "da_m": 3960,
+     "lungo_m": 220,
+     "quota": [
+      1346,
+      1378
+     ],
+     "trav_max": 25,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 9.2,
+     "valle": "sinistra",
+     "bosco_pct": 36
+    }
+   ]
+  }
+ },
+ {
+  "gid": "la-brechette-da-mase-mayen-des-pras-per-larpette-45591",
+  "nome": "La Brechette",
+  "variante": "Da Mase, Mayen des Pras per l’Arpette.",
+  "area": "Vallese",
+  "zona": "Vallese",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S3 / PD-",
+  "dislivello": "1090",
+  "esposizione": "W, NW",
+  "partenza": "Mase",
+  "auto_min": 180,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 400,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/45591",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 5 uscite dal 2022, vicino a impianti",
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 380,
+   "traverso_max_m": 380,
+   "aperto_m": 380,
+   "forte_m": 60,
+   "piano_m": 160,
+   "tratti": [
+    {
+     "da_m": 2900,
+     "lungo_m": 380,
+     "quota": [
+      1648,
+      1674
+     ],
+     "trav_max": 31,
+     "trav_medio": 25,
+     "forte_m": 60,
+     "piano_m": 160,
+     "pendenza_traccia": 4.2,
+     "valle": "sinistra",
+     "bosco_pct": 10
+    }
+   ]
+  }
+ },
+ {
+  "gid": "la-dotse-via-normale-45821",
+  "nome": "La Dotse",
+  "variante": "Via Normale",
+  "area": "Vallese",
+  "zona": "Vallese",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S3 / PD",
+  "dislivello": "900",
+  "esposizione": "N",
+  "partenza": "La Fouly",
+  "auto_min": 177,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 940,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/45821",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 8 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 260,
+   "traverso_max_m": 160,
+   "aperto_m": 100,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": [
+    {
+     "da_m": 1500,
+     "lungo_m": 160,
+     "quota": [
+      1929,
+      1955
+     ],
+     "trav_max": 30,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 10.1,
+     "valle": "destra",
+     "bosco_pct": 55
+    },
+    {
+     "da_m": 1800,
+     "lungo_m": 100,
+     "quota": [
+      1891,
+      1905
+     ],
+     "trav_max": 30,
+     "trav_medio": 27,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 9.7,
+     "valle": "sinistra",
+     "bosco_pct": 48
+    }
+   ]
+  }
+ },
+ {
+  "gid": "le-chantonnet-via-the-crette-de-la-perche-46555",
+  "nome": "Le Chantonnet",
+  "variante": "Via the \"Crette de la Perche\"",
+  "area": "Vallese",
+  "zona": "Vallese",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S2 / PD-",
+  "dislivello": "970",
+  "esposizione": "N",
+  "partenza": "La Fouly",
+  "auto_min": 172,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 1060,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/46555",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 7 uscite dal 2022, vicino a impianti",
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1000,
+   "traverso_max_m": 280,
+   "aperto_m": 1000,
+   "forte_m": 260,
+   "piano_m": 200,
+   "tratti": [
+    {
+     "da_m": 680,
+     "lungo_m": 200,
+     "quota": [
+      2326,
+      2354
+     ],
+     "trav_max": 39,
+     "trav_medio": 33,
+     "forte_m": 160,
+     "piano_m": 0,
+     "pendenza_traccia": 8.6,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 920,
+     "lungo_m": 160,
+     "quota": [
+      2301,
+      2312
+     ],
+     "trav_max": 32,
+     "trav_medio": 28,
+     "forte_m": 40,
+     "piano_m": 20,
+     "pendenza_traccia": 5.2,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 1200,
+     "lungo_m": 80,
+     "quota": [
+      2276,
+      2280
+     ],
+     "trav_max": 27,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 7.2,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 1440,
+     "lungo_m": 280,
+     "quota": [
+      2193,
+      2214
+     ],
+     "trav_max": 29,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 120,
+     "pendenza_traccia": 4.4,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 1760,
+     "lungo_m": 180,
+     "quota": [
+      2169,
+      2179
+     ],
+     "trav_max": 34,
+     "trav_medio": 28,
+     "forte_m": 60,
+     "piano_m": 60,
+     "pendenza_traccia": 4.8,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 1980,
+     "lungo_m": 100,
+     "quota": [
+      2151,
+      2164
+     ],
+     "trav_max": 26,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 9.5,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "magehorn-da-engiloch-per-la-ritztalli-47918",
+  "nome": "Magehorn",
+  "variante": "Da Engiloch per la Ritztälli",
+  "area": "Ossola e Sempione",
+  "zona": "Passo del Sempione - Vallese - Svizzera",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S3 / PD",
+  "dislivello": "851",
+  "esposizione": "SE",
+  "partenza": "Engiloch",
+  "auto_min": 135,
+  "auto_stimata": false,
+  "discesa_classe": "giallo",
+  "push_m": 1060,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/47918",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2758",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 100,
+   "traverso_max_m": 100,
+   "aperto_m": 100,
+   "forte_m": 0,
+   "piano_m": 60,
+   "tratti": [
+    {
+     "da_m": 1340,
+     "lungo_m": 100,
+     "quota": [
+      2268,
+      2274
+     ],
+     "trav_max": 27,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 60,
+     "pendenza_traccia": 3.0,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "mittaghorn-splugen-da-splugen-per-la-seehutte-48615",
+  "nome": "Mittaghorn (Splügen)",
+  "variante": "Da Splügen per la Seehütte",
+  "area": "Spluga, S. Bernardino, Avers",
+  "zona": "Splugen San Bernardino",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S2 / PD-",
+  "dislivello": "1100",
+  "esposizione": "NW,W",
+  "partenza": "Splügen (parcheggio impianti)",
+  "auto_min": 136,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 960,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/48615",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2696",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 80,
+   "traverso_max_m": 80,
+   "aperto_m": 80,
+   "forte_m": 0,
+   "piano_m": 20,
+   "tratti": [
+    {
+     "da_m": 1180,
+     "lungo_m": 80,
+     "quota": [
+      2371,
+      2377
+     ],
+     "trav_max": 24,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 6.5,
+     "valle": "destra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "moncucco-per-la-val-febbraro-48650",
+  "nome": "Moncucco",
+  "variante": "per la  Val Febbraro",
+  "area": "Spluga, S. Bernardino, Avers",
+  "zona": "Spluga, S. Bernardino, Avers",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S2 / PD-",
+  "dislivello": "1100",
+  "esposizione": "SE",
+  "partenza": "Isola - Madesimo SO",
+  "auto_min": 152,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 840,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/48650",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 7 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 540,
+   "traverso_max_m": 200,
+   "aperto_m": 540,
+   "forte_m": 40,
+   "piano_m": 360,
+   "tratti": [
+    {
+     "da_m": 2320,
+     "lungo_m": 200,
+     "quota": [
+      1773,
+      1788
+     ],
+     "trav_max": 28,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 80,
+     "pendenza_traccia": 3.8,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3660,
+     "lungo_m": 140,
+     "quota": [
+      1540,
+      1542
+     ],
+     "trav_max": 26,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 100,
+     "pendenza_traccia": 2.1,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3980,
+     "lungo_m": 80,
+     "quota": [
+      1510,
+      1512
+     ],
+     "trav_max": 26,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 60,
+     "pendenza_traccia": 0.9,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4340,
+     "lungo_m": 120,
+     "quota": [
+      1481,
+      1492
+     ],
+     "trav_max": 34,
+     "trav_medio": 29,
+     "forte_m": 40,
+     "piano_m": 120,
+     "pendenza_traccia": -3.3,
+     "valle": "sinistra",
+     "bosco_pct": 7
+    }
+   ]
+  }
+ },
+ {
+  "gid": "mont-arp-vieille-da-valgrisenche-45767",
+  "nome": "Mont Arp Vieille",
+  "variante": "da Valgrisenche",
+  "area": "Valle d'Aosta",
+  "zona": "Valgrisenche - Valle D'Aosta",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S2 / PD-",
+  "dislivello": "1150",
+  "esposizione": "E",
+  "partenza": "Valgrisenche - Bonne",
+  "auto_min": 169,
+  "auto_stimata": false,
+  "discesa_classe": "giallo",
+  "push_m": 580,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/45767",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2667",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1280,
+   "traverso_max_m": 420,
+   "aperto_m": 760,
+   "forte_m": 340,
+   "piano_m": 180,
+   "tratti": [
+    {
+     "da_m": 2520,
+     "lungo_m": 340,
+     "quota": [
+      2268,
+      2306
+     ],
+     "trav_max": 36,
+     "trav_medio": 29,
+     "forte_m": 120,
+     "piano_m": 40,
+     "pendenza_traccia": 6.8,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3860,
+     "lungo_m": 120,
+     "quota": [
+      2024,
+      2028
+     ],
+     "trav_max": 29,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 60,
+     "pendenza_traccia": 3.2,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 4040,
+     "lungo_m": 80,
+     "quota": [
+      2005,
+      2008
+     ],
+     "trav_max": 25,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 4.1,
+     "valle": "destra",
+     "bosco_pct": 83
+    },
+    {
+     "da_m": 4380,
+     "lungo_m": 320,
+     "quota": [
+      1894,
+      1932
+     ],
+     "trav_max": 33,
+     "trav_medio": 26,
+     "forte_m": 60,
+     "piano_m": 40,
+     "pendenza_traccia": 7.3,
+     "valle": "destra",
+     "bosco_pct": 74
+    },
+    {
+     "da_m": 4760,
+     "lungo_m": 420,
+     "quota": [
+      1821,
+      1876
+     ],
+     "trav_max": 38,
+     "trav_medio": 29,
+     "forte_m": 160,
+     "piano_m": 20,
+     "pendenza_traccia": 7.6,
+     "valle": "destra",
+     "bosco_pct": 12
+    }
+   ]
+  }
+ },
+ {
+  "gid": "mont-corquet-versante-n-337042",
+  "nome": "Mont Corquet",
+  "variante": "Versante N",
+  "area": "Valle d'Aosta",
+  "zona": "Les Druges - Val d'Aosta",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S3 / PD+",
+  "dislivello": "950",
+  "esposizione": "N",
+  "partenza": "St-Marcel località Les Druges",
+  "auto_min": 154,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 160,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/337042",
+  "fonte_url": "https://www.caisem.org/sezione/gite.asp?pr=S#813",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 320,
+   "traverso_max_m": 120,
+   "aperto_m": 0,
+   "forte_m": 80,
+   "piano_m": 80,
+   "tratti": [
+    {
+     "da_m": 1480,
+     "lungo_m": 100,
+     "quota": [
+      2060,
+      2066
+     ],
+     "trav_max": 27,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 3.2,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 1780,
+     "lungo_m": 100,
+     "quota": [
+      1993,
+      2009
+     ],
+     "trav_max": 31,
+     "trav_medio": 26,
+     "forte_m": 40,
+     "piano_m": 40,
+     "pendenza_traccia": 7.4,
+     "valle": "destra",
+     "bosco_pct": 85
+    },
+    {
+     "da_m": 1960,
+     "lungo_m": 120,
+     "quota": [
+      1963,
+      1974
+     ],
+     "trav_max": 32,
+     "trav_medio": 27,
+     "forte_m": 40,
+     "piano_m": 20,
+     "pendenza_traccia": 6.7,
+     "valle": "destra",
+     "bosco_pct": 70
+    }
+   ]
+  }
+ },
+ {
+  "gid": "mont-flassin-per-le-baite-di-montagna-flassin-e-il-pendio-w-45369",
+  "nome": "Mont Flassin",
+  "variante": "Per le baite di Montagna Flassin e il pendio W",
+  "area": "Valle d'Aosta",
+  "zona": "Gran San Bernardo - Valle D'Aosta",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S2 / PD+",
+  "dislivello": "1263",
+  "esposizione": "E",
+  "partenza": "Saint Oyen - Pré Neuf",
+  "auto_min": 162,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 360,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/45369",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2353",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 80,
+   "traverso_max_m": 80,
+   "aperto_m": 80,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": [
+    {
+     "da_m": 660,
+     "lungo_m": 80,
+     "quota": [
+      2542,
+      2549
+     ],
+     "trav_max": 24,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 7.6,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "mont-fourchon-dall-ospizio-del-gran-san-bernardo-45297",
+  "nome": "Mont Fourchon",
+  "variante": "Dall'Ospizio del Gran San Bernardo",
+  "area": "Vallese",
+  "zona": "Vallese",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S2 / PD",
+  "dislivello": "1250",
+  "esposizione": "NE",
+  "partenza": "Bourg Saint Bernard",
+  "auto_min": 170,
+  "auto_stimata": true,
+  "discesa_classe": "rosso",
+  "push_m": 3240,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/45297",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 29 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1840,
+   "traverso_max_m": 480,
+   "aperto_m": 1360,
+   "forte_m": 260,
+   "piano_m": 1140,
+   "tratti": [
+    {
+     "da_m": 2140,
+     "lungo_m": 200,
+     "quota": [
+      2370,
+      2384
+     ],
+     "trav_max": 28,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 180,
+     "pendenza_traccia": -4.2,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2440,
+     "lungo_m": 380,
+     "quota": [
+      2392,
+      2422
+     ],
+     "trav_max": 34,
+     "trav_medio": 25,
+     "forte_m": 20,
+     "piano_m": 320,
+     "pendenza_traccia": -3.8,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3020,
+     "lungo_m": 140,
+     "quota": [
+      2435,
+      2444
+     ],
+     "trav_max": 37,
+     "trav_medio": 26,
+     "forte_m": 20,
+     "piano_m": 140,
+     "pendenza_traccia": -4.8,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3520,
+     "lungo_m": 200,
+     "quota": [
+      2455,
+      2466
+     ],
+     "trav_max": 35,
+     "trav_medio": 28,
+     "forte_m": 60,
+     "piano_m": 200,
+     "pendenza_traccia": -2.4,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4760,
+     "lungo_m": 80,
+     "quota": [
+      2306,
+      2307
+     ],
+     "trav_max": 23,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 60,
+     "pendenza_traccia": 1.8,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 6120,
+     "lungo_m": 120,
+     "quota": [
+      2146,
+      2156
+     ],
+     "trav_max": 27,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 4.6,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 6300,
+     "lungo_m": 120,
+     "quota": [
+      2129,
+      2139
+     ],
+     "trav_max": 33,
+     "trav_medio": 28,
+     "forte_m": 40,
+     "piano_m": 20,
+     "pendenza_traccia": 6.9,
+     "valle": "sinistra",
+     "bosco_pct": 4
+    },
+    {
+     "da_m": 7540,
+     "lungo_m": 120,
+     "quota": [
+      2000,
+      2009
+     ],
+     "trav_max": 22,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 5.1,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 7700,
+     "lungo_m": 480,
+     "quota": [
+      1955,
+      1994
+     ],
+     "trav_max": 38,
+     "trav_medio": 27,
+     "forte_m": 120,
+     "piano_m": 200,
+     "pendenza_traccia": 3.9,
+     "valle": "sinistra",
+     "bosco_pct": 55
+    }
+   ]
+  }
+ },
+ {
+  "gid": "mont-gele-versante-e-per-crete-seche-56759",
+  "nome": "Mont Gelé",
+  "variante": "Versante E, per Crête Sèche",
+  "area": "Valle d'Aosta",
+  "zona": "Alpi Pennine",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S3 / AD-",
+  "dislivello": "1100",
+  "esposizione": "S,SE,E",
+  "partenza": "Ruz -  Bionaz",
+  "auto_min": 163,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 360,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/56759",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2455",
+  "extra": null,
+  "avvisi": [
+   "la linea misurata copre 1825 m su 1100 di dislivello: da verificare",
+   "grado S3 / AD-, oltre BS"
+  ],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 960,
+   "traverso_max_m": 320,
+   "aperto_m": 540,
+   "forte_m": 360,
+   "piano_m": 220,
+   "tratti": [
+    {
+     "da_m": 3100,
+     "lungo_m": 80,
+     "quota": [
+      2686,
+      2689
+     ],
+     "trav_max": 27,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 5.5,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4000,
+     "lungo_m": 200,
+     "quota": [
+      2511,
+      2532
+     ],
+     "trav_max": 35,
+     "trav_medio": 31,
+     "forte_m": 100,
+     "piano_m": 20,
+     "pendenza_traccia": 8.1,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4920,
+     "lungo_m": 80,
+     "quota": [
+      2352,
+      2362
+     ],
+     "trav_max": 24,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 10.7,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 6360,
+     "lungo_m": 320,
+     "quota": [
+      1959,
+      1993
+     ],
+     "trav_max": 34,
+     "trav_medio": 30,
+     "forte_m": 120,
+     "piano_m": 100,
+     "pendenza_traccia": 5.4,
+     "valle": "sinistra",
+     "bosco_pct": 83
+    },
+    {
+     "da_m": 6720,
+     "lungo_m": 100,
+     "quota": [
+      1945,
+      1947
+     ],
+     "trav_max": 36,
+     "trav_medio": 34,
+     "forte_m": 100,
+     "piano_m": 60,
+     "pendenza_traccia": 1.1,
+     "valle": "sinistra",
+     "bosco_pct": 11
+    },
+    {
+     "da_m": 7000,
+     "lungo_m": 80,
+     "quota": [
+      1891,
+      1902
+     ],
+     "trav_max": 30,
+     "trav_medio": 27,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 9.9,
+     "valle": "destra",
+     "bosco_pct": 40
+    },
+    {
+     "da_m": 7340,
+     "lungo_m": 100,
+     "quota": [
+      1819,
+      1828
+     ],
+     "trav_max": 33,
+     "trav_medio": 29,
+     "forte_m": 40,
+     "piano_m": 0,
+     "pendenza_traccia": 7.8,
+     "valle": "destra",
+     "bosco_pct": 68
+    }
+   ]
+  }
+ },
+ {
+  "gid": "mont-gele-versante-sw-per-il-glacier-du-mont-gele-e-il-bivac-53698",
+  "nome": "Mont Gelé",
+  "variante": "Versante SW - per il Glacier du Mont Gelé e il Bivacco Regondi",
+  "area": "Valle d'Aosta",
+  "zona": "Val Pelline - Valle D'Aosta",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S3 / AD-",
+  "dislivello": "1100",
+  "esposizione": "SW",
+  "partenza": "Glassier - Ollomont",
+  "auto_min": 158,
+  "auto_stimata": false,
+  "discesa_classe": "rosso",
+  "push_m": 1720,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/53698",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2586",
+  "extra": null,
+  "avvisi": [
+   "la linea misurata copre 1959 m su 1100 di dislivello: da verificare",
+   "grado S3 / AD-, oltre BS"
+  ],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 620,
+   "traverso_max_m": 280,
+   "aperto_m": 540,
+   "forte_m": 180,
+   "piano_m": 260,
+   "tratti": [
+    {
+     "da_m": 3300,
+     "lungo_m": 80,
+     "quota": [
+      2673,
+      2674
+     ],
+     "trav_max": 26,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 4.1,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3840,
+     "lungo_m": 280,
+     "quota": [
+      2522,
+      2547
+     ],
+     "trav_max": 33,
+     "trav_medio": 28,
+     "forte_m": 100,
+     "piano_m": 80,
+     "pendenza_traccia": 4.7,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 6020,
+     "lungo_m": 80,
+     "quota": [
+      2251,
+      2254
+     ],
+     "trav_max": 27,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 60,
+     "pendenza_traccia": 2.3,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 6780,
+     "lungo_m": 100,
+     "quota": [
+      2177,
+      2187
+     ],
+     "trav_max": 27,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 7.5,
+     "valle": "destra",
+     "bosco_pct": 24
+    },
+    {
+     "da_m": 8320,
+     "lungo_m": 80,
+     "quota": [
+      1742,
+      1747
+     ],
+     "trav_max": 40,
+     "trav_medio": 39,
+     "forte_m": 80,
+     "piano_m": 60,
+     "pendenza_traccia": -0.5,
+     "valle": "destra",
+     "bosco_pct": 100
+    }
+   ]
+  }
+ },
+ {
+  "gid": "mont-paglietta-da-prailles-51088",
+  "nome": "Mont Paglietta",
+  "variante": "Da Prailles",
+  "area": "Valle d'Aosta",
+  "zona": "Gran San Bernardo",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S2 / F+",
+  "dislivello": "900",
+  "esposizione": "SE",
+  "partenza": "Etroubles - Prailles",
+  "auto_min": 169,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 220,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/51088",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2833",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 300,
+   "traverso_max_m": 180,
+   "aperto_m": 180,
+   "forte_m": 40,
+   "piano_m": 80,
+   "tratti": [
+    {
+     "da_m": 1300,
+     "lungo_m": 120,
+     "quota": [
+      2053,
+      2062
+     ],
+     "trav_max": 31,
+     "trav_medio": 27,
+     "forte_m": 20,
+     "piano_m": 20,
+     "pendenza_traccia": 7.0,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 2900,
+     "lungo_m": 180,
+     "quota": [
+      1578,
+      1590
+     ],
+     "trav_max": 31,
+     "trav_medio": 25,
+     "forte_m": 20,
+     "piano_m": 60,
+     "pendenza_traccia": 4.3,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "monte-pagano-da-monno-per-le-baite-di-cantia-e-marina-206596",
+  "nome": "Monte Pagano",
+  "variante": "da Monno per le baite di Cantia e Marina.",
+  "area": "Lario, Valtellina, Orobie",
+  "zona": "Brescia - Lombardia",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S3 / PD",
+  "dislivello": "1000",
+  "esposizione": "W",
+  "partenza": "Monno (Edolo BS)",
+  "auto_min": 154,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 880,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/206596",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2740",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 880,
+   "traverso_max_m": 200,
+   "aperto_m": 200,
+   "forte_m": 180,
+   "piano_m": 200,
+   "tratti": [
+    {
+     "da_m": 3660,
+     "lungo_m": 140,
+     "quota": [
+      1477,
+      1488
+     ],
+     "trav_max": 37,
+     "trav_medio": 28,
+     "forte_m": 60,
+     "piano_m": 60,
+     "pendenza_traccia": 5.7,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 4080,
+     "lungo_m": 140,
+     "quota": [
+      1402,
+      1420
+     ],
+     "trav_max": 29,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 8.6,
+     "valle": "destra",
+     "bosco_pct": 89
+    },
+    {
+     "da_m": 4340,
+     "lungo_m": 100,
+     "quota": [
+      1369,
+      1378
+     ],
+     "trav_max": 23,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 6.1,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 4820,
+     "lungo_m": 200,
+     "quota": [
+      1290,
+      1308
+     ],
+     "trav_max": 26,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 6.1,
+     "valle": "destra",
+     "bosco_pct": 3
+    },
+    {
+     "da_m": 5060,
+     "lungo_m": 200,
+     "quota": [
+      1258,
+      1278
+     ],
+     "trav_max": 32,
+     "trav_medio": 26,
+     "forte_m": 60,
+     "piano_m": 20,
+     "pendenza_traccia": 6.9,
+     "valle": "destra",
+     "bosco_pct": 88
+    },
+    {
+     "da_m": 5320,
+     "lungo_m": 100,
+     "quota": [
+      1236,
+      1239
+     ],
+     "trav_max": 32,
+     "trav_medio": 30,
+     "forte_m": 60,
+     "piano_m": 60,
+     "pendenza_traccia": 2.0,
+     "valle": "destra",
+     "bosco_pct": 100
+    }
+   ]
+  }
+ },
+ {
+  "gid": "monte-san-primo-versante-n-47668",
+  "nome": "Monte San Primo",
+  "variante": "Versante N",
+  "area": "Lario, Valtellina, Orobie",
+  "zona": "Triangolo Lariano - Lombardia",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S3 / PD-",
+  "dislivello": "600",
+  "esposizione": "NE",
+  "partenza": "Parco Monte San Primo",
+  "auto_min": 82,
+  "auto_stimata": false,
+  "discesa_classe": "giallo",
+  "push_m": 1760,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/47668",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2595",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1820,
+   "traverso_max_m": 520,
+   "aperto_m": 1600,
+   "forte_m": 780,
+   "piano_m": 680,
+   "tratti": [
+    {
+     "da_m": 740,
+     "lungo_m": 140,
+     "quota": [
+      1566,
+      1580
+     ],
+     "trav_max": 42,
+     "trav_medio": 34,
+     "forte_m": 100,
+     "piano_m": 20,
+     "pendenza_traccia": 7.9,
+     "valle": "destra",
+     "bosco_pct": 2
+    },
+    {
+     "da_m": 920,
+     "lungo_m": 140,
+     "quota": [
+      1531,
+      1549
+     ],
+     "trav_max": 35,
+     "trav_medio": 34,
+     "forte_m": 140,
+     "piano_m": 0,
+     "pendenza_traccia": 7.4,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 1100,
+     "lungo_m": 480,
+     "quota": [
+      1508,
+      1520
+     ],
+     "trav_max": 34,
+     "trav_medio": 30,
+     "forte_m": 260,
+     "piano_m": 300,
+     "pendenza_traccia": 1.2,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 1620,
+     "lungo_m": 520,
+     "quota": [
+      1464,
+      1499
+     ],
+     "trav_max": 31,
+     "trav_medio": 30,
+     "forte_m": 280,
+     "piano_m": 220,
+     "pendenza_traccia": 3.4,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2180,
+     "lungo_m": 320,
+     "quota": [
+      1441,
+      1462
+     ],
+     "trav_max": 29,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 80,
+     "pendenza_traccia": 4.6,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2800,
+     "lungo_m": 220,
+     "quota": [
+      1394,
+      1417
+     ],
+     "trav_max": 28,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 60,
+     "pendenza_traccia": 6.5,
+     "valle": "sinistra",
+     "bosco_pct": 60
+    }
+   ]
+  }
+ },
+ {
+  "gid": "monte-di-salmurano-munt-de-sura-per-la-casera-pescegallo-lag-113045",
+  "nome": "Monte di Salmurano / Munt de Sura",
+  "variante": "per la Casera Pescegallo Lago",
+  "area": "Lario, Valtellina, Orobie",
+  "zona": "Val Gerola",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S3 / PD",
+  "dislivello": "870",
+  "esposizione": "N",
+  "partenza": "Pescegallo (Val Gerola SO)",
+  "auto_min": 139,
+  "auto_stimata": false,
+  "discesa_classe": "giallo",
+  "push_m": 840,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/113045",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=3469",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1060,
+   "traverso_max_m": 260,
+   "aperto_m": 0,
+   "forte_m": 260,
+   "piano_m": 260,
+   "tratti": [
+    {
+     "da_m": 2320,
+     "lungo_m": 100,
+     "quota": [
+      1694,
+      1706
+     ],
+     "trav_max": 31,
+     "trav_medio": 30,
+     "forte_m": 40,
+     "piano_m": 0,
+     "pendenza_traccia": 9.8,
+     "valle": "destra",
+     "bosco_pct": 75
+    },
+    {
+     "da_m": 2540,
+     "lungo_m": 140,
+     "quota": [
+      1656,
+      1669
+     ],
+     "trav_max": 35,
+     "trav_medio": 34,
+     "forte_m": 140,
+     "piano_m": 40,
+     "pendenza_traccia": 6.0,
+     "valle": "sinistra",
+     "bosco_pct": 95
+    },
+    {
+     "da_m": 2740,
+     "lungo_m": 200,
+     "quota": [
+      1631,
+      1644
+     ],
+     "trav_max": 31,
+     "trav_medio": 28,
+     "forte_m": 80,
+     "piano_m": 60,
+     "pendenza_traccia": 4.4,
+     "valle": "destra",
+     "bosco_pct": 76
+    },
+    {
+     "da_m": 4040,
+     "lungo_m": 260,
+     "quota": [
+      1379,
+      1396
+     ],
+     "trav_max": 27,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 80,
+     "pendenza_traccia": 4.6,
+     "valle": "destra",
+     "bosco_pct": 90
+    },
+    {
+     "da_m": 4880,
+     "lungo_m": 200,
+     "quota": [
+      1275,
+      1283
+     ],
+     "trav_max": 27,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 80,
+     "pendenza_traccia": 3.0,
+     "valle": "destra",
+     "bosco_pct": 78
+    },
+    {
+     "da_m": 5180,
+     "lungo_m": 160,
+     "quota": [
+      1254,
+      1266
+     ],
+     "trav_max": 25,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 4.9,
+     "valle": "destra",
+     "bosco_pct": 93
+    }
+   ]
+  }
+ },
+ {
+  "gid": "monts-telliers-via-normale-per-la-combe-de-drone-45321",
+  "nome": "Monts Telliers",
+  "variante": "Via normale per la Combe de Drône",
+  "area": "Vallese",
+  "zona": "Gran San Bernardo (CH)",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S3 / PD",
+  "dislivello": "1050",
+  "esposizione": "SE",
+  "partenza": "Bourg St Bernard",
+  "auto_min": 179,
+  "auto_stimata": false,
+  "discesa_classe": "giallo",
+  "push_m": 1120,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/45321",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2535",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 500,
+   "traverso_max_m": 280,
+   "aperto_m": 220,
+   "forte_m": 120,
+   "piano_m": 260,
+   "tratti": [
+    {
+     "da_m": 4600,
+     "lungo_m": 220,
+     "quota": [
+      1983,
+      1990
+     ],
+     "trav_max": 35,
+     "trav_medio": 26,
+     "forte_m": 60,
+     "piano_m": 180,
+     "pendenza_traccia": 0.3,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4860,
+     "lungo_m": 280,
+     "quota": [
+      1952,
+      1977
+     ],
+     "trav_max": 38,
+     "trav_medio": 27,
+     "forte_m": 60,
+     "piano_m": 80,
+     "pendenza_traccia": 4.4,
+     "valle": "sinistra",
+     "bosco_pct": 96
+    }
+   ]
+  }
+ },
+ {
+  "gid": "maderhorn-dall-ospizio-del-sempione-46498",
+  "nome": "Mäderhorn",
+  "variante": "Dall'Ospizio del Sempione",
+  "area": "Ossola e Sempione",
+  "zona": "Passo del Sempione - Vallese - Svizzera",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S3 / PD",
+  "dislivello": "1000",
+  "esposizione": "W",
+  "partenza": "Passo del Sempione",
+  "auto_min": 139,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 760,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/46498",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2600",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 780,
+   "traverso_max_m": 340,
+   "aperto_m": 780,
+   "forte_m": 200,
+   "piano_m": 400,
+   "tratti": [
+    {
+     "da_m": 2040,
+     "lungo_m": 340,
+     "quota": [
+      2456,
+      2479
+     ],
+     "trav_max": 30,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 180,
+     "pendenza_traccia": 3.5,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2760,
+     "lungo_m": 140,
+     "quota": [
+      2380,
+      2391
+     ],
+     "trav_max": 30,
+     "trav_medio": 26,
+     "forte_m": 20,
+     "piano_m": 40,
+     "pendenza_traccia": 5.6,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2980,
+     "lungo_m": 200,
+     "quota": [
+      2346,
+      2355
+     ],
+     "trav_max": 46,
+     "trav_medio": 37,
+     "forte_m": 160,
+     "piano_m": 140,
+     "pendenza_traccia": -1.7,
+     "valle": "destra",
+     "bosco_pct": 1
+    },
+    {
+     "da_m": 3280,
+     "lungo_m": 100,
+     "quota": [
+      2342,
+      2353
+     ],
+     "trav_max": 32,
+     "trav_medio": 26,
+     "forte_m": 20,
+     "piano_m": 40,
+     "pendenza_traccia": 6.1,
+     "valle": "destra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "maderhorn-versante-w-da-schalbett-53216",
+  "nome": "Mäderhorn",
+  "variante": "Versante W - da Schalbett",
+  "area": "Ossola e Sempione",
+  "zona": "Ossola e Sempione",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S3 / PD",
+  "dislivello": "954",
+  "esposizione": "W",
+  "partenza": "Schallbett",
+  "auto_min": 139,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 880,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/53216",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 9 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 320,
+   "traverso_max_m": 120,
+   "aperto_m": 320,
+   "forte_m": 60,
+   "piano_m": 160,
+   "tratti": [
+    {
+     "da_m": 2000,
+     "lungo_m": 100,
+     "quota": [
+      2474,
+      2479
+     ],
+     "trav_max": 27,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 60,
+     "pendenza_traccia": -1.4,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3420,
+     "lungo_m": 120,
+     "quota": [
+      1960,
+      1965
+     ],
+     "trav_max": 25,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 80,
+     "pendenza_traccia": 2.5,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3740,
+     "lungo_m": 100,
+     "quota": [
+      1944,
+      1950
+     ],
+     "trav_max": 31,
+     "trav_medio": 29,
+     "forte_m": 60,
+     "piano_m": 20,
+     "pendenza_traccia": 4.1,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "maderhorn-depuis-rothwald-1066831",
+  "nome": "Mäderhorn",
+  "variante": "depuis Rothwald",
+  "area": "Ossola e Sempione",
+  "zona": "Sempione - Svizzera / Valais",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S3 / PD+",
+  "dislivello": "1200",
+  "esposizione": "N",
+  "partenza": "Rothwald",
+  "auto_min": 147,
+  "auto_stimata": false,
+  "discesa_classe": "giallo",
+  "push_m": 900,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/1066831",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2849",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1040,
+   "traverso_max_m": 300,
+   "aperto_m": 360,
+   "forte_m": 180,
+   "piano_m": 360,
+   "tratti": [
+    {
+     "da_m": 3220,
+     "lungo_m": 120,
+     "quota": [
+      2133,
+      2146
+     ],
+     "trav_max": 23,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 7.3,
+     "valle": "sinistra",
+     "bosco_pct": 46
+    },
+    {
+     "da_m": 3460,
+     "lungo_m": 160,
+     "quota": [
+      2100,
+      2108
+     ],
+     "trav_max": 33,
+     "trav_medio": 27,
+     "forte_m": 60,
+     "piano_m": 80,
+     "pendenza_traccia": 4.0,
+     "valle": "sinistra",
+     "bosco_pct": 4
+    },
+    {
+     "da_m": 4080,
+     "lungo_m": 80,
+     "quota": [
+      2007,
+      2013
+     ],
+     "trav_max": 27,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 5.5,
+     "valle": "destra",
+     "bosco_pct": 46
+    },
+    {
+     "da_m": 4500,
+     "lungo_m": 300,
+     "quota": [
+      1941,
+      1957
+     ],
+     "trav_max": 31,
+     "trav_medio": 25,
+     "forte_m": 20,
+     "piano_m": 140,
+     "pendenza_traccia": 3.4,
+     "valle": "destra",
+     "bosco_pct": 96
+    },
+    {
+     "da_m": 4940,
+     "lungo_m": 180,
+     "quota": [
+      1913,
+      1928
+     ],
+     "trav_max": 35,
+     "trav_medio": 29,
+     "forte_m": 100,
+     "piano_m": 60,
+     "pendenza_traccia": 5.1,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 5160,
+     "lungo_m": 200,
+     "quota": [
+      1890,
+      1908
+     ],
+     "trav_max": 30,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 60,
+     "pendenza_traccia": 5.4,
+     "valle": "destra",
+     "bosco_pct": 100
+    }
+   ]
+  }
+ },
+ {
+  "gid": "parpeinahorn-einshorn-w-da-mathon-48393",
+  "nome": "Parpeinahorn / Einshorn W",
+  "variante": "Da Mathon",
+  "area": "Spluga, S. Bernardino, Avers",
+  "zona": "Alpi Lepontine Grigioni",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S2 / PD",
+  "dislivello": "1075",
+  "esposizione": "SE",
+  "partenza": "Mathon",
+  "auto_min": 167,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 0,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/48393",
+  "fonte_url": "https://www.caisem.org/sezione/gite.asp?pr=S#538",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 0,
+   "traverso_max_m": 0,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": []
+  }
+ },
+ {
+  "gid": "pass-di-omenit-per-l-alp-da-confin-49632",
+  "nome": "Pass di Omenit",
+  "variante": "Per l'Alp da Confin",
+  "area": "Spluga, S. Bernardino, Avers",
+  "zona": "San Bernardino",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S3 / PD-",
+  "dislivello": "1012",
+  "esposizione": "E",
+  "partenza": "San Bernardino Alpe Fracch - cabinovia",
+  "auto_min": 121,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 440,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/49632",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2593",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 100,
+   "traverso_max_m": 100,
+   "aperto_m": 100,
+   "forte_m": 0,
+   "piano_m": 20,
+   "tratti": [
+    {
+     "da_m": 1800,
+     "lungo_m": 100,
+     "quota": [
+      2267,
+      2275
+     ],
+     "trav_max": 27,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 6.0,
+     "valle": "destra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "pazolastock-piz-nurschalas-dall-oberalppass-48033",
+  "nome": "Pazolastock / Piz Nurschalas",
+  "variante": "Dall'Oberalppass",
+  "area": "Uri e Oberalp",
+  "zona": "Andermatt - Oberalppass",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S3 / PD",
+  "dislivello": "800",
+  "esposizione": "NW",
+  "partenza": "Oberalppass (stazione)",
+  "auto_min": 155,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 360,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/48033",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2642",
+  "extra": null,
+  "avvisi": [
+   "strada del passo chiusa d'inverno"
+  ],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 160,
+   "traverso_max_m": 160,
+   "aperto_m": 160,
+   "forte_m": 140,
+   "piano_m": 100,
+   "tratti": [
+    {
+     "da_m": 620,
+     "lungo_m": 160,
+     "quota": [
+      2533,
+      2541
+     ],
+     "trav_max": 41,
+     "trav_medio": 35,
+     "forte_m": 140,
+     "piano_m": 100,
+     "pendenza_traccia": 3.7,
+     "valle": "destra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "piz-grevasalvas-da-plaun-da-lej-46144",
+  "nome": "Piz Grevasalvas",
+  "variante": "da Plaun da Lej",
+  "area": "Engadina e Bregaglia",
+  "zona": "Engadina",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S3 / PD",
+  "dislivello": "1100",
+  "esposizione": "E,SE,S",
+  "partenza": "Plaun da Lej",
+  "auto_min": 165,
+  "auto_stimata": false,
+  "discesa_classe": "giallo",
+  "push_m": 1180,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/46144",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2809",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 760,
+   "traverso_max_m": 260,
+   "aperto_m": 500,
+   "forte_m": 220,
+   "piano_m": 440,
+   "tratti": [
+    {
+     "da_m": 1840,
+     "lungo_m": 80,
+     "quota": [
+      2460,
+      2461
+     ],
+     "trav_max": 25,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 80,
+     "pendenza_traccia": 1.7,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2440,
+     "lungo_m": 260,
+     "quota": [
+      2357,
+      2378
+     ],
+     "trav_max": 44,
+     "trav_medio": 32,
+     "forte_m": 160,
+     "piano_m": 120,
+     "pendenza_traccia": 3.7,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4740,
+     "lungo_m": 80,
+     "quota": [
+      1925,
+      1929
+     ],
+     "trav_max": 28,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 5.4,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4880,
+     "lungo_m": 80,
+     "quota": [
+      1909,
+      1913
+     ],
+     "trav_max": 33,
+     "trav_medio": 25,
+     "forte_m": 20,
+     "piano_m": 20,
+     "pendenza_traccia": 5.7,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 5220,
+     "lungo_m": 260,
+     "quota": [
+      1872,
+      1881
+     ],
+     "trav_max": 37,
+     "trav_medio": 25,
+     "forte_m": 40,
+     "piano_m": 200,
+     "pendenza_traccia": -1.4,
+     "valle": "sinistra",
+     "bosco_pct": 97
+    }
+   ]
+  }
+ },
+ {
+  "gid": "piz-lunghin-da-casaccia-195225",
+  "nome": "Piz Lunghin",
+  "variante": "Da Casaccia",
+  "area": "Engadina e Bregaglia",
+  "zona": "Maloja - Engadina - Svizzera",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S3 / PD+",
+  "dislivello": "1000",
+  "esposizione": "SE",
+  "partenza": "Casaccia GR - CH",
+  "auto_min": 156,
+  "auto_stimata": false,
+  "discesa_classe": "rosso",
+  "push_m": 3240,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/195225",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2550",
+  "extra": null,
+  "avvisi": [
+   "la linea misurata copre 1309 m su 1000 di dislivello: da verificare",
+   "ultima uscita CAI nel 2011; relazioni recenti solo su altri itinerari della stessa cima o zona"
+  ],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1620,
+   "traverso_max_m": 260,
+   "aperto_m": 1300,
+   "forte_m": 920,
+   "piano_m": 900,
+   "tratti": [
+    {
+     "da_m": 740,
+     "lungo_m": 80,
+     "quota": [
+      2664,
+      2668
+     ],
+     "trav_max": 25,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 80,
+     "pendenza_traccia": -2.8,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4980,
+     "lungo_m": 80,
+     "quota": [
+      2161,
+      2172
+     ],
+     "trav_max": 38,
+     "trav_medio": 32,
+     "forte_m": 60,
+     "piano_m": 40,
+     "pendenza_traccia": 1.8,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 5540,
+     "lungo_m": 160,
+     "quota": [
+      2073,
+      2082
+     ],
+     "trav_max": 31,
+     "trav_medio": 26,
+     "forte_m": 20,
+     "piano_m": 100,
+     "pendenza_traccia": 0.1,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 5860,
+     "lungo_m": 120,
+     "quota": [
+      2035,
+      2050
+     ],
+     "trav_max": 37,
+     "trav_medio": 34,
+     "forte_m": 100,
+     "piano_m": 80,
+     "pendenza_traccia": -0.1,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 6660,
+     "lungo_m": 180,
+     "quota": [
+      1858,
+      1870
+     ],
+     "trav_max": 32,
+     "trav_medio": 31,
+     "forte_m": 140,
+     "piano_m": 60,
+     "pendenza_traccia": 5.4,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 6880,
+     "lungo_m": 80,
+     "quota": [
+      1834,
+      1843
+     ],
+     "trav_max": 29,
+     "trav_medio": 28,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 8.6,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 7000,
+     "lungo_m": 260,
+     "quota": [
+      1807,
+      1822
+     ],
+     "trav_max": 42,
+     "trav_medio": 34,
+     "forte_m": 180,
+     "piano_m": 160,
+     "pendenza_traccia": 1.8,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 7300,
+     "lungo_m": 120,
+     "quota": [
+      1800,
+      1811
+     ],
+     "trav_max": 40,
+     "trav_medio": 31,
+     "forte_m": 80,
+     "piano_m": 80,
+     "pendenza_traccia": -3.8,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 7540,
+     "lungo_m": 220,
+     "quota": [
+      1757,
+      1779
+     ],
+     "trav_max": 38,
+     "trav_medio": 30,
+     "forte_m": 120,
+     "piano_m": 60,
+     "pendenza_traccia": 5.5,
+     "valle": "destra",
+     "bosco_pct": 20
+    },
+    {
+     "da_m": 7880,
+     "lungo_m": 80,
+     "quota": [
+      1740,
+      1741
+     ],
+     "trav_max": 30,
+     "trav_medio": 29,
+     "forte_m": 20,
+     "piano_m": 80,
+     "pendenza_traccia": -2.9,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 8000,
+     "lungo_m": 160,
+     "quota": [
+      1722,
+      1734
+     ],
+     "trav_max": 43,
+     "trav_medio": 38,
+     "forte_m": 140,
+     "piano_m": 100,
+     "pendenza_traccia": 1.2,
+     "valle": "destra",
+     "bosco_pct": 74
+    },
+    {
+     "da_m": 8540,
+     "lungo_m": 80,
+     "quota": [
+      1654,
+      1656
+     ],
+     "trav_max": 39,
+     "trav_medio": 33,
+     "forte_m": 60,
+     "piano_m": 60,
+     "pendenza_traccia": -0.8,
+     "valle": "destra",
+     "bosco_pct": 100
+    }
+   ]
+  }
+ },
+ {
+  "gid": "piz-piot-da-juf-per-la-jufer-alpa-49713",
+  "nome": "Piz Piot",
+  "variante": "Da Juf per la Jufer Alpa.",
+  "area": "Spluga, S. Bernardino, Avers",
+  "zona": "Val d'Avers - Grigioni - Svizzera",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S3 / PD",
+  "dislivello": "930",
+  "esposizione": "N",
+  "partenza": "Juf - Val d'Avers",
+  "auto_min": 180,
+  "auto_stimata": false,
+  "discesa_classe": "rosso",
+  "push_m": 2820,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/49713",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2869",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 100,
+   "traverso_max_m": 100,
+   "aperto_m": 100,
+   "forte_m": 0,
+   "piano_m": 20,
+   "tratti": [
+    {
+     "da_m": 2140,
+     "lungo_m": 100,
+     "quota": [
+      2327,
+      2335
+     ],
+     "trav_max": 25,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 5.9,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "piz-rondadura-dal-lucomagno-46868",
+  "nome": "Piz Rondadura",
+  "variante": "Dal Lucomagno",
+  "area": "Ticino",
+  "zona": "Passo del Lucomagno",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S2 / PD+",
+  "dislivello": "1100",
+  "esposizione": "E",
+  "partenza": "Passo del Lucomagno",
+  "auto_min": 140,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 0,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/46868",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2472",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 0,
+   "traverso_max_m": 0,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": []
+  }
+ },
+ {
+  "gid": "piz-surgonda-da-sur-gonda-per-la-val-d-agnel-46471",
+  "nome": "Piz Surgonda",
+  "variante": "da Sur Gonda per la Val d'Agnel",
+  "area": "Engadina e Bregaglia",
+  "zona": "Engadina e Bregaglia",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S3 / PD",
+  "dislivello": "1000",
+  "esposizione": "S",
+  "partenza": "Sur Gonda  (Julier)",
+  "auto_min": 180,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 520,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/46471",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 4 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 0,
+   "traverso_max_m": 0,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": []
+  }
+ },
+ {
+  "gid": "piz-tarantschun-da-wergenstein-47810",
+  "nome": "Piz Tarantschun",
+  "variante": "Da Wergenstein",
+  "area": "Spluga, S. Bernardino, Avers",
+  "zona": "San Bernardino",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S2 / PD-",
+  "dislivello": "1300",
+  "esposizione": "SE",
+  "partenza": "Wergenstein",
+  "auto_min": 163,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 540,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/47810",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2890",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 160,
+   "traverso_max_m": 160,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": [
+    {
+     "da_m": 3660,
+     "lungo_m": 160,
+     "quota": [
+      1945,
+      1969
+     ],
+     "trav_max": 27,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 9.5,
+     "valle": "sinistra",
+     "bosco_pct": 70
+    }
+   ]
+  }
+ },
+ {
+  "gid": "piz-uccello-cima-s-da-san-bernardino-48382",
+  "nome": "Piz Uccello (Cima S)",
+  "variante": "da San Bernardino",
+  "area": "Spluga, S. Bernardino, Avers",
+  "zona": "San Bernardino (ch)",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S3 / PD+",
+  "dislivello": "1110",
+  "esposizione": "SE",
+  "partenza": "San Bernardino - villaggio",
+  "auto_min": 120,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 360,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/48382",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2386",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 240,
+   "traverso_max_m": 120,
+   "aperto_m": 240,
+   "forte_m": 20,
+   "piano_m": 20,
+   "tratti": [
+    {
+     "da_m": 2580,
+     "lungo_m": 120,
+     "quota": [
+      2018,
+      2030
+     ],
+     "trav_max": 30,
+     "trav_medio": 24,
+     "forte_m": 20,
+     "piano_m": 20,
+     "pendenza_traccia": 3.9,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3400,
+     "lungo_m": 120,
+     "quota": [
+      1842,
+      1858
+     ],
+     "trav_max": 22,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 9.0,
+     "valle": "destra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "piz-de-mucia-dalla-capanna-genziana-46249",
+  "nome": "Piz de Mucia",
+  "variante": "Dalla Capanna Genziana",
+  "area": "Spluga, S. Bernardino, Avers",
+  "zona": "San Bernardino - Ticino -Svizzera",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S3 / PD+",
+  "dislivello": "1270",
+  "esposizione": "NE",
+  "partenza": "San Bernardino - campeggio",
+  "auto_min": 120,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 680,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/46249",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2841",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 80,
+   "traverso_max_m": 80,
+   "aperto_m": 0,
+   "forte_m": 20,
+   "piano_m": 20,
+   "tratti": [
+    {
+     "da_m": 4400,
+     "lungo_m": 80,
+     "quota": [
+      1710,
+      1716
+     ],
+     "trav_max": 33,
+     "trav_medio": 26,
+     "forte_m": 20,
+     "piano_m": 20,
+     "pendenza_traccia": 5.1,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    }
+   ]
+  }
+ },
+ {
+  "gid": "pizzo-bandiera-via-normale-dal-piano-della-rossa-50205",
+  "nome": "Pizzo Bandiera",
+  "variante": "Via normale dal Piano della Rossa",
+  "area": "Ossola e Sempione",
+  "zona": "Val Formazza - Devero",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S3 / PD",
+  "dislivello": "1187",
+  "esposizione": "NE",
+  "partenza": "Alpe Dèvero",
+  "auto_min": 140,
+  "auto_stimata": false,
+  "discesa_classe": "giallo",
+  "push_m": 1880,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/50205",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2657",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 80,
+   "traverso_max_m": 80,
+   "aperto_m": 80,
+   "forte_m": 0,
+   "piano_m": 60,
+   "tratti": [
+    {
+     "da_m": 580,
+     "lungo_m": 80,
+     "quota": [
+      2714,
+      2716
+     ],
+     "trav_max": 26,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 60,
+     "pendenza_traccia": 1.6,
+     "valle": "destra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "pizzo-lucendro-dal-passo-del-s-gottardo-51917",
+  "nome": "Pizzo Lucendro",
+  "variante": "Dal Passo del S. Gottardo",
+  "area": "Ticino",
+  "zona": "Ticino",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S3 / PD",
+  "dislivello": "1225",
+  "esposizione": "NE",
+  "partenza": "Gotthardpass",
+  "auto_min": 140,
+  "auto_stimata": true,
+  "discesa_classe": "rosso",
+  "push_m": 1780,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/51917",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 4 uscite dal 2022",
+  "avvisi": [
+   "la linea misurata copre 859 m su 1225 di dislivello: da verificare"
+  ],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 960,
+   "traverso_max_m": 360,
+   "aperto_m": 960,
+   "forte_m": 600,
+   "piano_m": 340,
+   "tratti": [
+    {
+     "da_m": 2300,
+     "lungo_m": 80,
+     "quota": [
+      2706,
+      2719
+     ],
+     "trav_max": 40,
+     "trav_medio": 35,
+     "forte_m": 80,
+     "piano_m": 0,
+     "pendenza_traccia": 10.9,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2420,
+     "lungo_m": 280,
+     "quota": [
+      2683,
+      2691
+     ],
+     "trav_max": 44,
+     "trav_medio": 36,
+     "forte_m": 280,
+     "piano_m": 180,
+     "pendenza_traccia": 0.2,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4040,
+     "lungo_m": 360,
+     "quota": [
+      2398,
+      2441
+     ],
+     "trav_max": 39,
+     "trav_medio": 31,
+     "forte_m": 220,
+     "piano_m": 120,
+     "pendenza_traccia": 6.5,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 5340,
+     "lungo_m": 240,
+     "quota": [
+      2150,
+      2174
+     ],
+     "trav_max": 32,
+     "trav_medio": 25,
+     "forte_m": 20,
+     "piano_m": 40,
+     "pendenza_traccia": 6.4,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "pizzo-tamborello-da-passo-dello-spluga-1381846",
+  "nome": "Pizzo Tamborello",
+  "variante": "da Passo dello Spluga",
+  "area": "Spluga, S. Bernardino, Avers",
+  "zona": "Passo dello Spluga - Lombardia",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S3 / PD-",
+  "dislivello": "950",
+  "esposizione": "SE",
+  "partenza": "Montespluga",
+  "auto_min": 148,
+  "auto_stimata": false,
+  "discesa_classe": "giallo",
+  "push_m": 1200,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/1381846",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2652",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 560,
+   "traverso_max_m": 240,
+   "aperto_m": 560,
+   "forte_m": 20,
+   "piano_m": 180,
+   "tratti": [
+    {
+     "da_m": 360,
+     "lungo_m": 140,
+     "quota": [
+      2561,
+      2577
+     ],
+     "trav_max": 35,
+     "trav_medio": 27,
+     "forte_m": 20,
+     "piano_m": 0,
+     "pendenza_traccia": 8.7,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2300,
+     "lungo_m": 80,
+     "quota": [
+      2103,
+      2108
+     ],
+     "trav_max": 28,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 60,
+     "pendenza_traccia": 2.3,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3340,
+     "lungo_m": 240,
+     "quota": [
+      2023,
+      2042
+     ],
+     "trav_max": 27,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 120,
+     "pendenza_traccia": 4.6,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3780,
+     "lungo_m": 100,
+     "quota": [
+      1961,
+      1971
+     ],
+     "trav_max": 24,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 7.9,
+     "valle": "destra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "pizzo-dell-uomo-dal-passo-del-san-gottardo-221615",
+  "nome": "Pizzo dell'Uomo",
+  "variante": "dal passo del San Gottardo",
+  "area": "Ticino",
+  "zona": "Passo del Lucomagno - Ticino -Svizzera",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S3 / PD-",
+  "dislivello": "670",
+  "esposizione": "NE",
+  "partenza": "Passo del S. Gottardo (Ospizio)",
+  "auto_min": 133,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 800,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/221615",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2719",
+  "extra": null,
+  "avvisi": [
+   "strada del passo chiusa d'inverno"
+  ],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 660,
+   "traverso_max_m": 400,
+   "aperto_m": 660,
+   "forte_m": 560,
+   "piano_m": 380,
+   "tratti": [
+    {
+     "da_m": 1640,
+     "lungo_m": 180,
+     "quota": [
+      2179,
+      2188
+     ],
+     "trav_max": 46,
+     "trav_medio": 42,
+     "forte_m": 180,
+     "piano_m": 100,
+     "pendenza_traccia": 2.5,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 1860,
+     "lungo_m": 400,
+     "quota": [
+      2165,
+      2173
+     ],
+     "trav_max": 55,
+     "trav_medio": 40,
+     "forte_m": 380,
+     "piano_m": 200,
+     "pendenza_traccia": 1.1,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3200,
+     "lungo_m": 80,
+     "quota": [
+      2075,
+      2076
+     ],
+     "trav_max": 28,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 80,
+     "pendenza_traccia": -0.9,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "pointe-leysser-da-vetan-46208",
+  "nome": "Pointe Leysser",
+  "variante": "Da Vetan",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S2 / PD",
+  "dislivello": "1001",
+  "esposizione": "S, SE, E",
+  "partenza": "Vétan",
+  "auto_min": 153,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 160,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/46208",
+  "fonte_url": "",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 120,
+   "traverso_max_m": 120,
+   "aperto_m": 120,
+   "forte_m": 60,
+   "piano_m": 0,
+   "tratti": [
+    {
+     "da_m": 300,
+     "lungo_m": 120,
+     "quota": [
+      2692,
+      2706
+     ],
+     "trav_max": 31,
+     "trav_medio": 29,
+     "forte_m": 60,
+     "piano_m": 0,
+     "pendenza_traccia": 8.0,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "pointe-oilletta-depuis-vetan-262092",
+  "nome": "Pointe Oilletta",
+  "variante": "Depuis Vétan",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S3 / PD",
+  "dislivello": "900",
+  "esposizione": "SE",
+  "partenza": "Vétan",
+  "auto_min": 153,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 560,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/262092",
+  "fonte_url": "",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 0,
+   "traverso_max_m": 0,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": []
+  }
+ },
+ {
+  "gid": "pointe-de-combette-boucle-par-la-combe-n-51061",
+  "nome": "Pointe de Combette",
+  "variante": "Boucle par la combe N",
+  "area": "Vallese",
+  "zona": "Vallese",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S3 / PD+",
+  "dislivello": "1120",
+  "esposizione": "N",
+  "partenza": "Ferret",
+  "auto_min": 176,
+  "auto_stimata": true,
+  "discesa_classe": "rosso",
+  "push_m": 3500,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/51061",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 3 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 420,
+   "traverso_max_m": 220,
+   "aperto_m": 220,
+   "forte_m": 200,
+   "piano_m": 240,
+   "tratti": [
+    {
+     "da_m": 3000,
+     "lungo_m": 220,
+     "quota": [
+      2030,
+      2056
+     ],
+     "trav_max": 32,
+     "trav_medio": 28,
+     "forte_m": 100,
+     "piano_m": 220,
+     "pendenza_traccia": -7.0,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4460,
+     "lungo_m": 200,
+     "quota": [
+      1848,
+      1888
+     ],
+     "trav_max": 46,
+     "trav_medio": 33,
+     "forte_m": 100,
+     "piano_m": 20,
+     "pendenza_traccia": 10.9,
+     "valle": "destra",
+     "bosco_pct": 98
+    }
+   ]
+  }
+ },
+ {
+  "gid": "pointe-de-combette-versant-n-222419",
+  "nome": "Pointe de Combette",
+  "variante": "Versant N",
+  "area": "Vallese",
+  "zona": "Vallese",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S3 / PD+",
+  "dislivello": "1100",
+  "esposizione": "N",
+  "partenza": "La Fouly",
+  "auto_min": 171,
+  "auto_stimata": true,
+  "discesa_classe": "rosso",
+  "push_m": 4840,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/222419",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 4 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1440,
+   "traverso_max_m": 1040,
+   "aperto_m": 1160,
+   "forte_m": 260,
+   "piano_m": 700,
+   "tratti": [
+    {
+     "da_m": 1760,
+     "lungo_m": 120,
+     "quota": [
+      2103,
+      2106
+     ],
+     "trav_max": 35,
+     "trav_medio": 30,
+     "forte_m": 80,
+     "piano_m": 120,
+     "pendenza_traccia": -1.7,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 1920,
+     "lungo_m": 1040,
+     "quota": [
+      2063,
+      2111
+     ],
+     "trav_max": 32,
+     "trav_medio": 26,
+     "forte_m": 40,
+     "piano_m": 580,
+     "pendenza_traccia": 2.4,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3940,
+     "lungo_m": 140,
+     "quota": [
+      1870,
+      1886
+     ],
+     "trav_max": 35,
+     "trav_medio": 31,
+     "forte_m": 100,
+     "piano_m": 0,
+     "pendenza_traccia": 7.9,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 7580,
+     "lungo_m": 140,
+     "quota": [
+      1610,
+      1618
+     ],
+     "trav_max": 31,
+     "trav_medio": 25,
+     "forte_m": 40,
+     "piano_m": 0,
+     "pendenza_traccia": 4.7,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    }
+   ]
+  }
+ },
+ {
+  "gid": "pointe-de-moline-voie-normale-45316",
+  "nome": "Pointe de Moline",
+  "variante": "Voie Normale",
+  "area": "Vallese",
+  "zona": "Vallese",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S3 / PD+",
+  "dislivello": "1133",
+  "esposizione": "W",
+  "partenza": "Bourg Saint Bernard",
+  "auto_min": 177,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 280,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/45316",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 4 uscite dal 2022, vicino a impianti",
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 0,
+   "traverso_max_m": 0,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": []
+  }
+ },
+ {
+  "gid": "pointe-de-la-pierre-da-pila-154388",
+  "nome": "Pointe de la Pierre",
+  "variante": "Da Pila",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S2 / PD-",
+  "dislivello": "850",
+  "esposizione": "NE",
+  "partenza": "Pila",
+  "auto_min": 153,
+  "auto_stimata": true,
+  "discesa_classe": "giallo",
+  "push_m": 2080,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/154388",
+  "fonte_url": "",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1160,
+   "traverso_max_m": 200,
+   "aperto_m": 320,
+   "forte_m": 40,
+   "piano_m": 740,
+   "tratti": [
+    {
+     "da_m": 2340,
+     "lungo_m": 80,
+     "quota": [
+      2076,
+      2087
+     ],
+     "trav_max": 22,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 9.1,
+     "valle": "sinistra",
+     "bosco_pct": 31
+    },
+    {
+     "da_m": 2780,
+     "lungo_m": 200,
+     "quota": [
+      2009,
+      2018
+     ],
+     "trav_max": 30,
+     "trav_medio": 26,
+     "forte_m": 40,
+     "piano_m": 160,
+     "pendenza_traccia": -1.0,
+     "valle": "sinistra",
+     "bosco_pct": 79
+    },
+    {
+     "da_m": 3040,
+     "lungo_m": 80,
+     "quota": [
+      2004,
+      2012
+     ],
+     "trav_max": 22,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 8.4,
+     "valle": "sinistra",
+     "bosco_pct": 42
+    },
+    {
+     "da_m": 3380,
+     "lungo_m": 160,
+     "quota": [
+      1985,
+      1993
+     ],
+     "trav_max": 24,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 80,
+     "pendenza_traccia": 2.0,
+     "valle": "sinistra",
+     "bosco_pct": 38
+    },
+    {
+     "da_m": 3900,
+     "lungo_m": 80,
+     "quota": [
+      1923,
+      1934
+     ],
+     "trav_max": 26,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 10.5,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 4040,
+     "lungo_m": 200,
+     "quota": [
+      1906,
+      1913
+     ],
+     "trav_max": 25,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 140,
+     "pendenza_traccia": 1.9,
+     "valle": "sinistra",
+     "bosco_pct": 99
+    },
+    {
+     "da_m": 4440,
+     "lungo_m": 140,
+     "quota": [
+      1893,
+      1897
+     ],
+     "trav_max": 29,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 140,
+     "pendenza_traccia": -3.0,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 4960,
+     "lungo_m": 100,
+     "quota": [
+      1894,
+      1896
+     ],
+     "trav_max": 22,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 100,
+     "pendenza_traccia": 0.1,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 5320,
+     "lungo_m": 120,
+     "quota": [
+      1875,
+      1877
+     ],
+     "trav_max": 27,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 120,
+     "pendenza_traccia": -0.7,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    }
+   ]
+  }
+ },
+ {
+  "gid": "pointe-de-la-pierre-via-normale-da-ozein-45389",
+  "nome": "Pointe de la Pierre",
+  "variante": "Via Normale, da Ozein",
+  "area": "Valle d'Aosta",
+  "zona": "Gran Paradiso - Valle D'Aosta",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S2 / PD-",
+  "dislivello": "1163",
+  "esposizione": "NW",
+  "partenza": "Ozein",
+  "auto_min": 153,
+  "auto_stimata": false,
+  "discesa_classe": "giallo",
+  "push_m": 1480,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/45389",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2892",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 2340,
+   "traverso_max_m": 820,
+   "aperto_m": 200,
+   "forte_m": 460,
+   "piano_m": 680,
+   "tratti": [
+    {
+     "da_m": 3680,
+     "lungo_m": 200,
+     "quota": [
+      1747,
+      1766
+     ],
+     "trav_max": 27,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 5.7,
+     "valle": "destra",
+     "bosco_pct": 27
+    },
+    {
+     "da_m": 3980,
+     "lungo_m": 420,
+     "quota": [
+      1709,
+      1737
+     ],
+     "trav_max": 34,
+     "trav_medio": 27,
+     "forte_m": 100,
+     "piano_m": 200,
+     "pendenza_traccia": 4.2,
+     "valle": "destra",
+     "bosco_pct": 92
+    },
+    {
+     "da_m": 4440,
+     "lungo_m": 820,
+     "quota": [
+      1640,
+      1706
+     ],
+     "trav_max": 35,
+     "trav_medio": 27,
+     "forte_m": 260,
+     "piano_m": 260,
+     "pendenza_traccia": 5.3,
+     "valle": "sinistra",
+     "bosco_pct": 68
+    },
+    {
+     "da_m": 5340,
+     "lungo_m": 80,
+     "quota": [
+      1616,
+      1623
+     ],
+     "trav_max": 26,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 7.5,
+     "valle": "sinistra",
+     "bosco_pct": 95
+    },
+    {
+     "da_m": 5580,
+     "lungo_m": 180,
+     "quota": [
+      1588,
+      1600
+     ],
+     "trav_max": 28,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 60,
+     "pendenza_traccia": 4.9,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 5960,
+     "lungo_m": 640,
+     "quota": [
+      1486,
+      1538
+     ],
+     "trav_max": 34,
+     "trav_medio": 25,
+     "forte_m": 100,
+     "piano_m": 160,
+     "pendenza_traccia": 5.0,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    }
+   ]
+  }
+ },
+ {
+  "gid": "pointe-des-gros-six-versant-se-45419",
+  "nome": "Pointe des Gros Six",
+  "variante": "Versant SE",
+  "area": "Vallese",
+  "zona": "Vallese",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S3 / PD",
+  "dislivello": "1240",
+  "esposizione": "SE",
+  "partenza": "Bourg-Saint-Pierre",
+  "auto_min": 178,
+  "auto_stimata": true,
+  "discesa_classe": "rosso",
+  "push_m": 3400,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/45419",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 4 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1400,
+   "traverso_max_m": 280,
+   "aperto_m": 1400,
+   "forte_m": 220,
+   "piano_m": 740,
+   "tratti": [
+    {
+     "da_m": 5060,
+     "lungo_m": 260,
+     "quota": [
+      2389,
+      2409
+     ],
+     "trav_max": 34,
+     "trav_medio": 25,
+     "forte_m": 40,
+     "piano_m": 100,
+     "pendenza_traccia": 3.0,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 5680,
+     "lungo_m": 100,
+     "quota": [
+      2286,
+      2296
+     ],
+     "trav_max": 27,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 7.4,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 6340,
+     "lungo_m": 200,
+     "quota": [
+      2124,
+      2141
+     ],
+     "trav_max": 27,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 80,
+     "pendenza_traccia": 3.9,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 7500,
+     "lungo_m": 260,
+     "quota": [
+      1818,
+      1826
+     ],
+     "trav_max": 36,
+     "trav_medio": 25,
+     "forte_m": 60,
+     "piano_m": 240,
+     "pendenza_traccia": -1.8,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 7940,
+     "lungo_m": 80,
+     "quota": [
+      1827,
+      1828
+     ],
+     "trav_max": 26,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 60,
+     "pendenza_traccia": -0.5,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 8320,
+     "lungo_m": 280,
+     "quota": [
+      1786,
+      1822
+     ],
+     "trav_max": 44,
+     "trav_medio": 30,
+     "forte_m": 120,
+     "piano_m": 60,
+     "pendenza_traccia": 6.5,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 9060,
+     "lungo_m": 220,
+     "quota": [
+      1710,
+      1715
+     ],
+     "trav_max": 25,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 180,
+     "pendenza_traccia": -0.0,
+     "valle": "destra",
+     "bosco_pct": 5
+    }
+   ]
+  }
+ },
+ {
+  "gid": "poncione-di-cassina-baggio-cima-sw-da-all-acqua-per-il-geren-49677",
+  "nome": "Poncione di Cassina Baggio - Cima SW",
+  "variante": "da All'Acqua per il Gerenpass",
+  "area": "Ticino",
+  "zona": "Val Bedretto",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S3 / PD+",
+  "dislivello": "1200",
+  "esposizione": "SE",
+  "partenza": "All'Acqua",
+  "auto_min": 132,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 260,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/49677",
+  "fonte_url": "https://www.caisem.org/sezione/gite.asp?pr=S#539",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 80,
+   "traverso_max_m": 80,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 20,
+   "tratti": [
+    {
+     "da_m": 3580,
+     "lungo_m": 80,
+     "quota": [
+      1662,
+      1670
+     ],
+     "trav_max": 27,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 6.2,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    }
+   ]
+  }
+ },
+ {
+  "gid": "poncione-di-val-piana-per-la-val-cavagnolo-da-all-acqua-47993",
+  "nome": "Poncione di Val Piana",
+  "variante": "Per la Val Cavagnolo - da All'Acqua",
+  "area": "Ticino",
+  "zona": "Val Bedretto - Ticino -Svizzera",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S3 / PD",
+  "dislivello": "1050",
+  "esposizione": "NW",
+  "partenza": "All'Acqua",
+  "auto_min": 132,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 500,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/47993",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2754",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 260,
+   "traverso_max_m": 140,
+   "aperto_m": 120,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": [
+    {
+     "da_m": 1620,
+     "lungo_m": 120,
+     "quota": [
+      2245,
+      2265
+     ],
+     "trav_max": 25,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 11.4,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3260,
+     "lungo_m": 140,
+     "quota": [
+      1831,
+      1856
+     ],
+     "trav_max": 26,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 10.5,
+     "valle": "destra",
+     "bosco_pct": 97
+    }
+   ]
+  }
+ },
+ {
+  "gid": "punta-cressa-da-s-margherita-per-il-mont-liet-491223",
+  "nome": "Punta Cressa",
+  "variante": "da S. Margherita per il Mont Liet",
+  "area": "Biellese e Valsesia",
+  "zona": "Valle di Gressoney - Valle D'Aosta",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S2 / PD-",
+  "dislivello": "805",
+  "esposizione": "NW",
+  "partenza": "Santa Margherita",
+  "auto_min": 121,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 1000,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/491223",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2742",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 940,
+   "traverso_max_m": 580,
+   "aperto_m": 260,
+   "forte_m": 140,
+   "piano_m": 260,
+   "tratti": [
+    {
+     "da_m": 720,
+     "lungo_m": 140,
+     "quota": [
+      1883,
+      1898
+     ],
+     "trav_max": 34,
+     "trav_medio": 28,
+     "forte_m": 40,
+     "piano_m": 0,
+     "pendenza_traccia": 8.5,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3100,
+     "lungo_m": 100,
+     "quota": [
+      1447,
+      1454
+     ],
+     "trav_max": 28,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 5.1,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 3760,
+     "lungo_m": 580,
+     "quota": [
+      1367,
+      1421
+     ],
+     "trav_max": 32,
+     "trav_medio": 26,
+     "forte_m": 80,
+     "piano_m": 220,
+     "pendenza_traccia": 5.1,
+     "valle": "sinistra",
+     "bosco_pct": 65
+    },
+    {
+     "da_m": 4820,
+     "lungo_m": 120,
+     "quota": [
+      1245,
+      1262
+     ],
+     "trav_max": 31,
+     "trav_medio": 29,
+     "forte_m": 20,
+     "piano_m": 0,
+     "pendenza_traccia": 9.6,
+     "valle": "sinistra",
+     "bosco_pct": 42
+    }
+   ]
+  }
+ },
+ {
+  "gid": "punta-pesciola-dalla-valle-d-arigna-48643",
+  "nome": "Punta Pesciola",
+  "variante": "dalla Valle d'Arigna",
+  "area": "Lario, Valtellina, Orobie",
+  "zona": "Valtellina",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S3 / PD",
+  "dislivello": "1300",
+  "esposizione": "NW",
+  "partenza": "Armisa Ca' Pizzini (Val d'Arigna SO)",
+  "auto_min": 167,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 160,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/48643",
+  "fonte_url": "https://www.caisem.org/sezione/gite.asp?pr=S#274",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 400,
+   "traverso_max_m": 160,
+   "aperto_m": 100,
+   "forte_m": 80,
+   "piano_m": 20,
+   "tratti": [
+    {
+     "da_m": 1120,
+     "lungo_m": 100,
+     "quota": [
+      1974,
+      1989
+     ],
+     "trav_max": 23,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 9.8,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4560,
+     "lungo_m": 140,
+     "quota": [
+      1191,
+      1211
+     ],
+     "trav_max": 34,
+     "trav_medio": 31,
+     "forte_m": 80,
+     "piano_m": 0,
+     "pendenza_traccia": 10.9,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 5140,
+     "lungo_m": 160,
+     "quota": [
+      1065,
+      1079
+     ],
+     "trav_max": 29,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 7.4,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    }
+   ]
+  }
+ },
+ {
+  "gid": "punta-valnera-da-estoul-53254",
+  "nome": "Punta Valnera",
+  "variante": "da Estoul",
+  "area": "Valle d'Aosta",
+  "zona": "Val D'Ayas - Val D'Aosta",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S3 / PD-",
+  "dislivello": "950",
+  "esposizione": "S",
+  "partenza": "Estoul",
+  "auto_min": 137,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 960,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/53254",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2843",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 220,
+   "traverso_max_m": 140,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 120,
+   "tratti": [
+    {
+     "da_m": 3020,
+     "lungo_m": 140,
+     "quota": [
+      1944,
+      1956
+     ],
+     "trav_max": 26,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 80,
+     "pendenza_traccia": 1.2,
+     "valle": "sinistra",
+     "bosco_pct": 64
+    },
+    {
+     "da_m": 3260,
+     "lungo_m": 80,
+     "quota": [
+      1939,
+      1942
+     ],
+     "trav_max": 27,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 4.4,
+     "valle": "sinistra",
+     "bosco_pct": 65
+    }
+   ]
+  }
+ },
+ {
+  "gid": "punta-d-orogna-dall-alpe-devero-49359",
+  "nome": "Punta d'Orogna",
+  "variante": "dall'Alpe Dèvero",
+  "area": "Ossola e Sempione",
+  "zona": "Ossola",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S2 / PD-",
+  "dislivello": "817",
+  "esposizione": "NW",
+  "partenza": "Alpe Dèvero",
+  "auto_min": 140,
+  "auto_stimata": true,
+  "discesa_classe": "giallo",
+  "push_m": 1480,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/49359",
+  "fonte_url": "",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 340,
+   "traverso_max_m": 140,
+   "aperto_m": 0,
+   "forte_m": 100,
+   "piano_m": 120,
+   "tratti": [
+    {
+     "da_m": 3820,
+     "lungo_m": 140,
+     "quota": [
+      1749,
+      1768
+     ],
+     "trav_max": 33,
+     "trav_medio": 27,
+     "forte_m": 60,
+     "piano_m": 0,
+     "pendenza_traccia": 8.9,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 4180,
+     "lungo_m": 80,
+     "quota": [
+      1681,
+      1684
+     ],
+     "trav_max": 23,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 5.2,
+     "valle": "sinistra",
+     "bosco_pct": 94
+    },
+    {
+     "da_m": 5360,
+     "lungo_m": 120,
+     "quota": [
+      1608,
+      1615
+     ],
+     "trav_max": 30,
+     "trav_medio": 28,
+     "forte_m": 40,
+     "piano_m": 80,
+     "pendenza_traccia": 4.2,
+     "valle": "sinistra",
+     "bosco_pct": 68
+    }
+   ]
+  }
+ },
+ {
+  "gid": "punta-del-couis-da-pila-313524",
+  "nome": "Punta del Couis",
+  "variante": "Da Pila",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S2 / PD-",
+  "dislivello": "800",
+  "esposizione": "",
+  "partenza": "Pila",
+  "auto_min": 153,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 380,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/313524",
+  "fonte_url": "",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 0,
+   "traverso_max_m": 0,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": []
+  }
+ },
+ {
+  "gid": "punta-del-drinc-da-pila-432970",
+  "nome": "Punta del Drinc",
+  "variante": "da Pila",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S3 / PD",
+  "dislivello": "803",
+  "esposizione": "N",
+  "partenza": "Pila",
+  "auto_min": 153,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 1100,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/432970",
+  "fonte_url": "",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 260,
+   "traverso_max_m": 180,
+   "aperto_m": 80,
+   "forte_m": 0,
+   "piano_m": 220,
+   "tratti": [
+    {
+     "da_m": 320,
+     "lungo_m": 80,
+     "quota": [
+      2585,
+      2589
+     ],
+     "trav_max": 25,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 60,
+     "pendenza_traccia": -1.5,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2160,
+     "lungo_m": 180,
+     "quota": [
+      2204,
+      2209
+     ],
+     "trav_max": 29,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 160,
+     "pendenza_traccia": -1.2,
+     "valle": "sinistra",
+     "bosco_pct": 91
+    }
+   ]
+  }
+ },
+ {
+  "gid": "punta-di-elgio-da-riale-val-formazza-45868",
+  "nome": "Punta di Elgio",
+  "variante": "Da  Riale (Val Formazza)",
+  "area": "Ossola e Sempione",
+  "zona": "Ossola e Sempione",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S3 / PD",
+  "dislivello": "1150",
+  "esposizione": "SE",
+  "partenza": "Riale",
+  "auto_min": 154,
+  "auto_stimata": true,
+  "discesa_classe": "giallo",
+  "push_m": 2000,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/45868",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 4 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 800,
+   "traverso_max_m": 160,
+   "aperto_m": 800,
+   "forte_m": 180,
+   "piano_m": 400,
+   "tratti": [
+    {
+     "da_m": 1180,
+     "lungo_m": 80,
+     "quota": [
+      2441,
+      2452
+     ],
+     "trav_max": 34,
+     "trav_medio": 31,
+     "forte_m": 60,
+     "piano_m": 20,
+     "pendenza_traccia": 6.4,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 1340,
+     "lungo_m": 120,
+     "quota": [
+      2428,
+      2433
+     ],
+     "trav_max": 32,
+     "trav_medio": 27,
+     "forte_m": 20,
+     "piano_m": 60,
+     "pendenza_traccia": 2.6,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2720,
+     "lungo_m": 100,
+     "quota": [
+      2292,
+      2299
+     ],
+     "trav_max": 27,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 4.7,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3760,
+     "lungo_m": 160,
+     "quota": [
+      2157,
+      2161
+     ],
+     "trav_max": 28,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 120,
+     "pendenza_traccia": -0.3,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3980,
+     "lungo_m": 140,
+     "quota": [
+      2151,
+      2162
+     ],
+     "trav_max": 32,
+     "trav_medio": 25,
+     "forte_m": 40,
+     "piano_m": 80,
+     "pendenza_traccia": -0.3,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4280,
+     "lungo_m": 100,
+     "quota": [
+      2134,
+      2137
+     ],
+     "trav_max": 37,
+     "trav_medio": 30,
+     "forte_m": 60,
+     "piano_m": 100,
+     "pendenza_traccia": 0.0,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 5480,
+     "lungo_m": 100,
+     "quota": [
+      1850,
+      1857
+     ],
+     "trav_max": 26,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 6.2,
+     "valle": "destra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "punta-di-elgio-da-all-acqua-49348",
+  "nome": "Punta di Elgio",
+  "variante": "Da All'Acqua",
+  "area": "Ossola e Sempione",
+  "zona": "Ticino",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S3 / PD",
+  "dislivello": "1223",
+  "esposizione": "SE",
+  "partenza": "All'acqua",
+  "auto_min": 154,
+  "auto_stimata": true,
+  "discesa_classe": "giallo",
+  "push_m": 1720,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/49348",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 3 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 740,
+   "traverso_max_m": 280,
+   "aperto_m": 660,
+   "forte_m": 220,
+   "piano_m": 180,
+   "tratti": [
+    {
+     "da_m": 940,
+     "lungo_m": 280,
+     "quota": [
+      2570,
+      2587
+     ],
+     "trav_max": 34,
+     "trav_medio": 30,
+     "forte_m": 180,
+     "piano_m": 120,
+     "pendenza_traccia": 3.8,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2780,
+     "lungo_m": 140,
+     "quota": [
+      2372,
+      2380
+     ],
+     "trav_max": 26,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 5.2,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3060,
+     "lungo_m": 240,
+     "quota": [
+      2340,
+      2366
+     ],
+     "trav_max": 32,
+     "trav_medio": 26,
+     "forte_m": 40,
+     "piano_m": 40,
+     "pendenza_traccia": 6.8,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 5820,
+     "lungo_m": 80,
+     "quota": [
+      1897,
+      1911
+     ],
+     "trav_max": 24,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 11.8,
+     "valle": "sinistra",
+     "bosco_pct": 74
+    }
+   ]
+  }
+ },
+ {
+  "gid": "punta-di-larescia-da-pianezza-46281",
+  "nome": "Punta di Larescia",
+  "variante": "Da Pianezza",
+  "area": "Ticino",
+  "zona": "Adula - Ticino E",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S2 / F",
+  "dislivello": "1100",
+  "esposizione": "NE",
+  "partenza": "Pianezza di Larescia (Olivone)",
+  "auto_min": 124,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 460,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/46281",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2749",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1220,
+   "traverso_max_m": 320,
+   "aperto_m": 320,
+   "forte_m": 220,
+   "piano_m": 200,
+   "tratti": [
+    {
+     "da_m": 1680,
+     "lungo_m": 120,
+     "quota": [
+      1691,
+      1707
+     ],
+     "trav_max": 25,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 7.4,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 1900,
+     "lungo_m": 80,
+     "quota": [
+      1663,
+      1669
+     ],
+     "trav_max": 24,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 5.1,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 2280,
+     "lungo_m": 80,
+     "quota": [
+      1596,
+      1608
+     ],
+     "trav_max": 23,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 12.2,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 2420,
+     "lungo_m": 140,
+     "quota": [
+      1578,
+      1587
+     ],
+     "trav_max": 27,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 5.2,
+     "valle": "destra",
+     "bosco_pct": 78
+    },
+    {
+     "da_m": 3360,
+     "lungo_m": 80,
+     "quota": [
+      1390,
+      1402
+     ],
+     "trav_max": 28,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 10.5,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 3960,
+     "lungo_m": 320,
+     "quota": [
+      1238,
+      1269
+     ],
+     "trav_max": 34,
+     "trav_medio": 28,
+     "forte_m": 120,
+     "piano_m": 100,
+     "pendenza_traccia": 5.3,
+     "valle": "destra",
+     "bosco_pct": 27
+    },
+    {
+     "da_m": 4360,
+     "lungo_m": 80,
+     "quota": [
+      1219,
+      1224
+     ],
+     "trav_max": 28,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 6.2,
+     "valle": "destra",
+     "bosco_pct": 60
+    },
+    {
+     "da_m": 4820,
+     "lungo_m": 100,
+     "quota": [
+      1157,
+      1167
+     ],
+     "trav_max": 30,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 6.7,
+     "valle": "destra",
+     "bosco_pct": 69
+    },
+    {
+     "da_m": 4980,
+     "lungo_m": 140,
+     "quota": [
+      1143,
+      1154
+     ],
+     "trav_max": 32,
+     "trav_medio": 29,
+     "forte_m": 60,
+     "piano_m": 0,
+     "pendenza_traccia": 6.0,
+     "valle": "destra",
+     "bosco_pct": 92
+    },
+    {
+     "da_m": 5220,
+     "lungo_m": 80,
+     "quota": [
+      1126,
+      1133
+     ],
+     "trav_max": 31,
+     "trav_medio": 30,
+     "forte_m": 40,
+     "piano_m": 0,
+     "pendenza_traccia": 7.2,
+     "valle": "destra",
+     "bosco_pct": 98
+    }
+   ]
+  }
+ },
+ {
+  "gid": "punta-di-valrossa-per-la-valrossa-da-riale-49287",
+  "nome": "Punta di Valrossa",
+  "variante": "Per la Valrossa - da Riale",
+  "area": "Ossola e Sempione",
+  "zona": "Val Formazza - Riale",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S3 / PD",
+  "dislivello": "1150",
+  "esposizione": "S",
+  "partenza": "Riale",
+  "auto_min": 154,
+  "auto_stimata": false,
+  "discesa_classe": "giallo",
+  "push_m": 1960,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/49287",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2363",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1420,
+   "traverso_max_m": 220,
+   "aperto_m": 1420,
+   "forte_m": 480,
+   "piano_m": 380,
+   "tratti": [
+    {
+     "da_m": 240,
+     "lungo_m": 140,
+     "quota": [
+      2871,
+      2882
+     ],
+     "trav_max": 37,
+     "trav_medio": 35,
+     "forte_m": 140,
+     "piano_m": 20,
+     "pendenza_traccia": 5.9,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 820,
+     "lungo_m": 80,
+     "quota": [
+      2724,
+      2728
+     ],
+     "trav_max": 29,
+     "trav_medio": 28,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 5.2,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 1740,
+     "lungo_m": 80,
+     "quota": [
+      2481,
+      2486
+     ],
+     "trav_max": 23,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 4.7,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 1920,
+     "lungo_m": 80,
+     "quota": [
+      2444,
+      2448
+     ],
+     "trav_max": 28,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 3.3,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2200,
+     "lungo_m": 140,
+     "quota": [
+      2398,
+      2412
+     ],
+     "trav_max": 26,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 5.7,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2720,
+     "lungo_m": 160,
+     "quota": [
+      2348,
+      2362
+     ],
+     "trav_max": 29,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 5.7,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3480,
+     "lungo_m": 80,
+     "quota": [
+      2286,
+      2298
+     ],
+     "trav_max": 22,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 10.5,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4720,
+     "lungo_m": 140,
+     "quota": [
+      2155,
+      2164
+     ],
+     "trav_max": 33,
+     "trav_medio": 30,
+     "forte_m": 80,
+     "piano_m": 80,
+     "pendenza_traccia": 0.0,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 5000,
+     "lungo_m": 120,
+     "quota": [
+      2133,
+      2136
+     ],
+     "trav_max": 34,
+     "trav_medio": 27,
+     "forte_m": 40,
+     "piano_m": 100,
+     "pendenza_traccia": -1.0,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 5620,
+     "lungo_m": 180,
+     "quota": [
+      1996,
+      2016
+     ],
+     "trav_max": 33,
+     "trav_medio": 31,
+     "forte_m": 140,
+     "piano_m": 20,
+     "pendenza_traccia": 7.4,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 6260,
+     "lungo_m": 220,
+     "quota": [
+      1818,
+      1845
+     ],
+     "trav_max": 34,
+     "trav_medio": 29,
+     "forte_m": 80,
+     "piano_m": 20,
+     "pendenza_traccia": 7.9,
+     "valle": "destra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "resegone-punta-cermenati-da-morterone-48722",
+  "nome": "Resegone",
+  "variante": "Punta Cermenati, da Morterone",
+  "area": "Lario, Valtellina, Orobie",
+  "zona": "Alpes Bergamasques / Province de Lecco / Italie / - Alpes Bergamasques / Province de Lecco / Italie /",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S3 / PD",
+  "dislivello": "840",
+  "esposizione": "NE",
+  "partenza": "Morterone",
+  "auto_min": 91,
+  "auto_stimata": false,
+  "discesa_classe": "giallo",
+  "push_m": 1200,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/48722",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2748",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 840,
+   "traverso_max_m": 560,
+   "aperto_m": 560,
+   "forte_m": 0,
+   "piano_m": 340,
+   "tratti": [
+    {
+     "da_m": 1180,
+     "lungo_m": 80,
+     "quota": [
+      1446,
+      1455
+     ],
+     "trav_max": 27,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 6.5,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 1760,
+     "lungo_m": 560,
+     "quota": [
+      1366,
+      1386
+     ],
+     "trav_max": 26,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 280,
+     "pendenza_traccia": 2.1,
+     "valle": "sinistra",
+     "bosco_pct": 49
+    },
+    {
+     "da_m": 3240,
+     "lungo_m": 200,
+     "quota": [
+      1106,
+      1127
+     ],
+     "trav_max": 29,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 6.6,
+     "valle": "destra",
+     "bosco_pct": 73
+    }
+   ]
+  }
+ },
+ {
+  "gid": "schafberg-uri-da-realp-323867",
+  "nome": "Schafberg (Uri)",
+  "variante": "Da Realp",
+  "area": "Uri e Oberalp",
+  "zona": "Uri e Oberalp",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S2 / PD-",
+  "dislivello": "1053",
+  "esposizione": "SE",
+  "partenza": "Realp",
+  "auto_min": 153,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 900,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/323867",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 3 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 220,
+   "traverso_max_m": 120,
+   "aperto_m": 220,
+   "forte_m": 80,
+   "piano_m": 40,
+   "tratti": [
+    {
+     "da_m": 3840,
+     "lungo_m": 100,
+     "quota": [
+      1602,
+      1608
+     ],
+     "trav_max": 27,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 4.8,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4140,
+     "lungo_m": 120,
+     "quota": [
+      1576,
+      1585
+     ],
+     "trav_max": 38,
+     "trav_medio": 30,
+     "forte_m": 80,
+     "piano_m": 20,
+     "pendenza_traccia": 4.0,
+     "valle": "destra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "schilthorn-versante-nw-da-engiloch-47899",
+  "nome": "Schilthorn",
+  "variante": "Versante NW - da Engiloch",
+  "area": "Ossola e Sempione",
+  "zona": "Ossola e Sempione",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S3 / PD+",
+  "dislivello": "1050",
+  "esposizione": "NW",
+  "partenza": "Engiloch",
+  "auto_min": 136,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 720,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/47899",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 3 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 100,
+   "traverso_max_m": 100,
+   "aperto_m": 100,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": [
+    {
+     "da_m": 1780,
+     "lungo_m": 100,
+     "quota": [
+      2215,
+      2231
+     ],
+     "trav_max": 27,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 8.5,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "sigaro-di-cussuna-dal-valgrisenche-53527",
+  "nome": "Sigaro di Cussuna",
+  "variante": "Dal Valgrisenche",
+  "area": "Valle d'Aosta",
+  "zona": "Valgrisenche - Valle D'Aosta",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S2 / PD-",
+  "dislivello": "1150",
+  "esposizione": "O",
+  "partenza": "Valgrisenche Mondanges",
+  "auto_min": 167,
+  "auto_stimata": false,
+  "discesa_classe": "giallo",
+  "push_m": 1880,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/53527",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2847",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1680,
+   "traverso_max_m": 540,
+   "aperto_m": 0,
+   "forte_m": 1300,
+   "piano_m": 1080,
+   "tratti": [
+    {
+     "da_m": 3840,
+     "lungo_m": 140,
+     "quota": [
+      1837,
+      1846
+     ],
+     "trav_max": 29,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 5.2,
+     "valle": "sinistra",
+     "bosco_pct": 97
+    },
+    {
+     "da_m": 4280,
+     "lungo_m": 140,
+     "quota": [
+      1779,
+      1785
+     ],
+     "trav_max": 50,
+     "trav_medio": 46,
+     "forte_m": 140,
+     "piano_m": 140,
+     "pendenza_traccia": -2.8,
+     "valle": "sinistra",
+     "bosco_pct": 89
+    },
+    {
+     "da_m": 4540,
+     "lungo_m": 480,
+     "quota": [
+      1768,
+      1792
+     ],
+     "trav_max": 58,
+     "trav_medio": 43,
+     "forte_m": 480,
+     "piano_m": 320,
+     "pendenza_traccia": 0.3,
+     "valle": "sinistra",
+     "bosco_pct": 85
+    },
+    {
+     "da_m": 5060,
+     "lungo_m": 540,
+     "quota": [
+      1779,
+      1792
+     ],
+     "trav_max": 41,
+     "trav_medio": 34,
+     "forte_m": 420,
+     "piano_m": 400,
+     "pendenza_traccia": 1.0,
+     "valle": "sinistra",
+     "bosco_pct": 94
+    },
+    {
+     "da_m": 5780,
+     "lungo_m": 80,
+     "quota": [
+      1755,
+      1758
+     ],
+     "trav_max": 38,
+     "trav_medio": 35,
+     "forte_m": 80,
+     "piano_m": 20,
+     "pendenza_traccia": 5.5,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 6020,
+     "lungo_m": 180,
+     "quota": [
+      1722,
+      1727
+     ],
+     "trav_max": 39,
+     "trav_medio": 32,
+     "forte_m": 100,
+     "piano_m": 120,
+     "pendenza_traccia": 1.6,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 6340,
+     "lungo_m": 120,
+     "quota": [
+      1690,
+      1692
+     ],
+     "trav_max": 34,
+     "trav_medio": 31,
+     "forte_m": 80,
+     "piano_m": 60,
+     "pendenza_traccia": 2.7,
+     "valle": "destra",
+     "bosco_pct": 100
+    }
+   ]
+  }
+ },
+ {
+  "gid": "spitzhorli-dal-passo-del-sempione-53094",
+  "nome": "Spitzhorli",
+  "variante": "dal Passo del Sempione",
+  "area": "Ossola e Sempione",
+  "zona": "Sempione",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S2 / PD-",
+  "dislivello": "729",
+  "esposizione": "SE",
+  "partenza": "Passo del Sempione",
+  "auto_min": 139,
+  "auto_stimata": false,
+  "discesa_classe": "giallo",
+  "push_m": 1160,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/53094",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2377",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 240,
+   "traverso_max_m": 80,
+   "aperto_m": 240,
+   "forte_m": 0,
+   "piano_m": 40,
+   "tratti": [
+    {
+     "da_m": 2680,
+     "lungo_m": 80,
+     "quota": [
+      2285,
+      2293
+     ],
+     "trav_max": 29,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 8.0,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3020,
+     "lungo_m": 80,
+     "quota": [
+      2216,
+      2217
+     ],
+     "trav_max": 23,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 1.5,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3760,
+     "lungo_m": 80,
+     "quota": [
+      2126,
+      2134
+     ],
+     "trav_max": 30,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 5.9,
+     "valle": "destra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "stotzigen-firsten-versante-ne-da-realp-48579",
+  "nome": "Stotzigen Firsten",
+  "variante": "Versante NE - da Realp",
+  "area": "Ossola e Sempione",
+  "zona": "Andermatt - Uri",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S2 / PD-",
+  "dislivello": "1220",
+  "esposizione": "NE",
+  "partenza": "Realp",
+  "auto_min": 147,
+  "auto_stimata": false,
+  "discesa_classe": "rosso",
+  "push_m": 2320,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/48579",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2756",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 220,
+   "traverso_max_m": 140,
+   "aperto_m": 220,
+   "forte_m": 0,
+   "piano_m": 80,
+   "tratti": [
+    {
+     "da_m": 4240,
+     "lungo_m": 80,
+     "quota": [
+      1734,
+      1738
+     ],
+     "trav_max": 28,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 6.2,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4960,
+     "lungo_m": 140,
+     "quota": [
+      1588,
+      1601
+     ],
+     "trav_max": 24,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 60,
+     "pendenza_traccia": 4.5,
+     "valle": "destra",
+     "bosco_pct": 5
+    }
+   ]
+  }
+ },
+ {
+  "gid": "testa-dei-fra-da-morge-51606",
+  "nome": "Testa dei Frà",
+  "variante": "Da Morge",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S3 / PD+",
+  "dislivello": "1124",
+  "esposizione": "SW",
+  "partenza": "La Salle - frazione Morge - Planaval",
+  "auto_min": 165,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 600,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/51606",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 3 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1020,
+   "traverso_max_m": 300,
+   "aperto_m": 100,
+   "forte_m": 280,
+   "piano_m": 320,
+   "tratti": [
+    {
+     "da_m": 3380,
+     "lungo_m": 300,
+     "quota": [
+      2012,
+      2039
+     ],
+     "trav_max": 33,
+     "trav_medio": 28,
+     "forte_m": 80,
+     "piano_m": 100,
+     "pendenza_traccia": 5.1,
+     "valle": "destra",
+     "bosco_pct": 96
+    },
+    {
+     "da_m": 4100,
+     "lungo_m": 140,
+     "quota": [
+      1917,
+      1927
+     ],
+     "trav_max": 33,
+     "trav_medio": 29,
+     "forte_m": 60,
+     "piano_m": 60,
+     "pendenza_traccia": 4.8,
+     "valle": "sinistra",
+     "bosco_pct": 97
+    },
+    {
+     "da_m": 4380,
+     "lungo_m": 80,
+     "quota": [
+      1880,
+      1889
+     ],
+     "trav_max": 35,
+     "trav_medio": 30,
+     "forte_m": 40,
+     "piano_m": 60,
+     "pendenza_traccia": -1.7,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 4840,
+     "lungo_m": 100,
+     "quota": [
+      1831,
+      1840
+     ],
+     "trav_max": 26,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 60,
+     "pendenza_traccia": 1.3,
+     "valle": "destra",
+     "bosco_pct": 4
+    },
+    {
+     "da_m": 5100,
+     "lungo_m": 180,
+     "quota": [
+      1780,
+      1789
+     ],
+     "trav_max": 29,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 4.0,
+     "valle": "sinistra",
+     "bosco_pct": 92
+    },
+    {
+     "da_m": 5320,
+     "lungo_m": 220,
+     "quota": [
+      1750,
+      1770
+     ],
+     "trav_max": 33,
+     "trav_medio": 29,
+     "forte_m": 100,
+     "piano_m": 0,
+     "pendenza_traccia": 5.8,
+     "valle": "sinistra",
+     "bosco_pct": 74
+    }
+   ]
+  }
+ },
+ {
+  "gid": "testa-del-grand-etret-da-pont-per-il-vallone-di-seiva-49075",
+  "nome": "Testa del Grand Etret",
+  "variante": "Da Pont per il Vallone di Seiva",
+  "area": "Canavese e Valli di Lanzo",
+  "zona": "Gran Paradiso",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S2 / PD",
+  "dislivello": "1218",
+  "esposizione": "N",
+  "partenza": "Pont Valsavarenche",
+  "auto_min": 178,
+  "auto_stimata": false,
+  "discesa_classe": "giallo",
+  "push_m": 1740,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/49075",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2483",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 220,
+   "traverso_max_m": 120,
+   "aperto_m": 220,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": [
+    {
+     "da_m": 3980,
+     "lungo_m": 100,
+     "quota": [
+      2157,
+      2168
+     ],
+     "trav_max": 22,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 7.7,
+     "valle": "sinistra",
+     "bosco_pct": 25
+    },
+    {
+     "da_m": 4140,
+     "lungo_m": 120,
+     "quota": [
+      2131,
+      2143
+     ],
+     "trav_max": 25,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 7.6,
+     "valle": "sinistra",
+     "bosco_pct": 30
+    }
+   ]
+  }
+ },
+ {
+  "gid": "testa-di-crevacol-versant-sw-47458",
+  "nome": "Testa di Crevacol",
+  "variante": "Versant SW",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S2 / PD-",
+  "dislivello": "950",
+  "esposizione": "S, SW",
+  "partenza": "Les Mottes / Crevacol",
+  "auto_min": 166,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 900,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/47458",
+  "fonte_url": "",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 560,
+   "traverso_max_m": 340,
+   "aperto_m": 560,
+   "forte_m": 20,
+   "piano_m": 140,
+   "tratti": [
+    {
+     "da_m": 2540,
+     "lungo_m": 100,
+     "quota": [
+      1996,
+      2010
+     ],
+     "trav_max": 31,
+     "trav_medio": 27,
+     "forte_m": 20,
+     "piano_m": 0,
+     "pendenza_traccia": 10.4,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3620,
+     "lungo_m": 120,
+     "quota": [
+      1790,
+      1797
+     ],
+     "trav_max": 26,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 4.5,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3780,
+     "lungo_m": 340,
+     "quota": [
+      1758,
+      1786
+     ],
+     "trav_max": 29,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 100,
+     "pendenza_traccia": 5.0,
+     "valle": "destra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "talligrat-versante-n-da-realp-49718",
+  "nome": "Tälligrat",
+  "variante": "Versante N - da Realp",
+  "area": "Ticino",
+  "zona": "Uri e Oberalp",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S3 / PD",
+  "dislivello": "1210",
+  "esposizione": "N",
+  "partenza": "Realp",
+  "auto_min": 147,
+  "auto_stimata": true,
+  "discesa_classe": "rosso",
+  "push_m": 2360,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/49718",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 5 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 740,
+   "traverso_max_m": 200,
+   "aperto_m": 740,
+   "forte_m": 160,
+   "piano_m": 180,
+   "tratti": [
+    {
+     "da_m": 280,
+     "lungo_m": 100,
+     "quota": [
+      2664,
+      2678
+     ],
+     "trav_max": 22,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 9.8,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4480,
+     "lungo_m": 200,
+     "quota": [
+      1710,
+      1731
+     ],
+     "trav_max": 32,
+     "trav_medio": 28,
+     "forte_m": 60,
+     "piano_m": 20,
+     "pendenza_traccia": 6.6,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4720,
+     "lungo_m": 120,
+     "quota": [
+      1693,
+      1703
+     ],
+     "trav_max": 31,
+     "trav_medio": 27,
+     "forte_m": 20,
+     "piano_m": 0,
+     "pendenza_traccia": 4.4,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4940,
+     "lungo_m": 100,
+     "quota": [
+      1674,
+      1682
+     ],
+     "trav_max": 28,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 4.2,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 5220,
+     "lungo_m": 80,
+     "quota": [
+      1646,
+      1653
+     ],
+     "trav_max": 39,
+     "trav_medio": 35,
+     "forte_m": 80,
+     "piano_m": 60,
+     "pendenza_traccia": -4.1,
+     "valle": "destra",
+     "bosco_pct": 8
+    },
+    {
+     "da_m": 5560,
+     "lungo_m": 140,
+     "quota": [
+      1588,
+      1601
+     ],
+     "trav_max": 24,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 60,
+     "pendenza_traccia": 4.5,
+     "valle": "destra",
+     "bosco_pct": 5
+    }
+   ]
+  }
+ },
+ {
+  "gid": "tallihorn-rheinwald-da-nufenen-48548",
+  "nome": "Tällihorn (Rheinwald)",
+  "variante": "Da Nufenen",
+  "area": "Spluga, S. Bernardino, Avers",
+  "zona": "Nufenen - Ticino Svizzera",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S3 / PD",
+  "dislivello": "1250",
+  "esposizione": "SE",
+  "partenza": "Nufenen (Gr)",
+  "auto_min": 131,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 40,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/48548",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2640",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 0,
+   "traverso_max_m": 0,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": []
+  }
+ },
+ {
+  "gid": "tete-cordellaz-versante-e-46220",
+  "nome": "Tête Cordellaz",
+  "variante": "Versante E",
+  "area": "Valle d'Aosta",
+  "zona": "Gran San Bernardo - Ollomont - Valle D'Aosta",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S3 / PD+",
+  "dislivello": "1300",
+  "esposizione": "E",
+  "partenza": "Saint Oyen - Pré Neuf",
+  "auto_min": 162,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 520,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/46220",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2716",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 0,
+   "traverso_max_m": 0,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": []
+  }
+ },
+ {
+  "gid": "tete-rouge-versant-nw-48192",
+  "nome": "Tête Rouge",
+  "variante": "Versant NW",
+  "area": "Vallese",
+  "zona": "Vallese",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S3 / PD+",
+  "dislivello": "765",
+  "esposizione": "NW",
+  "partenza": "Bourg Saint Bernard",
+  "auto_min": 178,
+  "auto_stimata": true,
+  "discesa_classe": "rosso",
+  "push_m": 720,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/48192",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 3 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 200,
+   "traverso_max_m": 200,
+   "aperto_m": 200,
+   "forte_m": 20,
+   "piano_m": 20,
+   "tratti": [
+    {
+     "da_m": 3060,
+     "lungo_m": 200,
+     "quota": [
+      2114,
+      2143
+     ],
+     "trav_max": 30,
+     "trav_medio": 25,
+     "forte_m": 20,
+     "piano_m": 20,
+     "pendenza_traccia": 9.0,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "tete-de-ferret-per-la-dotse-45150",
+  "nome": "Tête de Ferret",
+  "variante": "Per la Dotse",
+  "area": "Vallese",
+  "zona": "Vallese",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S3 / PD+",
+  "dislivello": "1200",
+  "esposizione": "NE",
+  "partenza": "La Fouly",
+  "auto_min": 172,
+  "auto_stimata": true,
+  "discesa_classe": "giallo",
+  "push_m": 1260,
+  "linea_fonte": "itinerario Camptocamp",
+  "c2c": "https://www.camptocamp.org/routes/45150",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 5 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 200,
+   "traverso_max_m": 120,
+   "aperto_m": 200,
+   "forte_m": 0,
+   "piano_m": 140,
+   "tratti": [
+    {
+     "da_m": 2480,
+     "lungo_m": 120,
+     "quota": [
+      2162,
+      2166
+     ],
+     "trav_max": 29,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 120,
+     "pendenza_traccia": -0.8,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2960,
+     "lungo_m": 80,
+     "quota": [
+      2105,
+      2118
+     ],
+     "trav_max": 28,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 10.0,
+     "valle": "destra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "winterhorn-pendio-w-da-hospental-53103",
+  "nome": "Winterhorn",
+  "variante": "Pendio W - da Hospental",
+  "area": "Uri e Oberalp",
+  "zona": "Hospental",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S2 / PD-",
+  "dislivello": "1210",
+  "esposizione": "NE",
+  "partenza": "Realp",
+  "auto_min": 147,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 260,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/53103",
+  "fonte_url": "https://www.caisem.org/sezione/gite.asp?pr=S#758",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 80,
+   "traverso_max_m": 80,
+   "aperto_m": 80,
+   "forte_m": 20,
+   "piano_m": 40,
+   "tratti": [
+    {
+     "da_m": 1780,
+     "lungo_m": 80,
+     "quota": [
+      2024,
+      2028
+     ],
+     "trav_max": 31,
+     "trav_medio": 28,
+     "forte_m": 20,
+     "piano_m": 40,
+     "pendenza_traccia": 2.8,
+     "valle": "destra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "zwolfihorn-versante-se-per-il-rappakopf-da-lhon-47816",
+  "nome": "Zwölfihorn",
+  "variante": "Versante SE per il Rappakopf - da Lhon",
+  "area": "Spluga, S. Bernardino, Avers",
+  "zona": "Mathon - Grigioni - Svizzera",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S2 / F",
+  "dislivello": "700",
+  "esposizione": "SE",
+  "partenza": "Lohn (Gr)",
+  "auto_min": 168,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 100,
+  "linea_fonte": "rete swisstopo",
+  "c2c": "https://www.camptocamp.org/routes/47816",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2663",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 0,
+   "traverso_max_m": 0,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": []
+  }
+ }
+]
