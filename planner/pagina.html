@@ -265,6 +265,13 @@ td.num{white-space:nowrap}
       <div class="legend"><span><i style="background:var(--p-ok)"></i>dentro il limite</span><span><i style="background:var(--p-over)"></i>oltre il limite</span><span><i style="background:var(--p-strong)"></i>oltre di almeno 5°</span><span><i style="background:var(--p-four)"></i>pericolo 4 o 5</span><span>▼ pendii ripidi sopra la traccia</span><span>fascia in basso: grado di pericolo</span></div>`;
   }
 
+  // le linee ricostruite citano tutti gli itinerari usati, come chiede la licenza di Camptocamp
+  function linea(g){
+    if (!g.linee_c2c) return `<b>${esc(g.linea_fonte || 'n.d.')}</b>`;
+    const L = g.linee_c2c.map((id, i) => `<a href="https://www.camptocamp.org/routes/${encodeURIComponent(id)}" target="_blank" rel="noopener">${i + 1}</a>`);
+    return `<b>ricostruita</b> da ` + [L.length ? 'itinerari Camptocamp ' + L.join(', ') : '', g.linee_swisstopo ? 'rete swisstopo' : ''].filter(Boolean).join(' e ');
+  }
+
   function dettagli(g){
     let h = profilo(g);
     if (g.tratti_critici.length) h += `<div><div class="lbl">Tratti oltre il limite</div><div class="tw"><table><thead><tr><th>Quota</th><th>Lunghezza</th><th>Pendenza</th><th>Esposizione</th><th>Pericolo</th><th>Limite</th><th>Problema</th></tr></thead><tbody>` +
@@ -282,13 +289,16 @@ td.num{white-space:nowrap}
       N.stazioni.map(x => `<tr><td>${esc(x.nome)} <span class="muted">${esc(x.rete)}</span></td><td class="num">${x.quota} m</td><td class="num">${String(x.km).replace('.', ',')} km</td><td class="num">${x.hs} cm</td><td class="num">${x.hn24 == null ? 'n.d.' : Math.round(x.hn24) + ' cm'}</td></tr>`).join('') + `</tbody></table></div></div>`;
     if (N && N.modello_cm && N.modello_cm[0] != null) h += `<div class="meta"><span>Modello meteo ICON-D2, altezza neve: <b>${N.modello_cm[0]} cm</b> alla partenza, <b>${N.modello_cm[1]} cm</b> a metà gita (indicativo, celle di 2 km)</span><span>Esposizione prevalente della discesa: <b>${esc(N.esposizione)}</b></span></div>`;
     const mr = g.microregioni.map(m => `${esc(m.nome || m.id)} (${esc(m.id)}${m.fonte ? ', ' + esc(m.fonte) : ''})`).join('; ');
-    h += `<div class="meta"><span>Microregione: <b>${mr}</b></span><span>Linea: <b>${esc(g.linea_fonte || 'n.d.')}</b></span><span>Bosco sulla discesa: <b>${g.bosco_pct == null ? 'n.d.' : g.bosco_pct + '%'}</b></span><span>Esposizione da catalogo: <b>${esc(g.esposizione || 'n.d.')}</b></span></div>`;
+    h += `<div class="meta"><span>Microregione: <b>${mr}</b></span><span>Linea: ${linea(g)}</span><span>Bosco sulla discesa: <b>${g.bosco_pct == null ? 'n.d.' : g.bosco_pct + '%'}</b></span><span>Esposizione da catalogo: <b>${esc(g.esposizione || 'n.d.')}</b></span></div>`;
     const L = [];
     if (g.c2c) L.push(`<a href="${esc(g.c2c)}" target="_blank" rel="noopener">Itinerario su Camptocamp</a>`);
     if (g.fonte_url) L.push(`<a href="${esc(g.fonte_url)}" target="_blank" rel="noopener">Scheda della gita</a>`);
     L.push(`<a href="${g.microregioni[0] && g.microregioni[0].id.startsWith('CH') ? 'https://whiterisk.ch/it/conditions' : 'https://bollettini.aineva.it/bulletin/latest'}" target="_blank" rel="noopener">Bollettino ufficiale</a>`);
     return h + `<div class="links">${L.join('')}</div>`;
   }
+
+  // Gulliver non è fra le fonti del calcolo: il link apre la sua ricerca con il nome della cima
+  const gulliver = g => 'https://www.gulliver.it/?s=' + encodeURIComponent(g.nome.split(/ \/ | - | \(|, /)[0].replace(/ o .*$/, '').trim());
 
   function riga(g){
     const dc = g.discesa_classe;
@@ -297,7 +307,7 @@ td.num{white-space:nowrap}
     const TV = g.traversi;
     const ttag = TV && TV.classe !== 'pochi' ? `<span class="tag${TV.classe === 'lunghi' ? ' tl' : ''}" title="traversi: tratti di almeno 80 m con il pendio di lato di 20° o più; il più lungo è di ${TV.traverso_max_m} m, ${TV.aperto_m} m fuori dal bosco">traversi ${TV.classe} · ${km(TV.traversi_m)}</span>` : '';
     const ntag = N ? `<span class="tag n${N.stato[0]}" title="stato della neve dalle relazioni recenti">neve ${N.stato}${N.stato === 'confermata' && N.senza_neve_m > 50 ? ' da ' + N.quota_neve + ' m' : ''}</span>` : '';
-    const snow = N ? `<p class="snow"><b>Neve.</b> ${esc(N.motivo)}${N.giudizio ? ' Giudizio medio delle relazioni: ' + String(N.giudizio).replace('.', ',') + '/5.' : ''}${N.prima_scelta ? '' : ' <b>Non può essere prima scelta senza verifica.</b>'}</p>` : '';
+    const snow = N ? `<p class="snow"><b>Neve.</b> ${esc(N.motivo)}${N.giudizio ? ' Giudizio medio delle relazioni: ' + String(N.giudizio).replace('.', ',') + '/5.' : ''}${N.prima_scelta ? '' : ' <b>Non può essere prima scelta senza verifica.</b>'} <a href="${esc(gulliver(g))}" target="_blank" rel="noopener">Ultime relazioni su Gulliver</a></p>` : '';
     const valv = N && N.valanghe_viste.length ? `<p class="warnline">Valanghe osservate nella valle: ${esc(N.valanghe_viste.join('; '))}.</p>` : '';
     return `<article class="row ${g.colore}">
       <div class="top"><div><span class="name">${esc(g.nome)}</span> <span class="var">${esc(g.variante || '')}</span></div>

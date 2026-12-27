@@ -19,7 +19,8 @@ concurrency:
 
 jobs:
   calcola:
-    if: github.ref_name == 'main'   # solo dal ramo pubblicato
+    # solo dal ramo principale del repository (il cron parte sempre da lì)
+    if: github.event_name == 'schedule' || github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:

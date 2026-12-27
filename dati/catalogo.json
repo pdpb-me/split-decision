@@ -1,5 +1,122 @@
 [
  {
+  "gid": "aiguille-lesache-o-des-sasses-da-saint-rhemy",
+  "nome": "Aiguille Lesache o des Sasses",
+  "variante": "da Saint Rhemy",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "1311",
+  "esposizione": "NE",
+  "partenza": "Saint Rhemy",
+  "auto_min": 162,
+  "auto_stimata": true,
+  "discesa_classe": "giallo",
+  "push_m": 1880,
+  "linea_fonte": "ricostruita",
+  "linee_c2c": [
+   "1387542",
+   "1388024",
+   "332112",
+   "405610",
+   "46906"
+  ],
+  "linee_swisstopo": true,
+  "c2c": null,
+  "fonte_url": null,
+  "extra": null,
+  "avvisi": [
+   "linea ricostruita unendo tracce vicine: può scostarsi dall'itinerario abituale"
+  ],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1020,
+   "traverso_max_m": 300,
+   "aperto_m": 320,
+   "forte_m": 300,
+   "piano_m": 500,
+   "tratti": [
+    {
+     "da_m": 3900,
+     "lungo_m": 240,
+     "quota": [
+      1842,
+      1851
+     ],
+     "trav_max": 28,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 120,
+     "pendenza_traccia": 3.0,
+     "valle": "sinistra",
+     "bosco_pct": 80
+    },
+    {
+     "da_m": 4240,
+     "lungo_m": 160,
+     "quota": [
+      1816,
+      1821
+     ],
+     "trav_max": 33,
+     "trav_medio": 30,
+     "forte_m": 100,
+     "piano_m": 120,
+     "pendenza_traccia": 0.1,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 4440,
+     "lungo_m": 300,
+     "quota": [
+      1791,
+      1811
+     ],
+     "trav_max": 39,
+     "trav_medio": 32,
+     "forte_m": 200,
+     "piano_m": 140,
+     "pendenza_traccia": 3.4,
+     "valle": "sinistra",
+     "bosco_pct": 97
+    },
+    {
+     "da_m": 4780,
+     "lungo_m": 100,
+     "quota": [
+      1762,
+      1777
+     ],
+     "trav_max": 27,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 10.6,
+     "valle": "sinistra",
+     "bosco_pct": 4
+    },
+    {
+     "da_m": 5480,
+     "lungo_m": 220,
+     "quota": [
+      1714,
+      1725
+     ],
+     "trav_max": 28,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 120,
+     "pendenza_traccia": 2.8,
+     "valle": "destra",
+     "bosco_pct": 31
+    }
+   ]
+  }
+ },
+ {
   "gid": "buelenhorn-da-monstein-per-la-inneralp-47420",
   "nome": "Büelenhorn",
   "variante": "da Monstein per la Inneralp",
@@ -352,6 +469,365 @@
   }
  },
  {
+  "gid": "cima-centrale-di-val-loga-per-la-val-loga-48161",
+  "nome": "Cima centrale di Val Loga",
+  "variante": "per la Val Loga",
+  "area": "Spluga, S. Bernardino, Avers",
+  "zona": "Montespluga",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S3 / PD+",
+  "dislivello": "1100",
+  "esposizione": "NE",
+  "partenza": "Montespluga",
+  "auto_min": 148,
+  "auto_stimata": false,
+  "discesa_classe": "giallo",
+  "push_m": 1720,
+  "linea_fonte": "ricostruita",
+  "linee_c2c": [
+   "1758389"
+  ],
+  "linee_swisstopo": true,
+  "c2c": "https://www.camptocamp.org/routes/48161",
+  "fonte_url": "https://www.caisem.org/sezione/gite.asp?pr=S#708",
+  "extra": null,
+  "avvisi": [
+   "linea ricostruita unendo tracce vicine: può scostarsi dall'itinerario abituale"
+  ],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 0,
+   "traverso_max_m": 0,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": []
+  }
+ },
+ {
+  "gid": "cima-di-lemma-per-la-casera-della-scala-53351",
+  "nome": "Cima di Lemma",
+  "variante": "Per la Casera della Scala.",
+  "area": "Lario, Valtellina, Orobie",
+  "zona": "Val Tartano",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S3 / PD",
+  "dislivello": "1050",
+  "esposizione": "NE",
+  "partenza": "Val Lunga (Tartano SO)",
+  "auto_min": 136,
+  "auto_stimata": false,
+  "discesa_classe": "giallo",
+  "push_m": 1220,
+  "linea_fonte": "ricostruita",
+  "linee_c2c": [
+   "1296490",
+   "394991",
+   "46129",
+   "46691"
+  ],
+  "linee_swisstopo": false,
+  "c2c": "https://www.camptocamp.org/routes/53351",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2456",
+  "extra": null,
+  "avvisi": [
+   "linea ricostruita unendo tracce vicine: può scostarsi dall'itinerario abituale"
+  ],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 680,
+   "traverso_max_m": 360,
+   "aperto_m": 520,
+   "forte_m": 0,
+   "piano_m": 200,
+   "tratti": [
+    {
+     "da_m": 2040,
+     "lungo_m": 80,
+     "quota": [
+      1733,
+      1741
+     ],
+     "trav_max": 28,
+     "trav_medio": 27,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 9.1,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2560,
+     "lungo_m": 80,
+     "quota": [
+      1558,
+      1564
+     ],
+     "trav_max": 28,
+     "trav_medio": 27,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 8.7,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2820,
+     "lungo_m": 160,
+     "quota": [
+      1503,
+      1518
+     ],
+     "trav_max": 23,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 5.3,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 3800,
+     "lungo_m": 360,
+     "quota": [
+      1407,
+      1431
+     ],
+     "trav_max": 29,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 180,
+     "pendenza_traccia": 4.0,
+     "valle": "sinistra",
+     "bosco_pct": 6
+    }
+   ]
+  }
+ },
+ {
+  "gid": "cima-di-lemma-per-la-val-lunga-53249",
+  "nome": "Cima di Lemma",
+  "variante": "Per la Val Lunga",
+  "area": "Lario, Valtellina, Orobie",
+  "zona": "Lario, Valtellina, Orobie",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S3 / PD",
+  "dislivello": "1138",
+  "esposizione": "NE",
+  "partenza": "Val Lunga (Tartano SO)",
+  "auto_min": 136,
+  "auto_stimata": true,
+  "discesa_classe": "giallo",
+  "push_m": 1260,
+  "linea_fonte": "ricostruita",
+  "linee_c2c": [
+   "394991",
+   "46129",
+   "46691"
+  ],
+  "linee_swisstopo": false,
+  "c2c": "https://www.camptocamp.org/routes/53249",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 4 uscite dal 2022",
+  "avvisi": [
+   "linea ricostruita unendo tracce vicine: può scostarsi dall'itinerario abituale"
+  ],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1060,
+   "traverso_max_m": 480,
+   "aperto_m": 660,
+   "forte_m": 0,
+   "piano_m": 360,
+   "tratti": [
+    {
+     "da_m": 2020,
+     "lungo_m": 80,
+     "quota": [
+      1735,
+      1743
+     ],
+     "trav_max": 28,
+     "trav_medio": 27,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 9.4,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2820,
+     "lungo_m": 140,
+     "quota": [
+      1505,
+      1518
+     ],
+     "trav_max": 22,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 5.5,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 3720,
+     "lungo_m": 480,
+     "quota": [
+      1401,
+      1436
+     ],
+     "trav_max": 29,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 160,
+     "pendenza_traccia": 4.4,
+     "valle": "sinistra",
+     "bosco_pct": 12
+    },
+    {
+     "da_m": 4280,
+     "lungo_m": 100,
+     "quota": [
+      1392,
+      1394
+     ],
+     "trav_max": 22,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 80,
+     "pendenza_traccia": 0.6,
+     "valle": "sinistra",
+     "bosco_pct": 5
+    },
+    {
+     "da_m": 4680,
+     "lungo_m": 260,
+     "quota": [
+      1344,
+      1362
+     ],
+     "trav_max": 27,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 100,
+     "pendenza_traccia": 3.9,
+     "valle": "sinistra",
+     "bosco_pct": 76
+    }
+   ]
+  }
+ },
+ {
+  "gid": "cima-di-val-pianella-cima-occidentale-di-piazzotti-per-la-va-48133",
+  "nome": "Cima di Val Pianella / Cima Occidentale di Piazzotti",
+  "variante": "per la Val Tronellina",
+  "area": "Lario, Valtellina, Orobie",
+  "zona": "Gerola Alta - Lombardia",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S4 / AD-",
+  "dislivello": "900",
+  "esposizione": "Nord",
+  "partenza": "Pescegallo (Val Gerola SO)",
+  "auto_min": 139,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 400,
+  "linea_fonte": "ricostruita",
+  "linee_c2c": [
+   "1639583"
+  ],
+  "linee_swisstopo": false,
+  "c2c": "https://www.camptocamp.org/routes/48133",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=3470",
+  "extra": null,
+  "avvisi": [
+   "grado S4 / AD-, oltre BS",
+   "linea ricostruita unendo tracce vicine: può scostarsi dall'itinerario abituale"
+  ],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 360,
+   "traverso_max_m": 240,
+   "aperto_m": 120,
+   "forte_m": 200,
+   "piano_m": 120,
+   "tratti": [
+    {
+     "da_m": 1720,
+     "lungo_m": 120,
+     "quota": [
+      1828,
+      1832
+     ],
+     "trav_max": 40,
+     "trav_medio": 32,
+     "forte_m": 80,
+     "piano_m": 80,
+     "pendenza_traccia": 2.8,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2940,
+     "lungo_m": 240,
+     "quota": [
+      1450,
+      1469
+     ],
+     "trav_max": 36,
+     "trav_medio": 30,
+     "forte_m": 120,
+     "piano_m": 40,
+     "pendenza_traccia": 5.4,
+     "valle": "sinistra",
+     "bosco_pct": 84
+    }
+   ]
+  }
+ },
+ {
+  "gid": "col-champillon-da-chatellair-per-la-comba-di-champillon",
+  "nome": "Col Champillon",
+  "variante": "da Chatellair per la Comba di Champillon",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "1213",
+  "esposizione": "E",
+  "partenza": "Chatellair",
+  "auto_min": 169,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 320,
+  "linea_fonte": "ricostruita",
+  "linee_c2c": [
+   "208332"
+  ],
+  "linee_swisstopo": true,
+  "c2c": null,
+  "fonte_url": null,
+  "extra": null,
+  "avvisi": [
+   "linea ricostruita unendo tracce vicine: può scostarsi dall'itinerario abituale"
+  ],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 0,
+   "traverso_max_m": 0,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": []
+  }
+ },
+ {
   "gid": "col-n-de-menouve-versant-n-708755",
   "nome": "Col N de Menouve",
   "variante": "Versant N",
@@ -629,6 +1105,45 @@
      "bosco_pct": 88
     }
    ]
+  }
+ },
+ {
+  "gid": "col-des-fontaines-o-di-croux-da-cheneil",
+  "nome": "Col des Fontaines o di Croux",
+  "variante": "da Cheneil",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "616",
+  "esposizione": "N",
+  "partenza": "Cheneil",
+  "auto_min": 136,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 320,
+  "linea_fonte": "ricostruita",
+  "linee_c2c": [
+   "48353",
+   "587346",
+   "715962"
+  ],
+  "linee_swisstopo": false,
+  "c2c": null,
+  "fonte_url": null,
+  "extra": null,
+  "avvisi": [
+   "linea ricostruita unendo tracce vicine: può scostarsi dall'itinerario abituale"
+  ],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 0,
+   "traverso_max_m": 0,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": []
   }
  },
  {
@@ -933,6 +1448,89 @@
      "forte_m": 0,
      "piano_m": 0,
      "pendenza_traccia": 6.6,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    }
+   ]
+  }
+ },
+ {
+  "gid": "corona-troggi-dall-alpe-devero-per-il-versante-nw-51045",
+  "nome": "Corona  Troggi",
+  "variante": "Dall'Alpe Devero per il versante NW",
+  "area": "Ossola e Sempione",
+  "zona": "Corona dei Troggi 2309 m",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S2 / PD-",
+  "dislivello": "809",
+  "esposizione": "W",
+  "partenza": "Alpe Dèvero",
+  "auto_min": 140,
+  "auto_stimata": false,
+  "discesa_classe": "giallo",
+  "push_m": 1520,
+  "linea_fonte": "ricostruita",
+  "linee_c2c": [
+   "195274"
+  ],
+  "linee_swisstopo": true,
+  "c2c": "https://www.camptocamp.org/routes/51045",
+  "fonte_url": "https://www.caisem.org/sezione/gite.asp?pr=S#666",
+  "extra": null,
+  "avvisi": [
+   "linea ricostruita unendo tracce vicine: può scostarsi dall'itinerario abituale"
+  ],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 420,
+   "traverso_max_m": 180,
+   "aperto_m": 0,
+   "forte_m": 160,
+   "piano_m": 240,
+   "tratti": [
+    {
+     "da_m": 1820,
+     "lungo_m": 100,
+     "quota": [
+      1890,
+      1895
+     ],
+     "trav_max": 28,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 5.1,
+     "valle": "sinistra",
+     "bosco_pct": 93
+    },
+    {
+     "da_m": 2260,
+     "lungo_m": 180,
+     "quota": [
+      1825,
+      1835
+     ],
+     "trav_max": 39,
+     "trav_medio": 31,
+     "forte_m": 80,
+     "piano_m": 100,
+     "pendenza_traccia": -0.5,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 3560,
+     "lungo_m": 140,
+     "quota": [
+      1669,
+      1674
+     ],
+     "trav_max": 40,
+     "trav_medio": 32,
+     "forte_m": 80,
+     "piano_m": 120,
+     "pendenza_traccia": 0.5,
      "valle": "sinistra",
      "bosco_pct": 100
     }
@@ -3322,6 +3920,104 @@
   }
  },
  {
+  "gid": "monte-del-sangiatto-da-devero-329264",
+  "nome": "Monte del Sangiatto",
+  "variante": "Da Devero",
+  "area": "Ossola e Sempione",
+  "zona": "Baceno - Piemonte",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S3 / PD",
+  "dislivello": "757",
+  "esposizione": "Ovest",
+  "partenza": "Alpe Dèvero",
+  "auto_min": 140,
+  "auto_stimata": false,
+  "discesa_classe": "giallo",
+  "push_m": 1580,
+  "linea_fonte": "ricostruita",
+  "linee_c2c": [
+   "195274"
+  ],
+  "linee_swisstopo": true,
+  "c2c": "https://www.camptocamp.org/routes/329264",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2835",
+  "extra": null,
+  "avvisi": [
+   "linea ricostruita unendo tracce vicine: può scostarsi dall'itinerario abituale"
+  ],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 540,
+   "traverso_max_m": 180,
+   "aperto_m": 120,
+   "forte_m": 180,
+   "piano_m": 300,
+   "tratti": [
+    {
+     "da_m": 1600,
+     "lungo_m": 120,
+     "quota": [
+      1992,
+      1997
+     ],
+     "trav_max": 29,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 60,
+     "pendenza_traccia": 3.9,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2120,
+     "lungo_m": 100,
+     "quota": [
+      1890,
+      1895
+     ],
+     "trav_max": 28,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 5.1,
+     "valle": "sinistra",
+     "bosco_pct": 93
+    },
+    {
+     "da_m": 2560,
+     "lungo_m": 180,
+     "quota": [
+      1825,
+      1835
+     ],
+     "trav_max": 39,
+     "trav_medio": 31,
+     "forte_m": 100,
+     "piano_m": 100,
+     "pendenza_traccia": -0.6,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 3860,
+     "lungo_m": 140,
+     "quota": [
+      1669,
+      1674
+     ],
+     "trav_max": 40,
+     "trav_medio": 32,
+     "forte_m": 80,
+     "piano_m": 120,
+     "pendenza_traccia": 0.5,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    }
+   ]
+  }
+ },
+ {
   "gid": "monte-di-salmurano-munt-de-sura-per-la-casera-pescegallo-lag-113045",
   "nome": "Monte di Salmurano / Munt de Sura",
   "variante": "per la Casera Pescegallo Lago",
@@ -3917,6 +4613,92 @@
      "forte_m": 140,
      "piano_m": 100,
      "pendenza_traccia": 3.7,
+     "valle": "destra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "petit-tournalin-da-cheneil",
+  "nome": "Petit Tournalin",
+  "variante": "da Cheneil",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "1111",
+  "esposizione": "NO",
+  "partenza": "Cheneil",
+  "auto_min": 136,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 460,
+  "linea_fonte": "ricostruita",
+  "linee_c2c": [
+   "46850",
+   "52890",
+   "587346",
+   "715962"
+  ],
+  "linee_swisstopo": false,
+  "c2c": null,
+  "fonte_url": null,
+  "extra": null,
+  "avvisi": [
+   "linea ricostruita unendo tracce vicine: può scostarsi dall'itinerario abituale"
+  ],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 520,
+   "traverso_max_m": 240,
+   "aperto_m": 520,
+   "forte_m": 120,
+   "piano_m": 20,
+   "tratti": [
+    {
+     "da_m": 2280,
+     "lungo_m": 160,
+     "quota": [
+      2468,
+      2495
+     ],
+     "trav_max": 44,
+     "trav_medio": 31,
+     "forte_m": 80,
+     "piano_m": 20,
+     "pendenza_traccia": 9.2,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2620,
+     "lungo_m": 120,
+     "quota": [
+      2409,
+      2427
+     ],
+     "trav_max": 31,
+     "trav_medio": 28,
+     "forte_m": 40,
+     "piano_m": 0,
+     "pendenza_traccia": 10.3,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2880,
+     "lungo_m": 240,
+     "quota": [
+      2334,
+      2370
+     ],
+     "trav_max": 28,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 9.5,
      "valle": "destra",
      "bosco_pct": 0
     }
@@ -4558,6 +5340,60 @@
   }
  },
  {
+  "gid": "pizzo-ferre-per-la-val-loga-ed-il-ghiacciaio-del-pizzo-ferre-49385",
+  "nome": "Pizzo Ferrè",
+  "variante": "per la Val Loga ed il Ghiacciaio del Pizzo Ferrè",
+  "area": "Spluga, S. Bernardino, Avers",
+  "zona": "Montespluga",
+  "paese": "Italia",
+  "livello": "MSA",
+  "labande": "S3 / AD-",
+  "dislivello": "1200",
+  "esposizione": "E",
+  "partenza": "Montespluga",
+  "auto_min": 148,
+  "auto_stimata": false,
+  "discesa_classe": "rosso",
+  "push_m": 2360,
+  "linea_fonte": "ricostruita",
+  "linee_c2c": [
+   "1758389"
+  ],
+  "linee_swisstopo": true,
+  "c2c": "https://www.camptocamp.org/routes/49385",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2481",
+  "extra": null,
+  "avvisi": [
+   "grado S3 / AD-, oltre BS",
+   "linea ricostruita unendo tracce vicine: può scostarsi dall'itinerario abituale"
+  ],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 140,
+   "traverso_max_m": 140,
+   "aperto_m": 140,
+   "forte_m": 120,
+   "piano_m": 80,
+   "tratti": [
+    {
+     "da_m": 1480,
+     "lungo_m": 140,
+     "quota": [
+      2804,
+      2820
+     ],
+     "trav_max": 44,
+     "trav_medio": 34,
+     "forte_m": 120,
+     "piano_m": 80,
+     "pendenza_traccia": 2.6,
+     "valle": "destra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
   "gid": "pizzo-lucendro-dal-passo-del-s-gottardo-51917",
   "nome": "Pizzo Lucendro",
   "variante": "Dal Passo del S. Gottardo",
@@ -4898,6 +5734,61 @@
    "forte_m": 0,
    "piano_m": 0,
    "tratti": []
+  }
+ },
+ {
+  "gid": "pointe-de-chaligne-da-gorrey",
+  "nome": "Pointe de Chaligne",
+  "variante": "da Gorrey",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "1246",
+  "esposizione": "NE",
+  "partenza": "Gorrey",
+  "auto_min": 169,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 60,
+  "linea_fonte": "ricostruita",
+  "linee_c2c": [
+   "113978",
+   "46224",
+   "50366"
+  ],
+  "linee_swisstopo": false,
+  "c2c": null,
+  "fonte_url": null,
+  "extra": null,
+  "avvisi": [
+   "linea ricostruita unendo tracce vicine: può scostarsi dall'itinerario abituale"
+  ],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 80,
+   "traverso_max_m": 80,
+   "aperto_m": 80,
+   "forte_m": 0,
+   "piano_m": 60,
+   "tratti": [
+    {
+     "da_m": 2500,
+     "lungo_m": 80,
+     "quota": [
+      1802,
+      1804
+     ],
+     "trav_max": 27,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 60,
+     "pendenza_traccia": 0.3,
+     "valle": "destra",
+     "bosco_pct": 0
+    }
+   ]
   }
  },
  {
@@ -5621,6 +6512,45 @@
   }
  },
  {
+  "gid": "punta-aquiletta-o-oilletta-da-vens",
+  "nome": "Punta Aquiletta o Oilletta",
+  "variante": "da Vens",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "885",
+  "esposizione": "S",
+  "partenza": "Vens",
+  "auto_min": 153,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 40,
+  "linea_fonte": "ricostruita",
+  "linee_c2c": [
+   "1070370",
+   "262092",
+   "49899"
+  ],
+  "linee_swisstopo": false,
+  "c2c": null,
+  "fonte_url": null,
+  "extra": null,
+  "avvisi": [
+   "linea ricostruita unendo tracce vicine: può scostarsi dall'itinerario abituale"
+  ],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 0,
+   "traverso_max_m": 0,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": []
+  }
+ },
+ {
   "gid": "punta-cressa-da-s-margherita-per-il-mont-liet-491223",
   "nome": "Punta Cressa",
   "variante": "da S. Margherita per il Mont Liet",
@@ -5710,6 +6640,45 @@
      "bosco_pct": 42
     }
    ]
+  }
+ },
+ {
+  "gid": "punta-falinere-da-cheneil-per-la-cresta-ovest",
+  "nome": "Punta Falinère",
+  "variante": "da Cheneil per la cresta Ovest",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "729",
+  "esposizione": "N",
+  "partenza": "Cheneil",
+  "auto_min": 136,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 0,
+  "linea_fonte": "ricostruita",
+  "linee_c2c": [
+   "48353",
+   "52890",
+   "715962"
+  ],
+  "linee_swisstopo": false,
+  "c2c": null,
+  "fonte_url": null,
+  "extra": null,
+  "avvisi": [
+   "linea ricostruita unendo tracce vicine: può scostarsi dall'itinerario abituale"
+  ],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 0,
+   "traverso_max_m": 0,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": []
   }
  },
  {
@@ -6707,6 +7676,137 @@
   }
  },
  {
+  "gid": "roisetta-mont-punta-sud-da-cheneil",
+  "nome": "Roisetta (Mont, Punta Sud)",
+  "variante": "da Cheneil",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "1290",
+  "esposizione": "NO",
+  "partenza": "Cheneil",
+  "auto_min": 136,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 780,
+  "linea_fonte": "ricostruita",
+  "linee_c2c": [
+   "46850",
+   "48353",
+   "52890",
+   "587346"
+  ],
+  "linee_swisstopo": false,
+  "c2c": null,
+  "fonte_url": null,
+  "extra": null,
+  "avvisi": [
+   "linea ricostruita unendo tracce vicine: può scostarsi dall'itinerario abituale"
+  ],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 880,
+   "traverso_max_m": 240,
+   "aperto_m": 880,
+   "forte_m": 280,
+   "piano_m": 200,
+   "tratti": [
+    {
+     "da_m": 1140,
+     "lungo_m": 120,
+     "quota": [
+      2986,
+      3003
+     ],
+     "trav_max": 25,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 9.4,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2660,
+     "lungo_m": 140,
+     "quota": [
+      2631,
+      2638
+     ],
+     "trav_max": 34,
+     "trav_medio": 29,
+     "forte_m": 100,
+     "piano_m": 100,
+     "pendenza_traccia": 2.8,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3380,
+     "lungo_m": 160,
+     "quota": [
+      2467,
+      2491
+     ],
+     "trav_max": 45,
+     "trav_medio": 32,
+     "forte_m": 80,
+     "piano_m": 40,
+     "pendenza_traccia": 7.7,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3580,
+     "lungo_m": 100,
+     "quota": [
+      2442,
+      2452
+     ],
+     "trav_max": 36,
+     "trav_medio": 32,
+     "forte_m": 80,
+     "piano_m": 40,
+     "pendenza_traccia": 8.4,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3720,
+     "lungo_m": 120,
+     "quota": [
+      2408,
+      2426
+     ],
+     "trav_max": 31,
+     "trav_medio": 28,
+     "forte_m": 20,
+     "piano_m": 0,
+     "pendenza_traccia": 10.3,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3960,
+     "lungo_m": 240,
+     "quota": [
+      2335,
+      2370
+     ],
+     "trav_max": 28,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 9.5,
+     "valle": "destra",
+     "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
   "gid": "schafberg-uri-da-realp-323867",
   "nome": "Schafberg (Uri)",
   "variante": "Da Realp",
@@ -6811,6 +7911,87 @@
      "pendenza_traccia": 8.5,
      "valle": "sinistra",
      "bosco_pct": 0
+    }
+   ]
+  }
+ },
+ {
+  "gid": "schollahorn-schollenhorn-da-splugen-48611",
+  "nome": "Schollahorn / Schollenhorn",
+  "variante": "da Splügen",
+  "area": "Spluga, S. Bernardino, Avers",
+  "zona": "San Bernardino - Svizzera - Grigioni",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S3 / PD-",
+  "dislivello": "1279",
+  "esposizione": "NE",
+  "partenza": "Splügen (parcheggio impianti)",
+  "auto_min": 136,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 140,
+  "linea_fonte": "ricostruita",
+  "linee_c2c": [],
+  "linee_swisstopo": true,
+  "c2c": "https://www.camptocamp.org/routes/48611",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2810",
+  "extra": null,
+  "avvisi": [
+   "linea ricostruita unendo tracce vicine: può scostarsi dall'itinerario abituale"
+  ],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 320,
+   "traverso_max_m": 120,
+   "aperto_m": 240,
+   "forte_m": 20,
+   "piano_m": 60,
+   "tratti": [
+    {
+     "da_m": 2880,
+     "lungo_m": 120,
+     "quota": [
+      1901,
+      1917
+     ],
+     "trav_max": 25,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 7.3,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3160,
+     "lungo_m": 120,
+     "quota": [
+      1857,
+      1872
+     ],
+     "trav_max": 25,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 7.1,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4260,
+     "lungo_m": 80,
+     "quota": [
+      1568,
+      1576
+     ],
+     "trav_max": 33,
+     "trav_medio": 28,
+     "forte_m": 20,
+     "piano_m": 20,
+     "pendenza_traccia": 6.3,
+     "valle": "sinistra",
+     "bosco_pct": 100
     }
    ]
   }
@@ -7353,6 +8534,223 @@
   }
  },
  {
+  "gid": "testa-di-crevacol-da-saint-rhemy-per-il-versante-nord-est",
+  "nome": "Testa di Crévacol",
+  "variante": "da Saint Rhemy per il versante Nord-Est",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "902",
+  "esposizione": "NE",
+  "partenza": "Saint Rhemy",
+  "auto_min": 162,
+  "auto_stimata": true,
+  "discesa_classe": "giallo",
+  "push_m": 1240,
+  "linea_fonte": "ricostruita",
+  "linee_c2c": [
+   "1387542",
+   "332112",
+   "46906",
+   "874780"
+  ],
+  "linee_swisstopo": false,
+  "c2c": null,
+  "fonte_url": null,
+  "extra": null,
+  "avvisi": [
+   "linea ricostruita unendo tracce vicine: può scostarsi dall'itinerario abituale"
+  ],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1140,
+   "traverso_max_m": 940,
+   "aperto_m": 200,
+   "forte_m": 360,
+   "piano_m": 320,
+   "tratti": [
+    {
+     "da_m": 2060,
+     "lungo_m": 940,
+     "quota": [
+      1760,
+      1869
+     ],
+     "trav_max": 40,
+     "trav_medio": 28,
+     "forte_m": 360,
+     "piano_m": 200,
+     "pendenza_traccia": 6.8,
+     "valle": "sinistra",
+     "bosco_pct": 77
+    },
+    {
+     "da_m": 3600,
+     "lungo_m": 200,
+     "quota": [
+      1716,
+      1724
+     ],
+     "trav_max": 27,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 120,
+     "pendenza_traccia": 2.3,
+     "valle": "destra",
+     "bosco_pct": 33
+    }
+   ]
+  }
+ },
+ {
+  "gid": "tete-de-fenetre-da-saint-rhemy",
+  "nome": "Tete de Fenetre",
+  "variante": "da Saint Rhemy",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "1119",
+  "esposizione": "SE",
+  "partenza": "Saint Rhemy",
+  "auto_min": 162,
+  "auto_stimata": true,
+  "discesa_classe": "giallo",
+  "push_m": 1800,
+  "linea_fonte": "ricostruita",
+  "linee_c2c": [
+   "1387542",
+   "1388024",
+   "332112",
+   "405610"
+  ],
+  "linee_swisstopo": true,
+  "c2c": null,
+  "fonte_url": null,
+  "extra": null,
+  "avvisi": [
+   "linea ricostruita unendo tracce vicine: può scostarsi dall'itinerario abituale"
+  ],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1260,
+   "traverso_max_m": 320,
+   "aperto_m": 480,
+   "forte_m": 340,
+   "piano_m": 580,
+   "tratti": [
+    {
+     "da_m": 1440,
+     "lungo_m": 80,
+     "quota": [
+      2349,
+      2361
+     ],
+     "trav_max": 33,
+     "trav_medio": 28,
+     "forte_m": 40,
+     "piano_m": 0,
+     "pendenza_traccia": 11.0,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 1880,
+     "lungo_m": 100,
+     "quota": [
+      2316,
+      2330
+     ],
+     "trav_max": 26,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 7.2,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3640,
+     "lungo_m": 320,
+     "quota": [
+      1841,
+      1869
+     ],
+     "trav_max": 28,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 120,
+     "pendenza_traccia": 4.9,
+     "valle": "sinistra",
+     "bosco_pct": 77
+    },
+    {
+     "da_m": 4060,
+     "lungo_m": 160,
+     "quota": [
+      1816,
+      1821
+     ],
+     "trav_max": 33,
+     "trav_medio": 30,
+     "forte_m": 100,
+     "piano_m": 120,
+     "pendenza_traccia": 0.1,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 4260,
+     "lungo_m": 300,
+     "quota": [
+      1789,
+      1811
+     ],
+     "trav_max": 40,
+     "trav_medio": 32,
+     "forte_m": 200,
+     "piano_m": 160,
+     "pendenza_traccia": 3.3,
+     "valle": "sinistra",
+     "bosco_pct": 96
+    },
+    {
+     "da_m": 4600,
+     "lungo_m": 100,
+     "quota": [
+      1761,
+      1776
+     ],
+     "trav_max": 27,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 10.6,
+     "valle": "sinistra",
+     "bosco_pct": 4
+    },
+    {
+     "da_m": 5300,
+     "lungo_m": 200,
+     "quota": [
+      1716,
+      1724
+     ],
+     "trav_max": 27,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 140,
+     "pendenza_traccia": 2.3,
+     "valle": "destra",
+     "bosco_pct": 32
+    }
+   ]
+  }
+ },
+ {
   "gid": "talligrat-versante-n-da-realp-49718",
   "nome": "Tälligrat",
   "variante": "Versante N - da Realp",
@@ -7506,6 +8904,123 @@
   }
  },
  {
+  "gid": "tete-de-fonteinte-da-saint-rhemy",
+  "nome": "Tète de Fonteinte",
+  "variante": "da Saint Rhemy",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "1023",
+  "esposizione": "SO",
+  "partenza": "Saint Rhemy",
+  "auto_min": 162,
+  "auto_stimata": true,
+  "discesa_classe": "giallo",
+  "push_m": 1740,
+  "linea_fonte": "ricostruita",
+  "linee_c2c": [
+   "1387542",
+   "1388024",
+   "1624634",
+   "332112",
+   "405610"
+  ],
+  "linee_swisstopo": false,
+  "c2c": null,
+  "fonte_url": null,
+  "extra": null,
+  "avvisi": [
+   "linea ricostruita unendo tracce vicine: può scostarsi dall'itinerario abituale"
+  ],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1080,
+   "traverso_max_m": 320,
+   "aperto_m": 300,
+   "forte_m": 300,
+   "piano_m": 500,
+   "tratti": [
+    {
+     "da_m": 3420,
+     "lungo_m": 320,
+     "quota": [
+      1842,
+      1868
+     ],
+     "trav_max": 28,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 120,
+     "pendenza_traccia": 4.8,
+     "valle": "sinistra",
+     "bosco_pct": 76
+    },
+    {
+     "da_m": 3840,
+     "lungo_m": 160,
+     "quota": [
+      1816,
+      1821
+     ],
+     "trav_max": 33,
+     "trav_medio": 30,
+     "forte_m": 100,
+     "piano_m": 120,
+     "pendenza_traccia": 0.1,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 4040,
+     "lungo_m": 300,
+     "quota": [
+      1790,
+      1811
+     ],
+     "trav_max": 39,
+     "trav_medio": 32,
+     "forte_m": 200,
+     "piano_m": 140,
+     "pendenza_traccia": 3.4,
+     "valle": "sinistra",
+     "bosco_pct": 97
+    },
+    {
+     "da_m": 4380,
+     "lungo_m": 100,
+     "quota": [
+      1762,
+      1776
+     ],
+     "trav_max": 27,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 10.6,
+     "valle": "sinistra",
+     "bosco_pct": 4
+    },
+    {
+     "da_m": 5080,
+     "lungo_m": 200,
+     "quota": [
+      1716,
+      1724
+     ],
+     "trav_max": 27,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 120,
+     "pendenza_traccia": 2.3,
+     "valle": "destra",
+     "bosco_pct": 32
+    }
+   ]
+  }
+ },
+ {
   "gid": "tete-cordellaz-versante-e-46220",
   "nome": "Tête Cordellaz",
   "variante": "Versante E",
@@ -7643,6 +9158,41 @@
      "bosco_pct": 0
     }
    ]
+  }
+ },
+ {
+  "gid": "valserberg-da-hinterrhein-53368",
+  "nome": "Valserberg",
+  "variante": "Da Hinterrhein",
+  "area": "Spluga, S. Bernardino, Avers",
+  "zona": "San Bernardino - Grigioni",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S2 / PD",
+  "dislivello": "884",
+  "esposizione": "S",
+  "partenza": "Hinterrhein",
+  "auto_min": 128,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 180,
+  "linea_fonte": "ricostruita",
+  "linee_c2c": [],
+  "linee_swisstopo": true,
+  "c2c": "https://www.camptocamp.org/routes/53368",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2807",
+  "extra": null,
+  "avvisi": [
+   "linea ricostruita unendo tracce vicine: può scostarsi dall'itinerario abituale"
+  ],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 0,
+   "traverso_max_m": 0,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": []
   }
  },
  {

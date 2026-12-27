@@ -5,6 +5,7 @@ rimanda sempre alla relazione originale. Niente viene salvato nel repository.
 Solo libreria standard.
 """
 import datetime, json, math, time, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 UA = {"User-Agent": "ski-tour-planner/1.0"}
 BOX = (44.8, 6.6, 47.0, 10.6)  # lat/lon min, lat/lon max
@@ -28,6 +29,13 @@ def get(path):
             time.sleep(2 * (i + 1))
 
 
+def esposizioni(rid):
+    try:
+        return get(f"/routes/{rid}?pl=it").get("orientations") or []
+    except Exception:
+        return []
+
+
 def leggi(giorni):
     oggi = datetime.date.today()
     da = oggi - datetime.timedelta(days=giorni)
@@ -39,21 +47,18 @@ def leggi(giorni):
         off += 100
         if off >= d.get("total", 0) or not d["documents"]:
             break
-    rotte = {}
+    with ThreadPoolExecutor(4) as ex:
+        uscite = list(ex.map(lambda o: get(f"/outings/{o['document_id']}?pl=it"), docs))
+        ids = sorted({r["document_id"] for f in uscite for r in f["associations"].get("routes", [])})
+        rotte = dict(zip(ids, ex.map(esposizioni, ids)))
     out = []
-    for o in docs:
-        f = get(f"/outings/{o['document_id']}?pl=it")
+    for o, f in zip(docs, uscite):
         loc = f["locales"][0]
         g = json.loads((f.get("geometry") or {}).get("geom") or "null")
         lat, lon = unmerc(*g["coordinates"][:2]) if g else (None, None)
         esp, rids = set(), []
         for r in f["associations"].get("routes", []):
             rid = r["document_id"]; rids.append(rid)
-            if rid not in rotte:
-                try:
-                    rotte[rid] = get(f"/routes/{rid}?pl=it").get("orientations") or []
-                except Exception:
-                    rotte[rid] = []
             esp |= set(rotte[rid])
         out.append({
             "fonte": "Camptocamp", "id": o["document_id"], "url": f"https://www.camptocamp.org/outings/{o['document_id']}",
@@ -65,7 +70,6 @@ def leggi(giorni):
             "quota_neve_salita": f.get("elevation_up_snow"), "quota_neve_discesa": f.get("elevation_down_snow"),
             "valanghe": f.get("avalanche_signs") or [],
         })
-        time.sleep(0.15)
     out.sort(key=lambda r: r["data"], reverse=True)
     print(len(out), "relazioni Camptocamp dal", da)
     return out

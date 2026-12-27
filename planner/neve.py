@@ -20,7 +20,7 @@ Stati:
 Regola: solo una gita "confermata" con al massimo PORTAGE_OK di tratto senza neve può essere prima scelta.
 Solo libreria standard.
 """
-import collections, datetime, json, math, statistics, time, urllib.request
+import collections, datetime, json, math, statistics, time, urllib.error, urllib.request
 
 import eaws
 
@@ -89,6 +89,10 @@ def modello(punti, giorno):
             try:
                 d = json.load(urllib.request.urlopen(urllib.request.Request(url, headers=eaws.UA), timeout=60))
                 break
+            except urllib.error.HTTPError as e:
+                err = f"{e} {e.read()[:200]}"
+                if "Daily" in err:   # limite giornaliero: inutile riprovare
+                    break
             except Exception as e:
                 err = e
         if d is None:
