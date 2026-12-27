@@ -101,15 +101,17 @@ footer a{color:inherit}
   }
 
   async function avvia() {
-    await navigator.serviceWorker.register('sw.js');
-    const d = await caches.open(DEPOSITO);
+    // senza service worker (navigazione privata, browser interni alle app) la mappa si vede lo stesso, ma non si può salvare
+    const pronto = await navigator.serviceWorker?.register('sw.js').then(() => true, () => false) || false;
+    const d = pronto ? await caches.open(DEPOSITO) : {match:async () => undefined};
     const salvata = !!(await d.match(MAPPA)) && !!(await d.match(GPX));
     const leggi = async f => { const r = await d.match(f) || await fetch(f); if (!r.ok) throw Error(f + ' ' + r.status); return r; };
     const buf = await (await leggi(MAPPA)).arrayBuffer(), xml = await (await leggi(GPX)).text();
     const fatto = () => { $('salva').textContent = 'Salvata, funziona senza rete'; $('salva').disabled = true; };
     $('salva').hidden = false;
     $('iphone').hidden = !/iPhone|iPad/.test(navigator.userAgent) || matchMedia('(display-mode: standalone)').matches;
-    if (salvata) fatto(); else $('salva').onclick = async () => {
+    if (!pronto) { $('salva').textContent = 'Qui non si può salvare: apri in Chrome o Safari'; $('salva').disabled = true; }
+    else if (salvata) fatto(); else $('salva').onclick = async () => {
       $('salva').textContent = 'Salvo…';
       try {
         await navigator.serviceWorker.ready;   // la pagina stessa deve essere già sul telefono
