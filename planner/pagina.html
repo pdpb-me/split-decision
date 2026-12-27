@@ -151,7 +151,7 @@ input[type=search]{width:100%;font-size:1rem;min-height:44px}
 #breve{display:none}
 @media (min-width:1000px){
   #v-gite.con-mappa{display:grid;grid-template-columns:minmax(430px,36%) minmax(0,1fr);padding-block:0;align-items:start}
-  .con-mappa .quadro{position:sticky;top:57px;height:calc(100vh - 57px)}
+  .con-mappa .quadro{position:sticky;top:57px;height:calc(100vh - var(--sopra,57px))}
   .con-mappa > .wrap{max-width:none;padding:26px 28px 64px;gap:18px}
   .con-mappa h1{font-size:1.75rem}
   .con-mappa .nevicata .btn{min-height:0;padding:0;border:0;text-decoration:underline;text-underline-offset:3px}
@@ -166,7 +166,7 @@ input[type=search]{width:100%;font-size:1rem;min-height:44px}
   body:has(#v-gite.con-mappa:not([hidden])) .sito .wrap{max-width:none;padding-inline:28px}
 }
 @media (max-width:999px){
-  #v-gite.con-mappa{display:flex;flex-direction:column;height:calc(100vh - 57px);height:calc(100dvh - 57px);min-height:480px;padding:10px 0 0}
+  #v-gite.con-mappa{display:flex;flex-direction:column;height:calc(100vh - var(--sopra,57px));height:calc(100dvh - var(--sopra,57px));min-height:480px;padding:10px 0 0}
   .con-mappa > .wrap{flex:none;gap:8px;padding-bottom:10px}
   .con-mappa :is(.testata,#nevicata,#provvisorio,.voti,#alert,.gite){display:none}
   .con-mappa #breve{display:block;font-size:.85rem;line-height:1.4;color:var(--muted)}
@@ -174,6 +174,7 @@ input[type=search]{width:100%;font-size:1rem;min-height:44px}
   .con-mappa .quadro{flex:1}
   .con-mappa .chiave{bottom:72px}
 }
+@media (max-width:999px) and (max-height:720px){.chiave > .muted{display:none}}
 /* cartellini delle gite sulla mappa */
 .cart{position:absolute;transform:translate(-50%,calc(-100% - 6px));white-space:nowrap;font:600 .8rem/1 var(--f-body);padding:5px 8px;border-radius:6px;color:#fff;background:#8a8783;box-shadow:0 1px 3px rgba(0,0,0,.4);cursor:pointer}
 .cart::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:inherit}
@@ -694,7 +695,7 @@ SITO.vai();
     L.imageOverlay('mappe/fondo.webp', B, {alt:''}).addTo(mTutte);
     L.imageOverlay('mappe/rilievo.webp', limiti(D.mappe.rilievo), {alt:'Rilievo delle Alpi tra Valle d\'Aosta ed Engadina'}).addTo(mTutte);
     mTutte.setMinZoom(Math.max(6, mTutte.getBoundsZoom(B, true)));
-    mTutte.fitBounds(V, {paddingTopLeft:[30, 56], paddingBottomRight:[30, doppio.matches ? 40 : 150]});
+    mTutte.fitBounds(V, {paddingTopLeft:[30, doppio.matches ? 56 : 84], paddingBottomRight:[30, doppio.matches ? 40 : 150]});
     mTutte.on('zoomend', disegna);
   }
   // come su un sito di alberghi: cartellini per le gite più in alto nell'elenco, finché c'è posto; punti per le altre
@@ -707,20 +708,20 @@ SITO.vai();
     LUOGHI.forEach(l => { if (!l[3] && z < 9) return;
       const p = mTutte.project([l[1], l[2]], z), w = l[0].length * 3.6; presi.push([p.x - w, p.y - 9, p.x + w, p.y + 9]);
       L.tooltip([l[1], l[2]], {permanent:true, direction:'center', className:'luogo', interactive:false}).setContent(l[0]).addTo(strato); });
-    const dietro = [];
+    const dietro = [], POP = {maxWidth:260, autoPanPaddingTopLeft:[12, 66], autoPanPaddingBottomRight:[12, 12]};   // sotto i pulsanti della mappa
     mostrate.forEach((g, i) => {
       const P = punti(g), c = colore(g), cm = nuova(g), testo = neve ? (cm == null ? 'n.d.' : cm + ' cm') : breve(g);
       const p = mTutte.project(P[0], z), w = testo.length * 3.8 + 10, q = [p.x - w, p.y - 32, p.x + w, p.y + 1];
       const pop = `<b>${esc(g.nome)}</b><span class="muted">${esc(g.variante || '')}</span><div class="badges">${pericolo(g)}</div><span class="muted">${esc(g.dislivello || '?')} m di dislivello, auto ${auto(g)}</span>${cm ? `<span>${cm} cm di neve nuova previsti entro ${nomeGiorno(finoA(), {weekday:'long'})}</span>` : ''}<a href="#gita-${encodeURIComponent(g.gid)}">Apri la scheda</a>`;
-      if (z >= 10) L.polyline(P, {color:TINTA[c], weight:3, opacity:.9}).bindPopup(pop, {maxWidth:260}).addTo(strato);
+      if (z >= 10) L.polyline(P, {color:TINTA[c], weight:3, opacity:.9}).bindPopup(pop, POP).addTo(strato);
       let m;
       if (libero(q)) {
         presi.push(q);
         m = L.marker(P[0], {title:g.nome, alt:g.nome, zIndexOffset:1000 - i, icon:L.divIcon({className:'cartellino', iconSize:[0, 0], html:`<div class="cart ${neve ? 'n' + classe(cm || 0) : c === SB ? '' : c}">${esc(testo)}</div>`})});
-        m.bindPopup(pop, {maxWidth:260, offset:[0, -26]});
+        m.bindPopup(pop, {...POP, offset:[0, -26]});
       } else {
         m = L.circleMarker(P[0], {radius:6, color:neve ? '#173f7c' : '#fff', weight:neve ? 1 : 2, fillColor:neve ? `rgb(${BLU[classe(cm || 0)]})` : TINTA[c], fillOpacity:1});
-        m.bindPopup(pop, {maxWidth:260}).bindTooltip(esc(g.nome) + (neve ? ', ' + testo : ''));
+        m.bindPopup(pop, POP).bindTooltip(esc(g.nome) + (neve ? ', ' + testo : ''));
         dietro.push(m);
       }
       cartelli.set(g.gid, m); if (m.options.icon) m.addTo(strato);
@@ -745,6 +746,8 @@ SITO.vai();
       : `<div>${COL.map(c => `<span><i class="dot ${c}"></i>${NOME[c]} <span class="num muted">${tot(c)}</span></span>`).join('')}</div>`;
     conLeaflet().then(() => {
       if ($('quadro').hidden || !$('mappa').clientWidth) return;
+      // quanto spazio prendono la barra e gli avvisi sopra la vista: la mappa riempie il resto
+      $('v-gite').style.setProperty('--sopra', Math.round($('v-gite').getBoundingClientRect().top + scrollY) + 'px');
       if (!mTutte) creaMappa(); else mTutte.invalidateSize({pan:false});
       mTutte.closePopup(); disegna();
     }).catch(guasto('mappa'));
