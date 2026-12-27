@@ -833,7 +833,8 @@ SITO.vai();
     let tutto = salvata ? await salvata.arrayBuffer() : null;
     const leggi = async (da, a) => {
       if (tutto) return tutto.slice(da, a);
-      const r = await fetch(url, {headers:{Range:`bytes=${da}-${a - 1}`}});
+      // no-store: a ogni pubblicazione la data del file cambia, e con una copia parziale vecchia in cache il browser riscaricherebbe tutto
+      const r = await fetch(url, {cache:'no-store', headers:{Range:`bytes=${da}-${a - 1}`}});
       if (!r.ok) throw Error('mappa offline: errore ' + r.status);
       const b = await r.arrayBuffer();
       if (r.status === 206) return b;
