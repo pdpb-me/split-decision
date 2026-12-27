@@ -35,6 +35,15 @@ jobs:
       - name: Calcola il voto
         id: voto
         run: python3 planner/aggiorna.py
+      # Le mappe offline (circa 200 MB) stanno in una release, non nel repository. Se il download fallisce il sito esce lo stesso.
+      - name: Aggiungi le mappe offline
+        if: steps.voto.outputs.pubblica == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download mappe-offline --pattern mappe.zip --output /tmp/mappe.zip
+          unzip -q /tmp/mappe.zip -d _site/offline
       - uses: actions/upload-pages-artifact@v5
         if: steps.voto.outputs.pubblica == 'true'
         with:
