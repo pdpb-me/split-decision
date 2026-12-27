@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
 <title>Split Decision: voto valanghe per gita</title>
 <meta name="description" content="Gite scialpinistiche in giornata da Milano con un voto verde, giallo o rosso: il bollettino valanghe del giorno incrociato con pendenza, esposizione e quota di ogni tratto della traccia.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-5 0 26 26'%3E%3Cpath d='M7 0v26a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z' fill='%23b04a22'/%3E%3Cpath d='M9 0v26a7 7 0 0 0 7-7V7a7 7 0 0 0-7-7z' fill='%23ffcc00'/%3E%3C/svg%3E">
@@ -13,6 +14,7 @@
 /* Struttura: barra in alto con le voci del sito; una vista alla volta (gite, scheda di una gita, come si legge, fonti), scelta dall'indirizzo dopo il # */
 /* Colori: fondo neutro; mattone (--accent) per link e pulsanti, giallo (--giallo) solo per la voce attiva e il marchio. Verde, giallo e rosso del voto hanno colori propri, per non confonderli con gli accenti */
 :root{
+  color-scheme:only light;   /* sempre chiaro, anche con il telefono in tema scuro */
   --bg:#ffffff; --ink:#161616; --muted:#666461; --line:#e4e2df; --soft:#f5f4f2;
   --accent:#b04a22; --giallo:#ffcc00;
   --ok:#23734a; --ok-soft:#e3f2e9; --warn:#8a6100; --warn-soft:#fbf0cf; --bad:#b3173a; --bad-soft:#fbe4e9;
@@ -21,14 +23,6 @@
   --p-ok:#9b9894; --p-over:#dc9c00; --p-strong:#c8173f; --p-four:#86398a;
   --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#141413; --ink:#f0eeeb; --muted:#a3a09b; --line:#33312f; --soft:#211f1e; --accent:#e98455;
-  --ok:#6fcb98; --ok-soft:#17301f; --warn:#e6bd55; --warn-soft:#352b10; --bad:#ff8099; --bad-soft:#3d1620; --neve:#8fc1ee; --neve-soft:#16283a;
-  --p-ok:#7d7a76; --p-over:#e8b93a; --p-strong:#ff5577; --p-four:#b56bb8; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#141413; --ink:#f0eeeb; --muted:#a3a09b; --line:#33312f; --soft:#211f1e; --accent:#e98455;
-  --ok:#6fcb98; --ok-soft:#17301f; --warn:#e6bd55; --warn-soft:#352b10; --bad:#ff8099; --bad-soft:#3d1620; --neve:#8fc1ee; --neve-soft:#16283a;
-  --p-ok:#7d7a76; --p-over:#e8b93a; --p-strong:#ff5577; --p-four:#b56bb8; color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:68px}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body)}
@@ -202,8 +196,6 @@ input[type=search]{width:100%;font-size:1rem;min-height:44px}
 .leaflet-tooltip.luogo::before{display:none}
 .leaflet-tooltip.punto{color:#161616;font-size:.85rem;font-weight:600}
 .legend .q{width:14px;height:14px;border-radius:3px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .leaflet-image-layer:not(.macchia){filter:brightness(.82)}}
-:root[data-theme="dark"] .leaflet-image-layer:not(.macchia){filter:brightness(.82)}
 /* elenco */
 .list{display:grid;grid-template-columns:minmax(0,1fr)}
 .gruppo{display:flex;align-items:center;gap:10px;font-size:1.2rem;padding:36px 0 10px}
