@@ -3,7 +3,8 @@
 Uso: python3 strumenti/mappe.py CARTELLA_DTM [gid ...]
 CARTELLA_DTM: le griglie <gid>.npz a 10 m (LV95) usate per misurare le gite (swissALTI3D in Svizzera, TINITALY in Italia).
 Scrive in planner/mappe/:
-  rilievo.webp    tutta la zona, per la mappa con tutte le gite
+  rilievo.webp    tutta la zona, per la mappa con tutte le gite; sfuma verso i bordi
+  fondo.webp      lo stesso rilievo, meno fitto e più largo: riempie lo schermo attorno a rilievo.webp
   <gid>.webp      rilievo, curve di livello ogni 100 m e classi di pendenza nella fascia misurata attorno alla traccia
   mappe.json      limiti geografici di ogni immagine [sud, ovest, nord, est]
 Il rilievo fuori dalla fascia viene dalle Terrain Tiles su AWS (terrarium). Le immagini sono in proiezione Web Mercator, come le vuole Leaflet.
@@ -19,7 +20,8 @@ RADICE = pathlib.Path(__file__).resolve().parent.parent
 USCITA = RADICE / "planner" / "mappe"
 CACHE = pathlib.Path("/tmp/terrarium")
 ZONA = (45.35, 6.85, 47.0, 10.5)   # sud, ovest, nord, est
-Z_ZONA, Z_GITA = 10, 14
+FONDO = (43.2, 5.6, 49.0, 11.8)   # alto e stretto quanto serve a un telefono
+Z_ZONA, Z_FONDO, Z_GITA = 10, 8, 14
 MARGINE = 600                      # metri attorno alla traccia
 CLASSI = [(30, (255, 221, 64)), (35, (247, 148, 40)), (40, (222, 60, 60)), (45, (140, 70, 160))]   # come le carte svizzere: 30, 35, 40, 45 gradi
 
@@ -73,7 +75,7 @@ def salva(rgb, nome, qualita):
     Image.fromarray(rgb.clip(0, 255).astype(np.uint8)).save(USCITA / nome, quality=qualita, method=6)
 
 
-def confine(im, x0, y0):
+def confine(im, x0, y0, z):
     """confine tra Svizzera e Italia: bordo delle microregioni svizzere che tocca quelle italiane."""
     def maschera(prefissi):
         m = Image.new("1", im.size); d = ImageDraw.Draw(m)
@@ -85,25 +87,30 @@ def confine(im, x0, y0):
                 if x["properties"].get("end_date"):
                     continue
                 for p in g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]:
-                    q = np.array(p[0], float); px, py = pixel(q[:, 1], q[:, 0], Z_ZONA)
+                    q = np.array(p[0], float); px, py = pixel(q[:, 1], q[:, 0], z)
                     d.polygon(list(zip((px - x0).tolist(), (py - y0).tolist())), fill=1)
         return np.asarray(m)
     ch, it = maschera("CH"), maschera("IT")
     return ndimage.binary_dilation(ch, iterations=3) & ndimage.binary_dilation(it, iterations=3) & ~ndimage.binary_erosion(ch, iterations=1)
 
 
-def panoramica():
-    a, (x0, y0), limiti = quote(*ZONA, Z_ZONA)
-    rgb = rilievo(a, 107, 1.6)
+def panoramica(zona, z, nome, esagera, lago, sfuma):
+    a, (x0, y0), limiti = quote(*zona, z)
+    rgb = rilievo(a, 40075017 * math.cos(math.radians(46.2)) / (256 * 2 ** z), esagera)
     # laghi: macchie perfettamente piatte e grandi
     piatto = ndimage.maximum_filter(a, 3) - ndimage.minimum_filter(a, 3) < 0.05
     macchie, n = ndimage.label(piatto)
-    grandi = np.nonzero(ndimage.sum(piatto, macchie, range(1, n + 1)) > 150)[0] + 1
+    grandi = np.nonzero(ndimage.sum(piatto, macchie, range(1, n + 1)) > lago)[0] + 1
     laghi = ndimage.binary_dilation(np.isin(macchie, grandi), iterations=1)
     rgb[laghi] = (205, 219, 226)
-    linea = confine(Image.new("1", a.shape[::-1]), x0, y0)
+    rgb[ndimage.binary_opening(a < -3, iterations=2)] = (205, 219, 226)   # mare
+    linea = confine(Image.new("1", a.shape[::-1]), x0, y0, z)
     rgb[linea] = rgb[linea] * 0.45 + np.array([120, 116, 110]) * 0.55
-    salva(rgb, "rilievo.webp", 62)
+    if sfuma:   # trasparenza verso i bordi, per non far vedere lo stacco con il fondo
+        ny, nx = a.shape
+        bordo = np.minimum(np.minimum.outer(np.arange(ny), np.arange(nx)), np.minimum.outer(np.arange(ny)[::-1], np.arange(nx)[::-1]))
+        rgb = np.dstack([rgb, 255 * np.clip(bordo / sfuma, 0, 1)])
+    salva(rgb, nome, 62)
     return limiti
 
 
@@ -148,7 +155,8 @@ def main():
     indice = USCITA / "mappe.json"
     M = json.loads(indice.read_text()) if indice.exists() and scelte else {}
     if not scelte:
-        M["rilievo"] = panoramica()
+        M["rilievo"] = panoramica(ZONA, Z_ZONA, "rilievo.webp", 1.6, 150, 70)
+        M["fondo"] = panoramica(FONDO, Z_FONDO, "fondo.webp", 3.2, 12, 0)
     for t in json.loads((RADICE / "dati" / "tratti.json").read_text(encoding="utf-8")):
         if not scelte or t["gid"] in scelte:
             M[t["gid"]] = gita(t, dtm)

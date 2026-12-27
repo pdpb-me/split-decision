@@ -17,16 +17,17 @@
   --accent:#b04a22; --giallo:#ffcc00;
   --ok:#23734a; --ok-soft:#e3f2e9; --warn:#8a6100; --warn-soft:#fbf0cf; --bad:#b3173a; --bad-soft:#fbe4e9;
   --d1:#ccff66; --d2:#ffff00; --d3:#ff9900; --d4:#ff0000; --d5:#660000; --d-ink:#161616;
+  --neve:#1f5f9e; --neve-soft:#e7f0f8;
   --p-ok:#9b9894; --p-over:#dc9c00; --p-strong:#c8173f; --p-four:#86398a;
   --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#141413; --ink:#f0eeeb; --muted:#a3a09b; --line:#33312f; --soft:#211f1e; --accent:#e98455;
-  --ok:#6fcb98; --ok-soft:#17301f; --warn:#e6bd55; --warn-soft:#352b10; --bad:#ff8099; --bad-soft:#3d1620;
+  --ok:#6fcb98; --ok-soft:#17301f; --warn:#e6bd55; --warn-soft:#352b10; --bad:#ff8099; --bad-soft:#3d1620; --neve:#8fc1ee; --neve-soft:#16283a;
   --p-ok:#7d7a76; --p-over:#e8b93a; --p-strong:#ff5577; --p-four:#b56bb8; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#141413; --ink:#f0eeeb; --muted:#a3a09b; --line:#33312f; --soft:#211f1e; --accent:#e98455;
-  --ok:#6fcb98; --ok-soft:#17301f; --warn:#e6bd55; --warn-soft:#352b10; --bad:#ff8099; --bad-soft:#3d1620;
+  --ok:#6fcb98; --ok-soft:#17301f; --warn:#e6bd55; --warn-soft:#352b10; --bad:#ff8099; --bad-soft:#3d1620; --neve:#8fc1ee; --neve-soft:#16283a;
   --p-ok:#7d7a76; --p-over:#e8b93a; --p-strong:#ff5577; --p-four:#b56bb8; color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:68px}
@@ -101,13 +102,28 @@ input[type=search]{width:100%;font-size:1rem;min-height:44px}
 .count{font-size:.9rem;color:var(--muted)}
 .sopra{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
 .sopra .count{flex:1 1 280px}
+/* titolo e scelta tra elenco e mappa; su schermi stretti la scelta sta sempre in basso, a portata di pollice */
+.capo{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start;justify-content:space-between}
+.capo .testata{flex:1 1 300px}
+@media (max-width:999px){
+  #f-vista{position:fixed;z-index:9;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+  #f-vista button{color:var(--bg);border-radius:999px;min-height:42px;padding-inline:20px}
+  #f-vista button[aria-pressed="true"]{background:var(--bg);color:var(--ink)}
+  #v-gite{padding-bottom:96px}
+}
 .aiuto{font-size:.85rem;color:var(--muted)}
 /* scelta del giorno */
 .giorni{display:flex;gap:8px;overflow-x:auto;padding:3px;margin:0 -3px;scrollbar-width:thin}
-.giorni button{appearance:none;font:inherit;text-align:left;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-width:116px;flex:1 0 auto;cursor:pointer;display:grid;gap:1px}
+.giorni button{appearance:none;font:inherit;text-align:left;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-width:116px;flex:1 0 auto;cursor:pointer;display:grid;gap:1px;align-content:start}
 .giorni b{font-weight:600}.giorni span{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.giorni .cade{color:var(--neve);font-weight:500}
 .giorni button:hover{border-color:var(--ink)}
 .giorni button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 -4px 0 var(--giallo)}
+/* nevicata in arrivo */
+.nevicata{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;background:var(--neve-soft);border-radius:8px;padding:12px 16px;font-size:.95rem}
+.nevicata p{flex:1 1 320px}
+.nevicata b{color:var(--neve)}
+.nevicata .btn{min-height:40px;background:none;border-color:currentColor;color:var(--neve)}
 /* cosa dice il voto: spiegazione e filtro insieme */
 .voti{display:grid;gap:12px}
 .voti > p{max-width:75ch}
@@ -122,7 +138,48 @@ input[type=search]{width:100%;font-size:1rem;min-height:44px}
 .pill.prov{background:none;border:1px dashed currentColor;padding-block:3px}
 /* mappe */
 .mappa{border:1px solid var(--line);border-radius:10px;background:var(--soft);isolation:isolate;font:inherit}
-#mappa,#mappa-gita{height:400px}   /* poi l'altezza segue le proporzioni dell'immagine */
+#mappa-gita{height:400px}   /* poi l'altezza segue le proporzioni dell'immagine */
+/* mappa di tutte le gite: accanto all'elenco su schermi larghi, a tutto schermo su quelli stretti */
+.quadro{position:relative;isolation:isolate;background:var(--soft)}
+#mappa{position:absolute;inset:0;border:0;border-radius:0}
+#f-strato{position:absolute;z-index:1000;top:12px;right:12px;background:var(--bg);box-shadow:0 1px 6px rgba(0,0,0,.25)}
+#f-strato button[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
+.chiave{position:absolute;z-index:1000;left:12px;bottom:12px;max-width:min(330px,calc(100% - 24px));background:var(--bg);border-radius:8px;box-shadow:0 1px 6px rgba(0,0,0,.25);padding:9px 12px;font-size:.85rem;display:grid;gap:5px}
+.chiave div{display:flex;flex-wrap:wrap;gap:4px 14px}
+.chiave div span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chiave .scala{gap:0}.chiave .scala span{flex:1;justify-content:center;padding:2px 7px}
+#breve{display:none}
+@media (min-width:1000px){
+  #v-gite.con-mappa{display:grid;grid-template-columns:minmax(430px,36%) minmax(0,1fr);padding-block:0;align-items:start}
+  .con-mappa .quadro{position:sticky;top:57px;height:calc(100vh - 57px)}
+  .con-mappa > .wrap{max-width:none;padding:26px 28px 64px;gap:18px}
+  .con-mappa h1{font-size:1.75rem}
+  .con-mappa .nevicata .btn{min-height:0;padding:0;border:0;text-decoration:underline;text-underline-offset:3px}
+  .con-mappa #lede,.con-mappa .voto small{display:none}
+  .con-mappa .voti .tre{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+  .con-mappa .voto{padding:9px 10px;gap:0 7px;font-size:.92rem}
+  .con-mappa .giorni{flex-wrap:wrap}.con-mappa .giorni button{min-width:112px;flex:1 1 30%;padding:6px 12px}
+  .con-mappa .gite{grid-template-columns:minmax(0,1fr);gap:18px}
+  .con-mappa .bar{position:static;max-height:none;overflow:visible;padding:0}
+  .con-mappa .altri summary{display:flex}.con-mappa .altri .campi{padding-top:10px}
+  .con-mappa .row:hover{background:var(--soft);box-shadow:-12px 0 0 var(--soft),12px 0 0 var(--soft)}
+  body:has(#v-gite.con-mappa:not([hidden])) .sito .wrap{max-width:none;padding-inline:28px}
+}
+@media (max-width:999px){
+  #v-gite.con-mappa{display:flex;flex-direction:column;height:calc(100vh - 57px);height:calc(100dvh - 57px);min-height:480px;padding:10px 0 0}
+  .con-mappa > .wrap{flex:none;gap:8px;padding-bottom:10px}
+  .con-mappa :is(.testata,#nevicata,#provvisorio,.voti,#alert,.gite){display:none}
+  .con-mappa #breve{display:block;font-size:.85rem;line-height:1.4;color:var(--muted)}
+  .con-mappa .giorni button{padding:5px 12px;min-width:104px}
+  .con-mappa .quadro{flex:1}
+  .con-mappa .chiave{bottom:72px}
+}
+/* cartellini delle gite sulla mappa */
+.cart{position:absolute;transform:translate(-50%,calc(-100% - 6px));white-space:nowrap;font:600 .8rem/1 var(--f-body);padding:5px 8px;border-radius:6px;color:#fff;background:#8a8783;box-shadow:0 1px 3px rgba(0,0,0,.4);cursor:pointer}
+.cart::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:inherit}
+.cart.verde{background:#23734a;border-color:#23734a}.cart.giallo{background:#f2b90d;border-color:#f2b90d;color:#161616}.cart.rosso{background:#c8173f;border-color:#c8173f}
+.n0{background:#fff;border-color:#fff;color:#161616}.n1{background:#d3e5f4;border-color:#d3e5f4;color:#161616}.n2{background:#9ec8e8;border-color:#9ec8e8;color:#161616}.n3{background:#5a9bd3;border-color:#5a9bd3;color:#161616}.n4{background:#2a6cae;border-color:#2a6cae;color:#fff}.n5{background:#173f7c;border-color:#173f7c;color:#fff}
+.cartellino:hover{z-index:9999 !important}.cartellino:hover .cart,.cartellino.su .cart{outline:3px solid #161616}
 .mappa.leaflet-container{background:var(--soft)}
 .leaflet-container{font:inherit;font-size:.85rem}
 .leaflet-container a.leaflet-popup-close-button{color:var(--muted)}
@@ -132,10 +189,9 @@ input[type=search]{width:100%;font-size:1rem;min-height:44px}
 .leaflet-tooltip.luogo{background:none;border:0;box-shadow:none;padding:0;color:#4b4844;font-size:.78rem;font-weight:500;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 .leaflet-tooltip.luogo::before{display:none}
 .leaflet-tooltip.punto{color:#161616;font-size:.85rem;font-weight:600}
-.lontana .minore{display:none}
 .legend .q{width:14px;height:14px;border-radius:3px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .leaflet-image-layer{filter:brightness(.82)}}
-:root[data-theme="dark"] .leaflet-image-layer{filter:brightness(.82)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .leaflet-image-layer:not(.macchia){filter:brightness(.82)}}
+:root[data-theme="dark"] .leaflet-image-layer:not(.macchia){filter:brightness(.82)}
 /* elenco */
 .list{display:grid;grid-template-columns:minmax(0,1fr)}
 .gruppo{display:flex;align-items:center;gap:10px;font-size:1.2rem;padding:36px 0 10px}
@@ -216,8 +272,11 @@ td.num{white-space:nowrap}
 <main id="contenuto">
 <!-- elenco delle gite -->
 <div id="v-gite" class="vista"><div class="wrap">
-    <div class="testata"><h1 id="titolo" tabindex="-1">Gite in giornata da Milano</h1><p id="lede"></p><div class="facts" id="facts"></div></div>
+    <div class="capo"><div class="testata"><h1 id="titolo" tabindex="-1">Gite in giornata da Milano</h1><p id="lede"></p><div class="facts" id="facts"></div></div>
+      <div class="seg" id="f-vista" role="group" aria-label="Come vedere le gite"><button type="button" data-v="elenco">Elenco</button><button type="button" data-v="mappa">Mappa</button></div></div>
     <div class="giorni" id="giorni" role="group" aria-label="Giorno della gita"></div>
+    <p id="breve"></p>
+    <div class="nevicata" id="nevicata" hidden></div>
     <div class="alert" id="provvisorio" hidden></div>
     <div class="voti">
       <p><b>Il colore dice se la traccia è troppo ripida per il pericolo valanghe di quel giorno.</b> Non dice che la gita è sicura: per decidere leggi il bollettino ufficiale (<a href="https://bollettini.aineva.it/bulletin/latest" target="_blank" rel="noopener">AINEVA</a>, <a href="https://whiterisk.ch/it/conditions" target="_blank" rel="noopener">SLF</a>) e valuta sul posto.</p>
@@ -239,14 +298,18 @@ td.num{white-space:nowrap}
         </div></details>
       </section>
       <section class="risultati" aria-label="Elenco delle gite">
-        <div class="sopra"><div class="count" id="count" aria-live="polite"></div>
-          <div class="seg" id="f-vista" role="group" aria-label="Come vedere le gite"><button type="button" data-v="elenco">Elenco</button><button type="button" data-v="mappa">Mappa</button></div></div>
-        <div class="mappa" id="mappa" hidden></div>
+        <div class="sopra"><div class="count" id="count" aria-live="polite"></div></div>
         <div class="list" id="list"></div>
         <button type="button" class="btn" id="altre" hidden></button>
       </section>
     </div>
-</div></div>
+</div>
+<section class="quadro" id="quadro" aria-label="Mappa delle gite" hidden>
+  <div class="mappa" id="mappa"></div>
+  <div class="seg" id="f-strato" role="group" aria-label="Cosa mostra la mappa"><button type="button" data-s="voto">Voto</button><button type="button" data-s="neve">Neve in arrivo</button></div>
+  <div class="chiave" id="chiave"></div>
+</section>
+</div>
 
 <!-- scheda di una gita: #gita-<gid> -->
 <div id="v-gita" class="vista" hidden><div class="wrap">
@@ -281,6 +344,8 @@ td.num{white-space:nowrap}
         <li>è una regola prudente nostra, non una previsione valanghe: con molta neve il pericolo può salire di più.</li>
       </ul></div>
     <div class="card"><h3>La mappa</h3>
+      <p>Nella mappa di tutte le gite i cartellini con il nome vanno alle gite più in alto nell'elenco, finché c'è posto; le altre sono punti. Ingrandendo ne compaiono di più.</p>
+      <p>"Neve in arrivo" mostra i centimetri di neve nuova previsti da Open-Meteo sulle cime, dalle 17 del giorno del bollettino fino alle 16 del giorno scelto. La macchia azzurra è sfumata tra una gita e l'altra: lontano dalle gite non dice niente. È una previsione, e a più di due o tre giorni può cambiare molto.</p>
       <p>Nella scheda di ogni gita i colori del terreno sono le classi di pendenza da 30°, misurate solo entro 220 m dalla traccia. Fuori da quella fascia si vede il rilievo, senza pendenze: non vuol dire che sia piano.</p></div>
     <div class="card"><h3>Le etichette di ogni gita</h3>
       <ul>
@@ -337,6 +402,7 @@ SITO.vai = function(){
   document.querySelectorAll('.voci a').forEach(a => {
     if (a.dataset.v === (gid ? 'gite' : v)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   SITO.vista = v;
+  if (v === 'gite' && SITO.mostraGite) SITO.mostraGite();
   let nome = {'come-si-legge':'Come si legge', fonti:'Fonti'}[v];
   if (gid) nome = SITO.mostraGita ? SITO.mostraGita(gid) : 'Gita';
   document.title = nome ? nome + ' · Split Decision' : SITO.titolo;
@@ -387,6 +453,10 @@ SITO.vai();
     let vento = 0; for (let i = 1; i <= gi; i++) vento = Math.max(vento, (previsto(g, i) || {vento:0}).vento);
     return {neve:x.prima + x.neve, vento};
   }
+  // neve che cade in ogni giorno, contata dalle 16 del giorno prima alle 16 (il primo giorno: solo durante la gita)
+  const caduta = (g, i) => { const x = previsto(g, i), y = i > 1 ? previsto(g, i - 1) : null; return x ? Math.max(0, x.prima + x.neve - (y ? y.prima + y.neve : 0)) : null; };
+  const mediana = v => { const o = v.filter(x => x != null).sort((a, b) => a - b); return o.length ? o[Math.floor((o.length - 1) / 2)] : null; };
+  const CADE = GIORNI.map((d, i) => mediana(D.gite.map(g => caduta(g, i))));
   const sale = g => { const a = inArrivo(g); return !a || a.neve >= 10 || a.vento >= 50; };
   const tanta = g => { const a = inArrivo(g); return !a || a.neve >= 30; };   // con tanta neve nuova, o senza previsioni, niente verde, qualunque sia il terreno
   const colore = g => !gi || g.colore === SB || !sale(g) ? g.colore : g.piu1 === 'verde' && tanta(g) ? 'giallo' : g.piu1;
@@ -418,7 +488,7 @@ SITO.vai();
   $('f-area').innerHTML = '<option value="">tutte</option>' + areas.map(a => `<option>${esc(a)}</option>`).join('');
   $('f-area').value = areas.includes(st.area) ? st.area : '';
   $('f-auto').value = String(st.auto);
-  $('giorni').innerHTML = GIORNI.map((d, i) => `<button type="button" data-i="${i}"><b>${nomeGiorno(i, {weekday:'short', day:'numeric', month:'short'})}</b><span>${i ? 'provvisorio' : 'con bollettino'}</span></button>`).join('');
+  $('giorni').innerHTML = GIORNI.map((d, i) => `<button type="button" data-i="${i}"><b>${nomeGiorno(i, {weekday:'short', day:'numeric', month:'short'})}</b><span>${i ? 'provvisorio' : 'con bollettino'}</span>${CADE.some(c => c >= 1) ? `<span class="cade">${CADE[i] >= 1 ? '❄\uFE0E ' + CADE[i] + ' cm' : ''}</span>` : ''}</button>`).join('');
 
   function dgr(a, b){ const o=[]; for(let i=a;i<=b;i++) o.push(`<i class="l${i}">${i}</i>`); return `<span class="dgr" title="grado di pericolo sulla gita">${o.join('')}</span>`; }
   function km(m){ return (m/1000).toFixed(1).replace('.', ',') + ' km'; }
@@ -516,7 +586,7 @@ SITO.vai();
   // una gita nell'elenco
   function riga(g){
     const E = etichette(g);
-    return `<article class="row">
+    return `<article class="row" data-gid="${esc(g.gid)}">
       <div class="top"><div><span class="name"><a href="#gita-${encodeURIComponent(g.gid)}">${esc(g.nome)}</a></span> <span class="var">${esc(g.variante || '')}</span></div>
         <div class="badges">${pericolo(g)}</div></div>
       <div class="meta"><span>${esc(g.area)}</span><span>da <b>${esc(g.partenza || 'n.d.')}</b></span><span><b class="num">${esc(g.dislivello || '?')} m</b> di dislivello</span><span>auto <b class="num">${auto(g)}</b></span></div>
@@ -569,7 +639,7 @@ SITO.vai();
     const j = document.createElement('script'); j.src = 'leaflet/leaflet.js'; j.onload = ok; j.onerror = no; document.head.append(j);
   }));
   const TINTA = {verde:'#23734a', giallo:'#dc9c00', rosso:'#c8173f', [SB]:'#8a8783'};
-  const LUOGHI = [['Aosta',45.737,7.315,1],['Courmayeur',45.791,6.972],['Martigny',46.103,7.073],['Sion',46.233,7.36,1],['Zermatt',46.021,7.749],['Briga',46.316,7.988],['Domodossola',46.115,8.291,1],['Verbania',45.93,8.552],['Biella',45.566,8.053],['Airolo',46.528,8.612],['Andermatt',46.636,8.594,1],['Bellinzona',46.194,9.024,1],['Splügen',46.553,9.323],['Chiavenna',46.32,9.398],['Lecco',45.856,9.397],['Sondrio',46.169,9.87,1],['St. Moritz',46.498,9.838,1],['Coira',46.851,9.532],['Edolo',46.178,10.33]];
+  const LUOGHI = [['Aosta',45.737,7.315,1],['Courmayeur',45.791,6.972],['Martigny',46.103,7.073],['Sion',46.233,7.36,1],['Zermatt',46.021,7.749],['Briga',46.316,7.988],['Domodossola',46.115,8.291,1],['Verbania',45.93,8.552],['Biella',45.566,8.053],['Airolo',46.528,8.612],['Andermatt',46.636,8.594,1],['Bellinzona',46.194,9.024,1],['Splügen',46.553,9.323],['Chiavenna',46.32,9.398],['Lecco',45.856,9.397],['Sondrio',46.169,9.87,1],['St. Moritz',46.498,9.838,1],['Coira',46.851,9.532],['Edolo',46.178,10.33],['Milano',45.464,9.19,1],['Torino',45.07,7.686,1]];
   const punti = g => { const P = [[g.pt[0], g.pt[1]]]; for (let i = 2; i < g.pt.length; i += 2) { const u = P[P.length - 1]; P.push([u[0] + g.pt[i], u[1] + g.pt[i + 1]]); } return P.map(p => [p[0] / 1e5, p[1] / 1e5]); };
   const limiti = l => [[l[0], l[1]], [l[2], l[3]]];
   const guasto = id => () => { const x = $(id); if (x) { x.style.height = 'auto'; x.innerHTML = '<p style="padding:16px">Non riesco a caricare la mappa.</p>'; } };
@@ -580,34 +650,103 @@ SITO.vai();
     e.style.height = Math.round(Math.min(max, Math.max(min, e.clientWidth * (y(l[2]) - y(l[0])) / ((l[3] - l[1]) * Math.PI / 180)))) + 'px';
   };
 
-  let mostrate = [];
-  function mappaTutte(){
-    conLeaflet().then(() => {
-      if ($('mappa').hidden) return;
-      if (!mTutte) {
-        const B = limiti(D.mappe.rilievo);
-        altezza('mappa', D.mappe.rilievo, 220, innerHeight * .75);
-        mTutte = L.map('mappa', {maxBounds:B, maxBoundsViscosity:.8, maxZoom:13, zoomSnap:.1, scrollWheelZoom:false, attributionControl:false});
-        mTutte.on('click', () => mTutte.scrollWheelZoom.enable()).on('mouseout', () => mTutte.scrollWheelZoom.disable());
-        L.imageOverlay('mappe/rilievo.webp', B, {alt:'Rilievo delle Alpi tra Valle d\'Aosta ed Engadina'}).addTo(mTutte);
-        LUOGHI.forEach(l => L.tooltip([l[1], l[2]], {permanent:true, direction:'center', className:'luogo' + (l[3] ? '' : ' minore'), interactive:false}).setContent(l[0]).addTo(mTutte));
-        const lontana = () => $('mappa').classList.toggle('lontana', mTutte.getZoom() < 9);
-        mTutte.on('zoomend', lontana);
-        const minimo = mTutte.getBoundsZoom(B); mTutte.setMinZoom(minimo);
-        mTutte.fitBounds(L.latLngBounds(D.gite.map(g => punti(g)[0])), {padding:[16, 16]}); lontana();
+  // ---- la nevicata: quanta neve nuova è prevista fino al giorno scelto (dal giorno del bollettino: fino all'ultimo giorno)
+  const ULTIMO = GIORNI.length - 1;
+  const finoA = () => gi || ULTIMO;
+  const nuova = (g, i = finoA()) => { const x = i ? previsto(g, i) : null; return x ? x.prima + x.neve : null; };
+  const SCALA = [[0,'<5'],[5,'5'],[10,'10'],[20,'20'],[30,'30'],[50,'50+']];
+  const classe = cm => { let k = 0; SCALA.forEach((s, i) => { if (cm >= s[0]) k = i; }); return k; };
+  const BLU = [[255,255,255],[211,229,244],[158,200,232],[90,155,211],[42,108,174],[23,63,124]];
+  function avvisoNeve(){
+    const i = finoA(), aree = [...new Set(D.gite.map(g => g.area))].map(a => [a, mediana(D.gite.filter(g => g.area === a).map(g => nuova(g, i)))]).filter(x => x[1] != null).sort((a, b) => b[1] - a[1]);
+    if (!aree.length || aree[0][1] < 10) return '';
+    const cm = mediana(D.gite.map(g => nuova(g, i))), forte = Math.max(...CADE.slice(1, i + 1)), quando = CADE.map((c, k) => k && k <= i && c >= forte * .6 ? nomeGiorno(k, {weekday:'long'}) : '').filter(Boolean);
+    const cima = aree[0], fondo = aree[aree.length - 1];
+    return `<p><b>❄︎ Nevicata in arrivo.</b> ${cm >= 5 ? `Entro ${nomeGiorno(i)} sono previsti circa ${cm} cm di neve nuova sulle cime, soprattutto ${quando.join(' e ')}.` : `Entro ${nomeGiorno(i)} nevica solo in alcune zone.`} ${cima[1] - fondo[1] >= 5 ? `La zona con più neve: ${esc(cima[0])}, circa ${cima[1]} cm.` : ''}</p>
+      ${vista === 'mappa' && tinta === 'neve' ? '' : '<button type="button" class="btn" id="vedi-neve">Vedi sulla mappa</button>'}`;
+  }
+  // macchia azzurra: neve prevista nelle zone delle gite, sfumata tra una e l'altra; lontano dalle gite non si disegna niente
+  function macchia(){
+    const S = [44.9, 6.3, 47.4, 11], W = 190, my = v => Math.log(Math.tan(Math.PI / 4 + v * Math.PI / 360)), y0 = my(S[2]), y1 = my(S[0]);
+    const H = Math.round(W * (y0 - y1) / ((S[3] - S[1]) * Math.PI / 180)), celle = new Map();
+    D.gite.forEach(g => { const cm = nuova(g); if (cm != null && !celle.has(g.cella)) celle.set(g.cella, [...g.cella.split(',').map(Number), cm]); });
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d'), im = x.createImageData(W, H), C = [...celle.values()];
+    for (let r = 0; r < H; r++) {
+      const lat = (Math.atan(Math.exp(y0 + (y1 - y0) * (r + .5) / H)) * 2 - Math.PI / 2) * 180 / Math.PI;
+      for (let k = 0; k < W; k++) {
+        const lon = S[1] + (S[3] - S[1]) * (k + .5) / W;
+        let p = 0, t = 0, vicino = 9;
+        for (const q of C) { const d2 = (q[0] - lat) ** 2 + ((q[1] - lon) * .694) ** 2; vicino = Math.min(vicino, d2); const w = 1 / (d2 + .004) ** 1.5; p += w; t += w * q[2]; }
+        const cm = t / p, f = Math.max(0, Math.min(1, (.42 - Math.sqrt(vicino)) / .27)), o = (r * W + k) * 4, b = BLU[classe(cm)];
+        im.data[o] = b[0]; im.data[o + 1] = b[1]; im.data[o + 2] = b[2]; im.data[o + 3] = cm < 5 ? 0 : 175 * f;
       }
-      mTutte.invalidateSize();
-      if (strato) strato.remove();
-      strato = L.layerGroup().addTo(mTutte);
-      // le rosse sotto, le verdi sopra
-      [...mostrate].reverse().forEach(g => {
-        const P = punti(g), c = TINTA[colore(g)];
-        const t = L.polyline(P, {color:c, weight:3, opacity:.9});
-        const m = L.circleMarker(P[0], {radius:7, color:'#fff', weight:2, fillColor:c, fillOpacity:1});
-        const pop = `<b>${esc(g.nome)}</b><span class="muted">${esc(g.variante || '')}</span><div class="badges">${pericolo(g)}</div><span class="muted">${esc(g.dislivello || '?')} m di dislivello, auto ${auto(g)}</span><a href="#gita-${encodeURIComponent(g.gid)}">Apri la scheda</a>`;
-        [t, m].forEach(x => x.bindPopup(pop, {maxWidth:260}).addTo(strato));
-        m.bindTooltip(esc(g.nome));
-      });
+    }
+    x.putImageData(im, 0, 0);
+    return L.imageOverlay(c.toDataURL(), limiti(S), {interactive:false, className:'macchia'});
+  }
+
+  let mostrate = [], tinta = 'voto', cartelli = new Map(), anello = null;
+  const breve = g => { const t = g.nome.split(/ \/ | - | \(/)[0]; return t.length > 24 ? t.slice(0, 23).trim() + '…' : t; };
+  function creaMappa(){
+    const B = limiti(D.mappe.fondo), V = L.latLngBounds(D.gite.map(g => punti(g)[0]));
+    mTutte = L.map('mappa', {maxBounds:B, maxBoundsViscosity:1, maxZoom:13, zoomSnap:.25, attributionControl:false});
+    L.imageOverlay('mappe/fondo.webp', B, {alt:''}).addTo(mTutte);
+    L.imageOverlay('mappe/rilievo.webp', limiti(D.mappe.rilievo), {alt:'Rilievo delle Alpi tra Valle d\'Aosta ed Engadina'}).addTo(mTutte);
+    mTutte.setMinZoom(Math.max(6, mTutte.getBoundsZoom(B, true)));
+    mTutte.fitBounds(V, {paddingTopLeft:[30, 56], paddingBottomRight:[30, doppio.matches ? 40 : 150]});
+    mTutte.on('zoomend', disegna);
+  }
+  // come su un sito di alberghi: cartellini per le gite più in alto nell'elenco, finché c'è posto; punti per le altre
+  function disegna(){
+    if (strato) strato.remove();
+    strato = L.layerGroup().addTo(mTutte); cartelli = new Map(); anello = null;
+    const z = mTutte.getZoom(), neve = tinta === 'neve', presi = [];
+    const libero = q => presi.every(p => q[2] < p[0] || q[0] > p[2] || q[3] < p[1] || q[1] > p[3]);
+    if (neve) macchia().addTo(strato);
+    LUOGHI.forEach(l => { if (!l[3] && z < 9) return;
+      const p = mTutte.project([l[1], l[2]], z), w = l[0].length * 3.6; presi.push([p.x - w, p.y - 9, p.x + w, p.y + 9]);
+      L.tooltip([l[1], l[2]], {permanent:true, direction:'center', className:'luogo', interactive:false}).setContent(l[0]).addTo(strato); });
+    const dietro = [];
+    mostrate.forEach((g, i) => {
+      const P = punti(g), c = colore(g), cm = nuova(g), testo = neve ? (cm == null ? 'n.d.' : cm + ' cm') : breve(g);
+      const p = mTutte.project(P[0], z), w = testo.length * 3.8 + 10, q = [p.x - w, p.y - 32, p.x + w, p.y + 1];
+      const pop = `<b>${esc(g.nome)}</b><span class="muted">${esc(g.variante || '')}</span><div class="badges">${pericolo(g)}</div><span class="muted">${esc(g.dislivello || '?')} m di dislivello, auto ${auto(g)}</span>${cm ? `<span>${cm} cm di neve nuova previsti entro ${nomeGiorno(finoA(), {weekday:'long'})}</span>` : ''}<a href="#gita-${encodeURIComponent(g.gid)}">Apri la scheda</a>`;
+      if (z >= 10) L.polyline(P, {color:TINTA[c], weight:3, opacity:.9}).bindPopup(pop, {maxWidth:260}).addTo(strato);
+      let m;
+      if (libero(q)) {
+        presi.push(q);
+        m = L.marker(P[0], {title:g.nome, alt:g.nome, zIndexOffset:1000 - i, icon:L.divIcon({className:'cartellino', iconSize:[0, 0], html:`<div class="cart ${neve ? 'n' + classe(cm || 0) : c === SB ? '' : c}">${esc(testo)}</div>`})});
+        m.bindPopup(pop, {maxWidth:260, offset:[0, -26]});
+      } else {
+        m = L.circleMarker(P[0], {radius:6, color:neve ? '#173f7c' : '#fff', weight:neve ? 1 : 2, fillColor:neve ? `rgb(${BLU[classe(cm || 0)]})` : TINTA[c], fillOpacity:1});
+        m.bindPopup(pop, {maxWidth:260}).bindTooltip(esc(g.nome) + (neve ? ', ' + testo : ''));
+        dietro.push(m);
+      }
+      cartelli.set(g.gid, m); if (m.options.icon) m.addTo(strato);
+    });
+    // i primi dell'elenco sopra gli altri
+    dietro.reverse().forEach(m => m.addTo(strato));
+  }
+  // passando su una gita dell'elenco si vede dov'è
+  function evidenzia(gid){
+    document.querySelectorAll('.cartellino.su').forEach(e => e.classList.remove('su'));
+    if (anello) { anello.remove(); anello = null; }
+    const m = gid && cartelli.get(gid); if (!m) return;
+    if (m._icon) m._icon.classList.add('su');
+    anello = L.circleMarker(m.getLatLng(), {radius:11, color:'#161616', weight:3, fill:false, interactive:false}).addTo(mTutte);
+    if (!m._icon) anello.bindTooltip(esc(D.gite.find(g => g.gid === gid).nome), {permanent:true, direction:'top', offset:[0, -10]});
+  }
+  function mappaTutte(){
+    document.querySelectorAll('#f-strato button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === tinta));
+    const tot = c => mostrate.filter(g => colore(g) === c).length;
+    $('chiave').innerHTML = tinta === 'neve'
+      ? `<b>Neve nuova prevista, in cm</b><span class="muted">Sulle cime, da ${nomeGiorno(0, {weekday:'long'})} sera a ${nomeGiorno(finoA())}.${gi ? '' : ' Scegli un giorno per fermarti prima.'}</span><div class="scala num">${SCALA.map((x, i) => `<span class="n${i}">${x[1]}</span>`).join('')}</div>`
+      : `<div>${COL.map(c => `<span><i class="dot ${c}"></i>${NOME[c]} <span class="num muted">${tot(c)}</span></span>`).join('')}</div>`;
+    conLeaflet().then(() => {
+      if ($('quadro').hidden || !$('mappa').clientWidth) return;
+      if (!mTutte) creaMappa(); else mTutte.invalidateSize({pan:false});
+      mTutte.closePopup(); disegna();
     }).catch(guasto('mappa'));
   }
 
@@ -637,22 +776,26 @@ SITO.vai();
     }).catch(guasto('mappa-gita'));
   }
 
-  let vista = 'elenco';
+  const doppio = matchMedia('(min-width:1000px)');   // c'è posto per elenco e mappa insieme
+  let vista = doppio.matches && D.mappe && D.mappe.fondo ? 'mappa' : 'elenco';
   const PASSO = 10;
   let mostra = PASSO;
   function avvisoGiorno(){
     const quando = GIORNI[gi - 1].toLocaleDateString('it-IT', {weekday:'long'});
-    const nevi = D.gite.map(inArrivo).filter(Boolean).map(a => a.neve).sort((a, b) => a - b);
-    const q = p => nevi[Math.floor(p * (nevi.length - 1))];
-    const neve = !nevi.length ? ' Mancano le previsioni meteo: tutte le gite sono calcolate con un grado di pericolo in più e nessuna è verde.'
-      : q(.5) >= 10 ? ` Da ${nomeGiorno(0, {weekday:'long'})} sera sono previsti circa ${q(.5)} cm di neve sulle cime (da ${q(.1)} a ${q(.9)}): ${q(.5) >= 30 ? 'il pericolo può salire anche di più di un grado.' : 'il pericolo può salire.'}` : ' È prevista poca neve nuova.';
+    const nevi = D.gite.map(inArrivo).filter(Boolean).map(a => a.neve);
+    const cm = mediana(nevi);
+    const neve = cm == null ? ' Mancano le previsioni meteo: tutte le gite sono calcolate con un grado di pericolo in più e nessuna è verde.'
+      : cm >= 30 ? ' Con la neve prevista il pericolo può salire anche di più di un grado.' : cm >= 10 ? ' Con la neve prevista il pericolo può salire.' : ' È prevista poca neve nuova.';
     const T = {steady:'stabile', increasing:'in aumento', decreasing:'in calo', varia:'diversa da zona a zona'};
     const ten = gi === 1 ? D.fonti.filter(f => T[f.tendenza]).map(f => `${esc(f.nome.replace('AINEVA ', ''))} ${T[f.tendenza]}`).join(', ') : '';
     return `<p><b>Voto provvisorio.</b> Il bollettino di ${nomeGiorno(gi)} esce ${quando} verso le 17: allora ricontrolla.${neve}${ten ? ` Tendenza del pericolo secondo AINEVA: ${ten}.` : ''} <a href="#come-si-legge">Come si calcola</a></p>`;
   }
+  const mostraNeve = () => { const h = avvisoNeve(); $('nevicata').innerHTML = h; $('nevicata').hidden = !h; };
   function render(){
     $('titolo').textContent = 'Gite per ' + nomeGiorno(gi);
     document.querySelectorAll('#giorni button').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.i) === gi));
+    mostraNeve();
+    $('breve').innerHTML = (gi ? `<b>Voto provvisorio:</b> il bollettino di ${nomeGiorno(gi, {weekday:'long'})} non c'è ancora. ` : '') + (ore_boll.length === 1 && ore_boll[0] ? `Bollettini emessi il ${esc(ore_boll[0])}. ` : '') + 'Un verde non vuol dire che la gita è sicura: leggi il bollettino.';
     $('provvisorio').hidden = !gi;
     if (gi) $('provvisorio').innerHTML = avvisoGiorno();
     $('f-col').innerHTML = COL.map(c => `<button type="button" class="voto ${c === SB ? '' : c}" data-c="${c}" aria-pressed="${st.col.includes(c)}"><span class="dot ${c}"></span><b>${NOME[c]}</b><span class="num">${n(c)}</span><small>${SPIEGA[c]}</small></button>`).join('');
@@ -669,10 +812,10 @@ SITO.vai();
       // nei giorni provvisori, a parità di voto, prima le gite che reggono un grado in più
       .sort((a, b) => (ord[colore(a)] - ord[colore(b)]) || (gi ? ord[a.piu1] - ord[b.piu1] : 0) || ((a.punteggio + np(a) + PESO * (PEN[a.discesa_classe] ?? 400)) - (b.punteggio + np(b) + PESO * (PEN[b.discesa_classe] ?? 400))));
     mostrate = L;
-    $('mappa').hidden = vista !== 'mappa'; $('list').hidden = vista === 'mappa';
+    $('quadro').hidden = vista !== 'mappa'; $('v-gite').classList.toggle('con-mappa', vista === 'mappa');
     if (vista === 'mappa') mappaTutte();
     $('count').textContent = parole.length ? `${L.length} gite su ${D.gite.length} con "${q.trim()}". La ricerca guarda tutte le gite, senza gli altri filtri.`
-      : `${L.length} gite su ${D.gite.length}. ` + (vista === 'mappa' ? 'Tocca un punto per vedere la gita.' : 'In ordine di voto, poi neve confermata, terreno più tranquillo e pochi piatti.');
+      : `${L.length} gite su ${D.gite.length}. ` + 'In ordine di voto, poi neve confermata, terreno più tranquillo e pochi piatti.';
     // titolo di gruppo a ogni cambio di voto; nella ricerca l'elenco è già corto
     const tot = c => L.filter(g => colore(g) === c).length;
     const V = L.slice(0, mostra);
@@ -680,7 +823,7 @@ SITO.vai();
       : (parole.length ? '<div class="empty">Nessuna gita con questo nome. Prova una parola sola, per esempio la cima o il paese di partenza.</div>'
       : '<div class="empty">Nessuna gita con questi filtri. Allarga la zona, la neve o il tempo d\'auto.</div>');
     const resto = L.length - V.length;
-    $('altre').hidden = !resto || vista === 'mappa';
+    $('altre').hidden = !resto;
     $('altre').textContent = `Mostra altre ${Math.min(PASSO, resto)} (ne restano ${resto})`;
     const attivi = (NEVE.every(c => st.neve.includes(c)) ? 0 : 1) + (st.area ? 1 : 0) + (st.auto < 999 ? 1 : 0) + (st.piatti < 99999 ? 1 : 0);
     $('altri-t').textContent = 'Altri filtri: neve, zona, auto, piatti' + (attivi ? ` (${attivi} ${attivi === 1 ? 'attivo' : 'attivi'})` : '');
@@ -689,7 +832,7 @@ SITO.vai();
   $('altre').addEventListener('click', () => {
     const i = mostra; mostra += PASSO; render();
     const a = $('list').querySelectorAll('.row .name a')[i]; if (a) a.focus({preventScroll:true}); });
-  const largo = matchMedia('(min-width:900px)'), apri = () => { $('altri').open = largo.matches; };
+  const largo = matchMedia('(min-width:900px)'), apri = () => { $('altri').open = largo.matches && vista === 'elenco'; };
   largo.addEventListener('change', apri); apri();
   $('f-col').addEventListener('click', e => { const b = e.target.closest('.voto'); if (!b) return;
     st.col = st.col.includes(b.dataset.c) ? st.col.filter(c => c !== b.dataset.c) : st.col.concat(b.dataset.c); filtra(); });
@@ -700,7 +843,16 @@ SITO.vai();
   $('f-auto').addEventListener('change', e => { st.auto = Number(e.target.value); filtra(); });
   $('f-piatti').value = String(st.piatti);
   $('f-piatti').addEventListener('change', e => { st.piatti = Number(e.target.value); filtra(); });
-  $('f-vista').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; vista = b.dataset.v; render(); });
+  $('f-vista').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mostraVista(b.dataset.v); });
+  const mostraVista = v => { if (v === vista) return;
+    if (vista === 'elenco') { posto = scrollY; } vista = v; apri(); render(); scrollTo(0, v === 'elenco' && !doppio.matches ? posto : 0); };
+  let posto = 0;
+  $('f-strato').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tinta = b.dataset.s; mostraNeve(); mappaTutte(); });
+  $('nevicata').addEventListener('click', e => { if (!e.target.closest('button')) return; tinta = 'neve'; if (vista === 'mappa') { mostraNeve(); mappaTutte(); } else mostraVista('mappa'); });
+  $('list').addEventListener('mouseover', e => { if (vista === 'mappa' && mTutte) { const x = e.target.closest('.row'); evidenzia(x && x.dataset.gid); } });
+  $('list').addEventListener('mouseleave', () => { if (vista === 'mappa' && mTutte) evidenzia(null); });
+  SITO.mostraGite = () => { if (vista === 'mappa') mappaTutte(); };
+  let attesa; addEventListener('resize', () => { clearTimeout(attesa); attesa = setTimeout(() => { if (mTutte && !$('quadro').hidden) mTutte.invalidateSize(); }, 150); });
   $('giorni').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; gi = Number(b.dataset.i); mostra = PASSO; render(); });
   render();
   if (SITO.vista === 'gita') SITO.vai();
