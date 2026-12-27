@@ -35,7 +35,7 @@ jobs:
       - name: Calcola il voto
         id: voto
         run: python3 planner/aggiorna.py
-      # Le mappe offline (circa 200 MB) stanno in una release, non nel repository. Se il download fallisce il sito esce lo stesso.
+      # Le mappe offline (circa 260 MB) stanno in una release, non nel repository. Se il download fallisce il sito esce lo stesso.
       - name: Aggiungi le mappe offline
         if: steps.voto.outputs.pubblica == 'true'
         continue-on-error: true

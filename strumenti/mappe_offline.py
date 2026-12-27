@@ -327,6 +327,19 @@ def leggi_osm(cartella, r):
     return O
 
 
+def togli_quote_sbagliate(O, T, r):
+    """in OpenStreetMap e Camptocamp qualche quota è sbagliata: se dista più di 40 m dal terreno entro 50 m, resta solo il nome."""
+    tolte = []
+    for tipo in ("cime", "colli", "rifugi"):
+        for k, (n, q, la, lo) in enumerate(O[tipo]):
+            if q and r[0] < la < r[2] and r[1] < lo < r[3]:
+                E, N = lv95(la, lo); i, j, m = int((N - T.N0) / T.G), int((E - T.E0) / T.G), round(50 / T.G)
+                z = T.z[max(0, i - m):i + m + 1, max(0, j - m):j + m + 1]
+                if q > z.max() + 40 or q < z.min() - 40:
+                    O[tipo][k] = (n, None, la, lo); tolte.append(f"{n} {q} (terreno {z.max():.0f})")
+    return tolte
+
+
 def riquadro(punti):
     """sud, ovest, nord, est, con il margine."""
     lat, lon = [p[0] for p in punti], [p[1] for p in punti]
@@ -337,6 +350,7 @@ def riquadro(punti):
 def gita(tif, osm, uscita, t, g):
     r = riquadro(t["pts"])
     T, O, indice, dati = Terreno(tif, r), leggi_osm(osm, r), {}, bytearray()
+    tolte = togli_quote_sbagliate(O, T, r)
     for z in ZOOM:
         F = Foglio(r, z, T, O); im = F.disegna()
         for x in range(F.tx0, F.tx1 + 1):
@@ -349,7 +363,7 @@ def gita(tif, osm, uscita, t, g):
                         "traccia": t["pts"][::-1], "fine": T.fine, "fonti": T.fonti + FONTI + f" Traccia: {linea}.", "tessere": indice},
                        ensure_ascii=False, separators=(",", ":")).encode()
     (uscita / f"{t['gid']}.mappa").write_bytes(struct.pack("<I", len(testa)) + testa + dati)
-    return t["gid"], (4 + len(testa) + len(dati)) / 1e6
+    return t["gid"], (4 + len(testa) + len(dati)) / 1e6, "quote tolte: " + ", ".join(tolte) if tolte else ""
 
 
 def gite(scelte):
@@ -366,7 +380,7 @@ def main():
         falliti = 0
         for a in concurrent.futures.as_completed(attese):
             try:
-                print("%s %.1f MB" % a.result(), flush=True)
+                print("%s %.1f MB %s" % a.result(), flush=True)
             except Exception as e:
                 falliti += 1; print("NON RIUSCITA", attese[a], repr(e), flush=True)
     pesi = {f.stem: f.stat().st_size for f in sorted(uscita.glob("*.mappa"))}

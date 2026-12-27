@@ -15,7 +15,7 @@ GitHub Actions (`.github/workflows/aggiorna.yml`) ricalcola tutto da novembre a 
 - `planner/neve.py`, `relazioni.py`, `stazioni.py`: stato della neve.
 - `planner/pagina.html`: il sito. Le viste (`#gite`, `#gita-<gid>`, `#come-si-legge`, `#fonti`) stanno nello stesso file e leggono `dati.json`.
 - `planner/mappe/`: immagini di fondo delle mappe (`fondo` e `rilievo` per quella con tutte le gite, una per ogni gita), disegnate da `strumenti/mappe.py`. Si rifanno a mano quando cambia il catalogo; una gita senza immagine resta senza mappa.
-- `planner/offline/`: le mappe che si salvano sul telefono e si aprono senza rete, una per gita (`offline/#<gid>`), e l'elenco di quelle salvate. Le disegna a mano `strumenti/mappe_offline.py`, dopo `strumenti/scarica_terreno.py` e `strumenti/scarica_dati_mappe.py`. I file `.mappa` pesano circa 200 MB in tutto e non stanno nel repository; `pesi.json` dice quali gite ce l'hanno.
+- `planner/offline/`: le mappe che si salvano sul telefono e si aprono senza rete, una per gita (`offline/#<gid>`), e l'elenco di quelle salvate. Le disegna a mano `strumenti/mappe_offline.py`, dopo `strumenti/scarica_terreno.py` e `strumenti/scarica_dati_mappe.py`. I file `.mappa` pesano circa 260 MB in tutto e non stanno nel repository; `pesi.json` dice quali gite ce l'hanno.
 - `planner/leaflet/`: la libreria delle mappe, inclusa così com'è.
 - `dati/`: catalogo delle gite e terreno già misurato ogni 20 m di traccia.
 - `dati/escluse.json`: gite tolte dal sito, con il motivo. I dati restano nel catalogo: per rimettere una gita basta cancellare la sua riga.
