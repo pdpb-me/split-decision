@@ -50,9 +50,16 @@ def compatta(g):
     out["pd"] = "".join(max(g["prof_zona"][i:i + K]) for i in idx)
     out["pg"] = "".join(max(g["prof_grado"][i:i + K]) for i in idx)
     # traccia per la mappa, un punto per ogni punto del profilo: il primo in 1e-5 gradi, gli altri come differenza
-    q = [[round(c * 1e5) for c in g["pts"][i]] for i in idx]
-    out["pt"] = q[0] + [b[j] - a[j] for a, b in zip(q, q[1:]) for j in (0, 1)]
+    out["pt"] = delta(g["pts"][::K])
+    if g.get("due_linee"):   # la linea meno ripida, per disegnarla accanto a quella dell'itinerario
+        out["due_linee"] = {k: v for k, v in g["due_linee"].items() if k != "pts"} | {"pt": delta(g["due_linee"]["pts"][::K])}
     return out
+
+
+def delta(pts):
+    """una linea per la mappa: il primo punto in 1e-5 gradi, gli altri come differenza dal precedente."""
+    q = [[round(c * 1e5) for c in p] for p in pts]
+    return q[0] + [b[j] - a[j] for a, b in zip(q, q[1:]) for j in (0, 1)]
 
 
 def ultime(relazioni_c2c, gite):
@@ -112,8 +119,10 @@ def storico(V):
     d.mkdir(exist_ok=True)
     with open(d / f"{V['data']}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["gid", "voto", "pericolo_min", "pericolo_max", "neve"])
-        w.writerows([g["gid"], g["colore"], g["grado_min"], g["grado_max"], g["neve"]["stato"]] for g in sorted(V["gite"], key=lambda g: g["gid"]))
+        # voto_itinerario: il voto sulla sola linea dell'itinerario, diverso da "voto" quando decide la linea meno ripida
+        w.writerow(["gid", "voto", "pericolo_min", "pericolo_max", "neve", "voto_itinerario"])
+        w.writerows([g["gid"], g["colore"], g["grado_min"], g["grado_max"], g["neve"]["stato"], (g.get("due_linee") or {}).get("itinerario", g["colore"])]
+                    for g in sorted(V["gite"], key=lambda g: g["gid"]))
 
 
 def main():

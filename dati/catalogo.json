@@ -2968,109 +2968,82 @@
  {
   "gid": "mont-arp-vieille-da-valgrisenche-45767",
   "nome": "Mont Arp Vieille",
-  "variante": "da Valgrisenche",
+  "variante": "da Valgrisenche, fino a 2847 m",
   "area": "Valle d'Aosta",
   "zona": "Valgrisenche - Valle D'Aosta",
   "paese": "Italia",
   "livello": "MS",
   "labande": "S2 / PD-",
-  "dislivello": "1150",
+  "dislivello": "980",
   "esposizione": "E",
   "partenza": "Valgrisenche - Bonne",
   "auto_min": 169,
   "auto_stimata": false,
   "discesa_classe": "giallo",
-  "push_m": 580,
-  "linea_fonte": "itinerario Camptocamp",
+  "push_m": 500,
+  "linea_fonte": "traccia GPS",
   "c2c": "https://www.camptocamp.org/routes/45767",
   "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2667",
   "extra": null,
-  "avvisi": [],
+  "avvisi": [
+   "la linea è una traccia GPS e si ferma a 2847 m: gli ultimi 110 m fino alla cima (2958 m), con pendii oltre 40°, non sono nel voto"
+  ],
   "traversi": {
-   "classe": "lunghi",
-   "traversi_m": 1280,
-   "traverso_max_m": 420,
-   "aperto_m": 760,
-   "forte_m": 340,
-   "piano_m": 180,
+   "classe": "medi",
+   "traversi_m": 280,
+   "traverso_max_m": 100,
+   "aperto_m": 100,
+   "forte_m": 0,
+   "piano_m": 80,
    "tratti": [
     {
-     "da_m": 2520,
-     "lungo_m": 340,
-     "quota": [
-      2268,
-      2306
-     ],
-     "trav_max": 36,
-     "trav_medio": 29,
-     "forte_m": 120,
-     "piano_m": 40,
-     "pendenza_traccia": 6.8,
-     "valle": "destra",
-     "bosco_pct": 0
-    },
-    {
-     "da_m": 3860,
-     "lungo_m": 120,
-     "quota": [
-      2024,
-      2028
-     ],
-     "trav_max": 29,
-     "trav_medio": 26,
-     "forte_m": 0,
-     "piano_m": 60,
-     "pendenza_traccia": 3.2,
-     "valle": "destra",
-     "bosco_pct": 100
-    },
-    {
-     "da_m": 4040,
+     "da_m": 3260,
      "lungo_m": 80,
      "quota": [
-      2005,
-      2008
+      2017,
+      2025
      ],
-     "trav_max": 25,
+     "trav_max": 24,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 8.0,
+     "valle": "destra",
+     "bosco_pct": 96
+    },
+    {
+     "da_m": 3900,
+     "lungo_m": 100,
+     "quota": [
+      1917,
+      1928
+     ],
+     "trav_max": 27,
      "trav_medio": 24,
      "forte_m": 0,
-     "piano_m": 20,
-     "pendenza_traccia": 4.1,
-     "valle": "destra",
-     "bosco_pct": 83
-    },
-    {
-     "da_m": 4380,
-     "lungo_m": 320,
-     "quota": [
-      1894,
-      1932
-     ],
-     "trav_max": 33,
-     "trav_medio": 26,
-     "forte_m": 60,
      "piano_m": 40,
-     "pendenza_traccia": 7.3,
+     "pendenza_traccia": 7.0,
      "valle": "destra",
-     "bosco_pct": 74
+     "bosco_pct": 65
     },
     {
-     "da_m": 4760,
-     "lungo_m": 420,
+     "da_m": 4280,
+     "lungo_m": 100,
      "quota": [
-      1821,
-      1876
+      1866,
+      1869
      ],
-     "trav_max": 38,
-     "trav_medio": 29,
-     "forte_m": 160,
-     "piano_m": 20,
-     "pendenza_traccia": 7.6,
-     "valle": "destra",
-     "bosco_pct": 12
+     "trav_max": 24,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 4.5,
+     "valle": "sinistra",
+     "bosco_pct": 28
     }
    ]
-  }
+  },
+  "sotto_cima": true
  },
  {
   "gid": "mont-corquet-versante-n-337042",

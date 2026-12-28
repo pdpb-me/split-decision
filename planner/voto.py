@@ -1,6 +1,6 @@
 """Voto valanghe per gita: incrocia il bollettino del giorno con il terreno misurato tratto per tratto.
 
-Input: dati/catalogo.json e dati/tratti.json (terreno già misurato), bollettini EAWS (eaws.py), neve (neve.py).
+Input: dati/catalogo.json, dati/tratti.json e dati/tratti_dolce.json (terreno già misurato), bollettini EAWS (eaws.py), neve (neve.py).
 
 Regola (punto di partenza, da tarare). Per ogni punto della traccia (uno ogni 20 m):
   - grado di pericolo alla quota del punto, nella microregione del punto;
@@ -31,6 +31,14 @@ Colore della gita:
 Per ogni gita si dice anche dove comincia il problema salendo: "dentro i limiti" fin dove non c'è niente da valutare,
 poi "da valutare", poi "oltre".
 I pendii ripidi sopra la traccia coperti da bosco (ESA WorldCover) non fanno scattare il rosso: contano come nota.
+
+Due linee. La linea di un itinerario è disegnata a mano e può tagliare pendii più ripidi di quelli dove si passa davvero.
+Per questo ogni gita ha anche la linea meno ripida entro 100 m dall'itinerario (tratti_dolce.json, calcolata sul terreno
+da strumenti/linee.py). Una gita rossa sull'itinerario diventa gialla, e dice che il voto dipende dalla linea, se la
+linea meno ripida non è rossa e non ha nessun tratto "oltre". Il verde lo dà solo la linea dell'itinerario. Le gite con
+una traccia GPS vera non hanno la seconda linea. Controllo su 19 tracce vere e 3 giorni (dicembre 2026), sulla parte
+di gita davvero percorsa: stesso colore della traccia vera in 50 confronti su 57, contro 46 con la sola linea
+dell'itinerario; più severo in 3 (erano 7), più ottimista in 4 (gli stessi).
 """
 import collections, copy, datetime, json
 from zoneinfo import ZoneInfo
@@ -323,12 +331,30 @@ def tendenza(regione, boll):
     return T.pop() if len(T) == 1 else "varia" if T else None
 
 
+def due_linee(v, d, boll, piu1, neve3):
+    """una gita rossa sull'itinerario è gialla se la linea meno ripida entro 100 m (d) non è rossa e non ha tratti "oltre".
+    Motivo, tappe e profilo restano quelli della linea dell'itinerario, che è quella disegnata sulla mappa."""
+    if not d:
+        return
+    for campo, b in (("colore", boll), ("piu1", piu1), ("neve3", neve3)):
+        if v[campo] != "rosso":
+            continue
+        w = valuta(d, d["reg"], b)
+        if w["colore"] not in ("verde", "giallo") or w["dove"]["oltre"]:
+            continue
+        v[campo] = "giallo"
+        if campo == "colore":
+            v["due_linee"] = {"itinerario": "rosso", "dolce": w["colore"], "testo": w["dove"]["testo"],
+                              "pts": d["pts"]}
+
+
 def calcola(data, boll, manca, relazioni, stazioni, avvisi):
     """voto di tutte le gite del catalogo: dizionario pronto per la pagina."""
     cat = json.loads((eaws.DATI / "catalogo.json").read_text(encoding="utf-8"))
     escluse = json.loads((eaws.DATI / "escluse.json").read_text(encoding="utf-8"))   # gite tolte a mano: {gid: motivo}
     cat = [g for g in cat if g["gid"] not in escluse]
     tratti = {t["gid"]: t for t in json.loads((eaws.DATI / "tratti.json").read_text(encoding="utf-8"))}
+    dolci = {t["gid"]: t for t in json.loads((eaws.DATI / "tratti_dolce.json").read_text(encoding="utf-8"))}
     T = [tratti[g["gid"]] for g in cat]
     rels, staz = neve.prepara_relazioni(relazioni), neve.prepara_stazioni(stazioni)
     mod = neve.modello([tuple(t["pts"][-1]) for t in T] + [tuple(t["pts"][len(t["pts"]) // 2]) for t in T], data)
@@ -344,6 +370,7 @@ def calcola(data, boll, manca, relazioni, stazioni, avvisi):
         v = valuta(t, t["reg"], boll)
         v["piu1"] = valuta(t, t["reg"], piu1)["colore"]
         v["neve3"] = valuta(t, t["reg"], neve3)["colore"]   # dopo una grande nevicata
+        due_linee(v, dolci.get(g["gid"]), boll, piu1, neve3)
         v["cella"], v["pts"] = meteo.cella(*t["pts"][0]), t["pts"]
         v["neve"] = neve.stato(t, rels, data, eaws.microregione(*t["pts"][len(t["pts"]) // 2]), (mod[i], mod[len(T) + i]), staz)
         bosco = [b for b in t.get("b", []) if b is not None]
