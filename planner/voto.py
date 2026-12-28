@@ -352,8 +352,12 @@ def calcola(data, boll, manca, relazioni, stazioni, avvisi):
     """voto di tutte le gite del catalogo: dizionario pronto per la pagina."""
     cat = json.loads((eaws.DATI / "catalogo.json").read_text(encoding="utf-8"))
     escluse = json.loads((eaws.DATI / "escluse.json").read_text(encoding="utf-8"))   # gite tolte a mano: {gid: motivo}
-    cat = [g for g in cat if g["gid"] not in escluse]
     tratti = {t["gid"]: t for t in json.loads((eaws.DATI / "tratti.json").read_text(encoding="utf-8"))}
+    # gite con una traccia presa da Gulliver: stanno in una cartella a parte, che si può cancellare senza toccare altro
+    if (eaws.DATI / "gulliver").is_dir():
+        cat += json.loads((eaws.DATI / "gulliver" / "catalogo.json").read_text(encoding="utf-8"))
+        tratti |= {t["gid"]: t for t in json.loads((eaws.DATI / "gulliver" / "tratti.json").read_text(encoding="utf-8"))}
+    cat = [g for g in cat if g["gid"] not in escluse]
     dolci = {t["gid"]: t for t in json.loads((eaws.DATI / "tratti_dolce.json").read_text(encoding="utf-8"))}
     T = [tratti[g["gid"]] for g in cat]
     for t in T:

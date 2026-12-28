@@ -1,0 +1,1713 @@
+[
+ {
+  "gid": "la-cialma-o-punta-cia-da-carello",
+  "nome": "La Cialma o Punta Cia",
+  "variante": "da Carello",
+  "area": "Canavese e Valli di Lanzo",
+  "zona": "Canavese e Valli di Lanzo",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "795",
+  "esposizione": "E",
+  "partenza": "Carello",
+  "auto_min": 148,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 40,
+  "linea_fonte": "traccia GPS",
+  "c2c": null,
+  "fonte_url": "https://www.gulliver.it/itinerari/cialma-la-o-punta-cia-da-carello/",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 0,
+   "traverso_max_m": 0,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": []
+  },
+  "traccia_di": {
+   "fonte": "Gulliver",
+   "url": "https://www.gulliver.it/itinerari/cialma-la-o-punta-cia-da-carello/"
+  }
+ },
+ {
+  "gid": "punta-sud-quinzeina-o-quinseina-da-santa-elisabetta",
+  "nome": "Punta Sud Quinzeina o Quinseina",
+  "variante": "da Santa Elisabetta",
+  "area": "Canavese e Valli di Lanzo",
+  "zona": "Canavese e Valli di Lanzo",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "860",
+  "esposizione": "S",
+  "partenza": "Santa Elisabetta",
+  "auto_min": 140,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 500,
+  "linea_fonte": "traccia GPS",
+  "c2c": null,
+  "fonte_url": "https://www.gulliver.it/itinerari/quinzeina-o-quinseina-punta-sud-da-santa-elisabetta/",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 80,
+   "traverso_max_m": 80,
+   "aperto_m": 80,
+   "forte_m": 20,
+   "piano_m": 20,
+   "tratti": [
+    {
+     "da_m": 100,
+     "lungo_m": 80,
+     "quota": [
+      2213,
+      2222
+     ],
+     "trav_max": 33,
+     "trav_medio": 26,
+     "forte_m": 20,
+     "piano_m": 20,
+     "pendenza_traccia": 8.5,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    }
+   ]
+  },
+  "traccia_di": {
+   "fonte": "Gulliver",
+   "url": "https://www.gulliver.it/itinerari/quinzeina-o-quinseina-punta-sud-da-santa-elisabetta/"
+  }
+ },
+ {
+  "gid": "rifugio-jervis-guglielmo-da-chiapili-di-sotto",
+  "nome": "Rifugio Jervis Guglielmo",
+  "variante": "da Chiapili di Sotto",
+  "area": "Canavese e Valli di Lanzo",
+  "zona": "Canavese e Valli di Lanzo",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "613",
+  "esposizione": "N",
+  "partenza": "Chiapili di Sotto",
+  "auto_min": 178,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 60,
+  "linea_fonte": "traccia GPS",
+  "c2c": null,
+  "fonte_url": "https://www.gulliver.it/itinerari/jervis-guglielmo-rifugio-da-chiapili-di-sotto/",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 120,
+   "traverso_max_m": 120,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": [
+    {
+     "da_m": 1820,
+     "lungo_m": 120,
+     "quota": [
+      1802,
+      1815
+     ],
+     "trav_max": 29,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 8.3,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    }
+   ]
+  },
+  "traccia_di": {
+   "fonte": "Gulliver",
+   "url": "https://www.gulliver.it/itinerari/jervis-guglielmo-rifugio-da-chiapili-di-sotto/"
+  }
+ },
+ {
+  "gid": "punta-sud-quinzeina-o-quinseina-da-frassinetto",
+  "nome": "Punta Sud Quinzeina o Quinseina",
+  "variante": "da Frassinetto",
+  "area": "Canavese e Valli di Lanzo",
+  "zona": "Canavese e Valli di Lanzo",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "1030",
+  "esposizione": "SW",
+  "partenza": "Frassinetto",
+  "auto_min": 148,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 80,
+  "linea_fonte": "traccia GPS",
+  "c2c": null,
+  "fonte_url": "https://www.gulliver.it/itinerari/quinzeina-o-quinseina-punta-sud-da-chiapinetto/",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 0,
+   "traverso_max_m": 0,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": []
+  },
+  "traccia_di": {
+   "fonte": "Gulliver",
+   "url": "https://www.gulliver.it/itinerari/quinzeina-o-quinseina-punta-sud-da-chiapinetto/"
+  }
+ },
+ {
+  "gid": "la-torretta-da-san-giacomo",
+  "nome": "La Torretta",
+  "variante": "da San Giacomo",
+  "area": "Biellese e Valsesia",
+  "zona": "Canavese e Valli di Lanzo",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "919",
+  "esposizione": "SE",
+  "partenza": "San Giacomo",
+  "auto_min": 120,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 160,
+  "linea_fonte": "traccia GPS",
+  "c2c": null,
+  "fonte_url": "https://www.gulliver.it/itinerari/torretta-la-da-san-giacomo/",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 560,
+   "traverso_max_m": 220,
+   "aperto_m": 300,
+   "forte_m": 40,
+   "piano_m": 140,
+   "tratti": [
+    {
+     "da_m": 200,
+     "lungo_m": 80,
+     "quota": [
+      2135,
+      2142
+     ],
+     "trav_max": 31,
+     "trav_medio": 29,
+     "forte_m": 40,
+     "piano_m": 40,
+     "pendenza_traccia": 4.7,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 1220,
+     "lungo_m": 220,
+     "quota": [
+      1826,
+      1839
+     ],
+     "trav_max": 29,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 100,
+     "pendenza_traccia": 3.7,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2780,
+     "lungo_m": 140,
+     "quota": [
+      1491,
+      1505
+     ],
+     "trav_max": 25,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 7.4,
+     "valle": "sinistra",
+     "bosco_pct": 56
+    },
+    {
+     "da_m": 3080,
+     "lungo_m": 120,
+     "quota": [
+      1440,
+      1452
+     ],
+     "trav_max": 29,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 7.8,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    }
+   ]
+  },
+  "traccia_di": {
+   "fonte": "Gulliver",
+   "url": "https://www.gulliver.it/itinerari/torretta-la-da-san-giacomo/"
+  }
+ },
+ {
+  "gid": "colma-di-mombarone-da-san-giacomo",
+  "nome": "Colma di Mombarone",
+  "variante": "da San Giacomo",
+  "area": "Biellese e Valsesia",
+  "zona": "Canavese e Valli di Lanzo",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "1111",
+  "esposizione": "S",
+  "partenza": "San Giacomo",
+  "auto_min": 120,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 980,
+  "linea_fonte": "traccia GPS",
+  "c2c": null,
+  "fonte_url": "https://www.gulliver.it/itinerari/mombarone-colma-di-da-san-giacomo/",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1120,
+   "traverso_max_m": 380,
+   "aperto_m": 920,
+   "forte_m": 260,
+   "piano_m": 280,
+   "tratti": [
+    {
+     "da_m": 2160,
+     "lungo_m": 340,
+     "quota": [
+      1738,
+      1771
+     ],
+     "trav_max": 38,
+     "trav_medio": 32,
+     "forte_m": 240,
+     "piano_m": 120,
+     "pendenza_traccia": 5.4,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2840,
+     "lungo_m": 200,
+     "quota": [
+      1606,
+      1627
+     ],
+     "trav_max": 27,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 6.9,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3400,
+     "lungo_m": 380,
+     "quota": [
+      1552,
+      1582
+     ],
+     "trav_max": 30,
+     "trav_medio": 26,
+     "forte_m": 20,
+     "piano_m": 80,
+     "pendenza_traccia": 5.1,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4100,
+     "lungo_m": 120,
+     "quota": [
+      1471,
+      1479
+     ],
+     "trav_max": 26,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 5.9,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 5640,
+     "lungo_m": 80,
+     "quota": [
+      1262,
+      1266
+     ],
+     "trav_max": 24,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 4.0,
+     "valle": "sinistra",
+     "bosco_pct": 98
+    }
+   ]
+  },
+  "traccia_di": {
+   "fonte": "Gulliver",
+   "url": "https://www.gulliver.it/itinerari/mombarone-colma-di-da-san-giacomo/"
+  }
+ },
+ {
+  "gid": "la-torretta-da-trovinasse",
+  "nome": "La Torretta",
+  "variante": "da Trovinasse",
+  "area": "Biellese e Valsesia",
+  "zona": "Canavese e Valli di Lanzo",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "1077",
+  "esposizione": "NW",
+  "partenza": "Trovinasse",
+  "auto_min": 121,
+  "auto_stimata": true,
+  "discesa_classe": "giallo",
+  "push_m": 1320,
+  "linea_fonte": "traccia GPS",
+  "c2c": null,
+  "fonte_url": "https://www.gulliver.it/itinerari/torretta-la-da-trovinasse/",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1520,
+   "traverso_max_m": 600,
+   "aperto_m": 560,
+   "forte_m": 380,
+   "piano_m": 520,
+   "tratti": [
+    {
+     "da_m": 1700,
+     "lungo_m": 100,
+     "quota": [
+      1668,
+      1683
+     ],
+     "trav_max": 29,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 10.3,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2200,
+     "lungo_m": 100,
+     "quota": [
+      1558,
+      1566
+     ],
+     "trav_max": 22,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 6.1,
+     "valle": "destra",
+     "bosco_pct": 83
+    },
+    {
+     "da_m": 2840,
+     "lungo_m": 140,
+     "quota": [
+      1440,
+      1445
+     ],
+     "trav_max": 25,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 80,
+     "pendenza_traccia": 2.4,
+     "valle": "destra",
+     "bosco_pct": 7
+    },
+    {
+     "da_m": 3040,
+     "lungo_m": 80,
+     "quota": [
+      1415,
+      1425
+     ],
+     "trav_max": 22,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 10.6,
+     "valle": "sinistra",
+     "bosco_pct": 31
+    },
+    {
+     "da_m": 4860,
+     "lungo_m": 240,
+     "quota": [
+      1059,
+      1067
+     ],
+     "trav_max": 25,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 120,
+     "pendenza_traccia": 2.3,
+     "valle": "destra",
+     "bosco_pct": 36
+    },
+    {
+     "da_m": 5500,
+     "lungo_m": 600,
+     "quota": [
+      980,
+      1031
+     ],
+     "trav_max": 39,
+     "trav_medio": 30,
+     "forte_m": 320,
+     "piano_m": 220,
+     "pendenza_traccia": 4.9,
+     "valle": "sinistra",
+     "bosco_pct": 94
+    },
+    {
+     "da_m": 6180,
+     "lungo_m": 180,
+     "quota": [
+      941,
+      959
+     ],
+     "trav_max": 27,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 60,
+     "pendenza_traccia": 5.2,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 6400,
+     "lungo_m": 80,
+     "quota": [
+      924,
+      929
+     ],
+     "trav_max": 34,
+     "trav_medio": 31,
+     "forte_m": 60,
+     "piano_m": 40,
+     "pendenza_traccia": 5.3,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    }
+   ]
+  },
+  "traccia_di": {
+   "fonte": "Gulliver",
+   "url": "https://www.gulliver.it/itinerari/torretta-la-da-trovinasse/"
+  }
+ },
+ {
+  "gid": "monte-facciabella-quota-2619-m-da-mandriou",
+  "nome": "Monte Facciabella quota 2619 m",
+  "variante": "da Mandriou",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "790",
+  "esposizione": "SW",
+  "partenza": "Mandriou",
+  "auto_min": 136,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 440,
+  "linea_fonte": "traccia GPS",
+  "c2c": null,
+  "fonte_url": "https://www.gulliver.it/itinerari/facciabella-monte-quota-2619-m-da-mandriou/",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 600,
+   "traverso_max_m": 180,
+   "aperto_m": 500,
+   "forte_m": 40,
+   "piano_m": 60,
+   "tratti": [
+    {
+     "da_m": 1600,
+     "lungo_m": 180,
+     "quota": [
+      2216,
+      2239
+     ],
+     "trav_max": 28,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 8.3,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2140,
+     "lungo_m": 80,
+     "quota": [
+      2166,
+      2176
+     ],
+     "trav_max": 24,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 7.9,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3140,
+     "lungo_m": 140,
+     "quota": [
+      1990,
+      2005
+     ],
+     "trav_max": 26,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 8.0,
+     "valle": "destra",
+     "bosco_pct": 14
+    },
+    {
+     "da_m": 4020,
+     "lungo_m": 100,
+     "quota": [
+      1874,
+      1883
+     ],
+     "trav_max": 23,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 6.2,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4500,
+     "lungo_m": 100,
+     "quota": [
+      1817,
+      1819
+     ],
+     "trav_max": 31,
+     "trav_medio": 28,
+     "forte_m": 40,
+     "piano_m": 60,
+     "pendenza_traccia": 2.6,
+     "valle": "sinistra",
+     "bosco_pct": 66
+    }
+   ]
+  },
+  "traccia_di": {
+   "fonte": "Gulliver",
+   "url": "https://www.gulliver.it/itinerari/facciabella-monte-quota-2619-m-da-mandriou/"
+  }
+ },
+ {
+  "gid": "rocca-ciarva-da-balme-e-il-colle-battaglia",
+  "nome": "Rocca Ciarva",
+  "variante": "da Balme e il Colle Battaglia",
+  "area": "Canavese e Valli di Lanzo",
+  "zona": "Canavese e Valli di Lanzo",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "900",
+  "esposizione": "S",
+  "partenza": "Balme",
+  "auto_min": 180,
+  "auto_stimata": true,
+  "discesa_classe": "rosso",
+  "push_m": 4500,
+  "linea_fonte": "traccia GPS",
+  "c2c": null,
+  "fonte_url": "https://www.gulliver.it/itinerari/ciarva-rocca-da-balme-e-il-colle-battaglia/",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1040,
+   "traverso_max_m": 180,
+   "aperto_m": 260,
+   "forte_m": 280,
+   "piano_m": 620,
+   "tratti": [
+    {
+     "da_m": 5040,
+     "lungo_m": 100,
+     "quota": [
+      1744,
+      1747
+     ],
+     "trav_max": 29,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 100,
+     "pendenza_traccia": -2.8,
+     "valle": "destra",
+     "bosco_pct": 99
+    },
+    {
+     "da_m": 5640,
+     "lungo_m": 120,
+     "quota": [
+      1694,
+      1696
+     ],
+     "trav_max": 25,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 100,
+     "pendenza_traccia": 1.8,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 5920,
+     "lungo_m": 80,
+     "quota": [
+      1693,
+      1698
+     ],
+     "trav_max": 29,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 5.6,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 6100,
+     "lungo_m": 140,
+     "quota": [
+      1673,
+      1684
+     ],
+     "trav_max": 27,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 4.7,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 6340,
+     "lungo_m": 180,
+     "quota": [
+      1658,
+      1664
+     ],
+     "trav_max": 27,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 120,
+     "pendenza_traccia": 0.9,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 6940,
+     "lungo_m": 160,
+     "quota": [
+      1598,
+      1603
+     ],
+     "trav_max": 43,
+     "trav_medio": 34,
+     "forte_m": 120,
+     "piano_m": 140,
+     "pendenza_traccia": -1.8,
+     "valle": "destra",
+     "bosco_pct": 51
+    },
+    {
+     "da_m": 7160,
+     "lungo_m": 160,
+     "quota": [
+      1609,
+      1621
+     ],
+     "trav_max": 48,
+     "trav_medio": 36,
+     "forte_m": 160,
+     "piano_m": 60,
+     "pendenza_traccia": 3.6,
+     "valle": "destra",
+     "bosco_pct": 5
+    },
+    {
+     "da_m": 7760,
+     "lungo_m": 100,
+     "quota": [
+      1513,
+      1517
+     ],
+     "trav_max": 30,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 4.5,
+     "valle": "destra",
+     "bosco_pct": 5
+    }
+   ]
+  },
+  "traccia_di": {
+   "fonte": "Gulliver",
+   "url": "https://www.gulliver.it/itinerari/ciarva-rocca-da-balme-e-il-colle-battaglia/"
+  }
+ },
+ {
+  "gid": "costa-tardiva-da-gorrey",
+  "nome": "Costa Tardiva",
+  "variante": "da Gorrey",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "1028",
+  "esposizione": "NE",
+  "partenza": "Gorrey",
+  "auto_min": 169,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 180,
+  "linea_fonte": "traccia GPS",
+  "c2c": null,
+  "fonte_url": "https://www.gulliver.it/itinerari/tardiva-costa-da-gorrey/",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 120,
+   "traverso_max_m": 120,
+   "aperto_m": 120,
+   "forte_m": 0,
+   "piano_m": 20,
+   "tratti": [
+    {
+     "da_m": 1760,
+     "lungo_m": 120,
+     "quota": [
+      1906,
+      1914
+     ],
+     "trav_max": 28,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 5.0,
+     "valle": "destra",
+     "bosco_pct": 0
+    }
+   ]
+  },
+  "traccia_di": {
+   "fonte": "Gulliver",
+   "url": "https://www.gulliver.it/itinerari/tardiva-costa-da-gorrey/"
+  }
+ },
+ {
+  "gid": "punta-fontana-fredda-da-cheneil",
+  "nome": "Punta Fontana Fredda",
+  "variante": "da Cheneil",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "523",
+  "esposizione": "NW",
+  "partenza": "Cheneil",
+  "auto_min": 136,
+  "auto_stimata": true,
+  "discesa_classe": "rosso",
+  "push_m": 1200,
+  "linea_fonte": "traccia GPS",
+  "c2c": null,
+  "fonte_url": "https://www.gulliver.it/itinerari/fontana-fredda-punta-da-cheneil/",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 80,
+   "traverso_max_m": 80,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": [
+    {
+     "da_m": 3520,
+     "lungo_m": 80,
+     "quota": [
+      2042,
+      2052
+     ],
+     "trav_max": 27,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 10.3,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    }
+   ]
+  },
+  "traccia_di": {
+   "fonte": "Gulliver",
+   "url": "https://www.gulliver.it/itinerari/fontana-fredda-punta-da-cheneil/"
+  }
+ },
+ {
+  "gid": "rocca-bianca-da-chiapili-di-sopra",
+  "nome": "Rocca Bianca",
+  "variante": "da Chiapili di Sopra",
+  "area": "Canavese e Valli di Lanzo",
+  "zona": "Canavese e Valli di Lanzo",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "924",
+  "esposizione": "SE",
+  "partenza": "Chiapili di Sopra",
+  "auto_min": 178,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 920,
+  "linea_fonte": "traccia GPS",
+  "c2c": null,
+  "fonte_url": "https://www.gulliver.it/itinerari/bianca-rocca-da-chiapili-di-sopra/",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1200,
+   "traverso_max_m": 420,
+   "aperto_m": 1200,
+   "forte_m": 560,
+   "piano_m": 200,
+   "tratti": [
+    {
+     "da_m": 2760,
+     "lungo_m": 420,
+     "quota": [
+      2009,
+      2040
+     ],
+     "trav_max": 44,
+     "trav_medio": 38,
+     "forte_m": 420,
+     "piano_m": 140,
+     "pendenza_traccia": 4.4,
+     "valle": "sinistra",
+     "bosco_pct": 48
+    },
+    {
+     "da_m": 3220,
+     "lungo_m": 240,
+     "quota": [
+      1978,
+      1999
+     ],
+     "trav_max": 39,
+     "trav_medio": 28,
+     "forte_m": 80,
+     "piano_m": 0,
+     "pendenza_traccia": 6.6,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3820,
+     "lungo_m": 80,
+     "quota": [
+      1931,
+      1941
+     ],
+     "trav_max": 30,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 8.8,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3940,
+     "lungo_m": 80,
+     "quota": [
+      1920,
+      1923
+     ],
+     "trav_max": 26,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 6.1,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4100,
+     "lungo_m": 140,
+     "quota": [
+      1888,
+      1902
+     ],
+     "trav_max": 26,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 6.5,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4560,
+     "lungo_m": 140,
+     "quota": [
+      1839,
+      1853
+     ],
+     "trav_max": 25,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 6.1,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4860,
+     "lungo_m": 100,
+     "quota": [
+      1814,
+      1816
+     ],
+     "trav_max": 38,
+     "trav_medio": 31,
+     "forte_m": 60,
+     "piano_m": 60,
+     "pendenza_traccia": 4.0,
+     "valle": "destra",
+     "bosco_pct": 19
+    }
+   ]
+  },
+  "traccia_di": {
+   "fonte": "Gulliver",
+   "url": "https://www.gulliver.it/itinerari/bianca-rocca-da-chiapili-di-sopra/"
+  }
+ },
+ {
+  "gid": "bec-di-nana-o-falconetta-da-cheneil",
+  "nome": "Bec di Nana o Falconetta",
+  "variante": "da Cheneil",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "987",
+  "esposizione": "NW",
+  "partenza": "Cheneil",
+  "auto_min": 136,
+  "auto_stimata": true,
+  "discesa_classe": "giallo",
+  "push_m": 1300,
+  "linea_fonte": "traccia GPS",
+  "c2c": null,
+  "fonte_url": "https://www.gulliver.it/itinerari/nana-bec-di-o-falconetta-da-cheneil/",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 540,
+   "traverso_max_m": 220,
+   "aperto_m": 540,
+   "forte_m": 300,
+   "piano_m": 280,
+   "tratti": [
+    {
+     "da_m": 800,
+     "lungo_m": 120,
+     "quota": [
+      2678,
+      2687
+     ],
+     "trav_max": 37,
+     "trav_medio": 32,
+     "forte_m": 60,
+     "piano_m": 80,
+     "pendenza_traccia": 2.0,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 1640,
+     "lungo_m": 220,
+     "quota": [
+      2678,
+      2687
+     ],
+     "trav_max": 39,
+     "trav_medio": 32,
+     "forte_m": 120,
+     "piano_m": 200,
+     "pendenza_traccia": -2.9,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2620,
+     "lungo_m": 200,
+     "quota": [
+      2438,
+      2465
+     ],
+     "trav_max": 35,
+     "trav_medio": 29,
+     "forte_m": 120,
+     "piano_m": 0,
+     "pendenza_traccia": 9.1,
+     "valle": "destra",
+     "bosco_pct": 0
+    }
+   ]
+  },
+  "traccia_di": {
+   "fonte": "Gulliver",
+   "url": "https://www.gulliver.it/itinerari/nana-bec-di-o-falconetta-da-cheneil/"
+  }
+ },
+ {
+  "gid": "costiera-dell-uja-da-chiapili-di-sopra",
+  "nome": "Costiera dell'Uja",
+  "variante": "da Chiapili di Sopra",
+  "area": "Canavese e Valli di Lanzo",
+  "zona": "Canavese e Valli di Lanzo",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "1000",
+  "esposizione": "NW",
+  "partenza": "Chiapili di Sopra",
+  "auto_min": 178,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 280,
+  "linea_fonte": "traccia GPS",
+  "c2c": null,
+  "fonte_url": "https://www.gulliver.it/itinerari/uja-costiera-dell-da-chiapili-di-sopra/",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 440,
+   "traverso_max_m": 360,
+   "aperto_m": 440,
+   "forte_m": 300,
+   "piano_m": 120,
+   "tratti": [
+    {
+     "da_m": 1540,
+     "lungo_m": 360,
+     "quota": [
+      2172,
+      2210
+     ],
+     "trav_max": 40,
+     "trav_medio": 34,
+     "forte_m": 300,
+     "piano_m": 100,
+     "pendenza_traccia": 5.4,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2020,
+     "lungo_m": 80,
+     "quota": [
+      2129,
+      2136
+     ],
+     "trav_max": 27,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 6.7,
+     "valle": "destra",
+     "bosco_pct": 2
+    }
+   ]
+  },
+  "traccia_di": {
+   "fonte": "Gulliver",
+   "url": "https://www.gulliver.it/itinerari/uja-costiera-dell-da-chiapili-di-sopra/"
+  }
+ },
+ {
+  "gid": "col-du-fourchon-da-saint-rhemy",
+  "nome": "Col du Fourchon",
+  "variante": "da Saint Rhemy",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "1016",
+  "esposizione": "SE",
+  "partenza": "Saint Rhemy",
+  "auto_min": 162,
+  "auto_stimata": true,
+  "discesa_classe": "giallo",
+  "push_m": 1380,
+  "linea_fonte": "traccia GPS",
+  "c2c": null,
+  "fonte_url": "https://www.gulliver.it/itinerari/fourchon-col-du-da-saint-rhemy/",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 2300,
+   "traverso_max_m": 1000,
+   "aperto_m": 1040,
+   "forte_m": 700,
+   "piano_m": 900,
+   "tratti": [
+    {
+     "da_m": 2400,
+     "lungo_m": 240,
+     "quota": [
+      1945,
+      1958
+     ],
+     "trav_max": 31,
+     "trav_medio": 29,
+     "forte_m": 40,
+     "piano_m": 160,
+     "pendenza_traccia": 2.3,
+     "valle": "sinistra",
+     "bosco_pct": 14
+    },
+    {
+     "da_m": 2680,
+     "lungo_m": 720,
+     "quota": [
+      1896,
+      1940
+     ],
+     "trav_max": 38,
+     "trav_medio": 29,
+     "forte_m": 300,
+     "piano_m": 340,
+     "pendenza_traccia": 3.9,
+     "valle": "sinistra",
+     "bosco_pct": 38
+    },
+    {
+     "da_m": 3440,
+     "lungo_m": 80,
+     "quota": [
+      1880,
+      1885
+     ],
+     "trav_max": 24,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 8.0,
+     "valle": "sinistra",
+     "bosco_pct": 44
+    },
+    {
+     "da_m": 3560,
+     "lungo_m": 260,
+     "quota": [
+      1842,
+      1867
+     ],
+     "trav_max": 27,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 60,
+     "pendenza_traccia": 5.7,
+     "valle": "sinistra",
+     "bosco_pct": 75
+    },
+    {
+     "da_m": 3860,
+     "lungo_m": 1000,
+     "quota": [
+      1741,
+      1829
+     ],
+     "trav_max": 36,
+     "trav_medio": 29,
+     "forte_m": 360,
+     "piano_m": 340,
+     "pendenza_traccia": 5.2,
+     "valle": "sinistra",
+     "bosco_pct": 90
+    }
+   ]
+  },
+  "traccia_di": {
+   "fonte": "Gulliver",
+   "url": "https://www.gulliver.it/itinerari/fourchon-col-du-da-saint-rhemy/"
+  }
+ },
+ {
+  "gid": "colle-del-gran-san-bernardo-da-saint-rhemy",
+  "nome": "Colle del Gran San Bernardo",
+  "variante": "da Saint Rhemy",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "712",
+  "esposizione": "S",
+  "partenza": "Saint Rhemy",
+  "auto_min": 162,
+  "auto_stimata": true,
+  "discesa_classe": "rosso",
+  "push_m": 2600,
+  "linea_fonte": "traccia GPS",
+  "c2c": null,
+  "fonte_url": "https://www.gulliver.it/itinerari/gran-san-bernardo-colle-del-da-saint-rhemy/",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 3240,
+   "traverso_max_m": 1220,
+   "aperto_m": 1780,
+   "forte_m": 940,
+   "piano_m": 1060,
+   "tratti": [
+    {
+     "da_m": 240,
+     "lungo_m": 240,
+     "quota": [
+      2408,
+      2418
+     ],
+     "trav_max": 38,
+     "trav_medio": 29,
+     "forte_m": 100,
+     "piano_m": 120,
+     "pendenza_traccia": 1.8,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 680,
+     "lungo_m": 80,
+     "quota": [
+      2353,
+      2360
+     ],
+     "trav_max": 31,
+     "trav_medio": 27,
+     "forte_m": 20,
+     "piano_m": 0,
+     "pendenza_traccia": 9.3,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2300,
+     "lungo_m": 300,
+     "quota": [
+      1977,
+      1999
+     ],
+     "trav_max": 29,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 80,
+     "pendenza_traccia": 5.1,
+     "valle": "sinistra",
+     "bosco_pct": 7
+    },
+    {
+     "da_m": 2820,
+     "lungo_m": 220,
+     "quota": [
+      1947,
+      1958
+     ],
+     "trav_max": 30,
+     "trav_medio": 29,
+     "forte_m": 60,
+     "piano_m": 140,
+     "pendenza_traccia": 2.5,
+     "valle": "sinistra",
+     "bosco_pct": 17
+    },
+    {
+     "da_m": 3100,
+     "lungo_m": 940,
+     "quota": [
+      1865,
+      1943
+     ],
+     "trav_max": 38,
+     "trav_medio": 27,
+     "forte_m": 340,
+     "piano_m": 260,
+     "pendenza_traccia": 5.4,
+     "valle": "sinistra",
+     "bosco_pct": 41
+    },
+    {
+     "da_m": 4080,
+     "lungo_m": 1220,
+     "quota": [
+      1739,
+      1852
+     ],
+     "trav_max": 37,
+     "trav_medio": 28,
+     "forte_m": 420,
+     "piano_m": 320,
+     "pendenza_traccia": 5.4,
+     "valle": "sinistra",
+     "bosco_pct": 94
+    },
+    {
+     "da_m": 5460,
+     "lungo_m": 120,
+     "quota": [
+      1724,
+      1728
+     ],
+     "trav_max": 24,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 60,
+     "pendenza_traccia": 2.5,
+     "valle": "destra",
+     "bosco_pct": 57
+    },
+    {
+     "da_m": 5680,
+     "lungo_m": 120,
+     "quota": [
+      1712,
+      1714
+     ],
+     "trav_max": 23,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 80,
+     "pendenza_traccia": 1.6,
+     "valle": "destra",
+     "bosco_pct": 52
+    }
+   ]
+  },
+  "traccia_di": {
+   "fonte": "Gulliver",
+   "url": "https://www.gulliver.it/itinerari/gran-san-bernardo-colle-del-da-saint-rhemy/"
+  }
+ },
+ {
+  "gid": "mont-rodzo-da-saint-rhemy",
+  "nome": "Mont Rodzo",
+  "variante": "da Saint Rhemy",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "922",
+  "esposizione": "N",
+  "partenza": "Saint Rhemy",
+  "auto_min": 162,
+  "auto_stimata": true,
+  "discesa_classe": "rosso",
+  "push_m": 2400,
+  "linea_fonte": "traccia GPS",
+  "c2c": null,
+  "fonte_url": "https://www.gulliver.it/itinerari/rodzo-mont-da-saint-rhemy/",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 2740,
+   "traverso_max_m": 1180,
+   "aperto_m": 1560,
+   "forte_m": 700,
+   "piano_m": 1100,
+   "tratti": [
+    {
+     "da_m": 1080,
+     "lungo_m": 260,
+     "quota": [
+      2092,
+      2112
+     ],
+     "trav_max": 31,
+     "trav_medio": 26,
+     "forte_m": 20,
+     "piano_m": 100,
+     "pendenza_traccia": 4.5,
+     "valle": "destra",
+     "bosco_pct": 38
+    },
+    {
+     "da_m": 1980,
+     "lungo_m": 220,
+     "quota": [
+      1948,
+      1958
+     ],
+     "trav_max": 31,
+     "trav_medio": 29,
+     "forte_m": 80,
+     "piano_m": 140,
+     "pendenza_traccia": 1.9,
+     "valle": "sinistra",
+     "bosco_pct": 19
+    },
+    {
+     "da_m": 2240,
+     "lungo_m": 640,
+     "quota": [
+      1900,
+      1940
+     ],
+     "trav_max": 38,
+     "trav_medio": 29,
+     "forte_m": 260,
+     "piano_m": 260,
+     "pendenza_traccia": 3.6,
+     "valle": "sinistra",
+     "bosco_pct": 29
+    },
+    {
+     "da_m": 3020,
+     "lungo_m": 1180,
+     "quota": [
+      1757,
+      1865
+     ],
+     "trav_max": 37,
+     "trav_medio": 28,
+     "forte_m": 340,
+     "piano_m": 340,
+     "pendenza_traccia": 5.3,
+     "valle": "sinistra",
+     "bosco_pct": 88
+    },
+    {
+     "da_m": 4460,
+     "lungo_m": 360,
+     "quota": [
+      1714,
+      1730
+     ],
+     "trav_max": 30,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 180,
+     "pendenza_traccia": 2.6,
+     "valle": "destra",
+     "bosco_pct": 48
+    },
+    {
+     "da_m": 4940,
+     "lungo_m": 80,
+     "quota": [
+      1705,
+      1706
+     ],
+     "trav_max": 24,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 80,
+     "pendenza_traccia": 1.6,
+     "valle": "destra",
+     "bosco_pct": 15
+    }
+   ]
+  },
+  "traccia_di": {
+   "fonte": "Gulliver",
+   "url": "https://www.gulliver.it/itinerari/rodzo-mont-da-saint-rhemy/"
+  }
+ },
+ {
+  "gid": "punta-palettaz-sud-da-thumel-per-il-rifugio-benevolo",
+  "nome": "Punta Palettaz Sud",
+  "variante": "da Thumel per il Rifugio Benevolo",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "1300",
+  "esposizione": "NW",
+  "partenza": "Thumel",
+  "auto_min": 178,
+  "auto_stimata": true,
+  "discesa_classe": "rosso",
+  "push_m": 4340,
+  "linea_fonte": "traccia GPS",
+  "c2c": null,
+  "fonte_url": "https://www.gulliver.it/itinerari/palettaz-sud-punta-da-thumel-per-il-rifugio-benevolo/",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1160,
+   "traverso_max_m": 300,
+   "aperto_m": 980,
+   "forte_m": 380,
+   "piano_m": 380,
+   "tratti": [
+    {
+     "da_m": 300,
+     "lungo_m": 240,
+     "quota": [
+      2924,
+      2946
+     ],
+     "trav_max": 32,
+     "trav_medio": 25,
+     "forte_m": 60,
+     "piano_m": 60,
+     "pendenza_traccia": 5.6,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4160,
+     "lungo_m": 300,
+     "quota": [
+      2122,
+      2150
+     ],
+     "trav_max": 32,
+     "trav_medio": 26,
+     "forte_m": 20,
+     "piano_m": 80,
+     "pendenza_traccia": 6.0,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4520,
+     "lungo_m": 200,
+     "quota": [
+      2099,
+      2104
+     ],
+     "trav_max": 30,
+     "trav_medio": 25,
+     "forte_m": 20,
+     "piano_m": 140,
+     "pendenza_traccia": 0.7,
+     "valle": "sinistra",
+     "bosco_pct": 30
+    },
+    {
+     "da_m": 6180,
+     "lungo_m": 100,
+     "quota": [
+      1956,
+      1962
+     ],
+     "trav_max": 50,
+     "trav_medio": 37,
+     "forte_m": 80,
+     "piano_m": 20,
+     "pendenza_traccia": 6.3,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 6320,
+     "lungo_m": 140,
+     "quota": [
+      1933,
+      1943
+     ],
+     "trav_max": 43,
+     "trav_medio": 34,
+     "forte_m": 100,
+     "piano_m": 80,
+     "pendenza_traccia": 3.9,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 6560,
+     "lungo_m": 180,
+     "quota": [
+      1903,
+      1930
+     ],
+     "trav_max": 40,
+     "trav_medio": 32,
+     "forte_m": 100,
+     "piano_m": 0,
+     "pendenza_traccia": 9.3,
+     "valle": "destra",
+     "bosco_pct": 83
+    }
+   ]
+  },
+  "traccia_di": {
+   "fonte": "Gulliver",
+   "url": "https://www.gulliver.it/itinerari/palettaz-sud-punta-da-thumel-per-il-rifugio-benevolo/"
+  }
+ }
+]
