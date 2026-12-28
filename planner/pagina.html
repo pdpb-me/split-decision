@@ -296,6 +296,7 @@ body:has(.rosa:not([hidden])) #v-gite:not(.con-mappa){padding-bottom:150px}
 .punti{margin:0;padding-left:18px;display:grid;gap:6px;max-width:75ch}
 .punti li::marker{color:var(--muted)}
 .punti .warnline{font-size:1em}
+.tacche{display:inline-flex;gap:2px;margin-right:6px;vertical-align:-1px}.tacche i{width:5px;height:12px;border-radius:1px;background:var(--bad);opacity:.2}.tacche i.si{opacity:1}
 .coda{display:flex;flex-wrap:wrap;gap:6px 20px}
 /* la gita toccata sulla mappa: riquadro in basso, così le gite vicine restano in vista */
 .quadretto{position:absolute;z-index:1001;left:12px;right:12px;bottom:72px;background:var(--bg);border-radius:12px;box-shadow:0 2px 14px rgba(0,0,0,.3);padding:10px 8px 12px 14px;display:grid;gap:2px}
@@ -498,6 +499,7 @@ td.num{white-space:nowrap}
         <li><b>Verde, dentro i limiti:</b> nessun tratto, o al massimo 40 m, oltre il limite.</li>
         <li><b>Giallo, da valutare:</b> uno o più passaggi oltre il limite, da valutare sul posto o da aggirare. Con pericolo 3 basta un tratto di 40 m, o un pendio di 35° accanto alla traccia. La gita dice fin dove si resta dentro i limiti salendo.</li>
         <li><b>Rosso, oltre i limiti:</b> pericolo 4 o 5, oppure tratti lunghi oltre il limite: più di 100 m con pericolo 3, più di 40 m a 40° o più nella zona critica con pericolo 2, oppure più di 200 m sotto pendii ripidi in zona critica con pericolo 3. Con pericolo 3 è rossa anche la gita con più di 200 m di traccia accanto o sotto pendii di almeno 35°.</li>
+        <li><b>Quanto è oltre:</b> le tre tacche accanto a una rossa dicono quanta traccia è oltre i limiti: una fino a 200 m, due oltre, tre oltre 800 m o un quarto della gita, e sempre con pericolo 4. Non cambiano il colore e non dicono quanto è probabile una valanga: un passaggio di 60 m a 50° ha una tacca sola e può essere il più pericoloso.</li>
         <li><b>Senza bollettino:</b> manca il grado di pericolo anche solo su un tratto, quindi non c'è voto.</li>
       </ul></div>
     <div class="card"><h3>Le due linee</h3>
@@ -939,13 +941,19 @@ SITO.vai();
     return `<svg class="mini" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`;
   }
 
+  // quanto una rossa è oltre i limiti: solo con il bollettino, e mai al posto del colore
+  const oltre = g => !gi && colore(g) === 'rosso' ? g.superamento : null;
+  const tacche = S => `<span class="tacche" role="img" aria-label="Quanto è oltre i limiti: ${S.grado} su 3">${[1, 2, 3].map(i => `<i${i <= S.grado ? ' class="si"' : ''}></i>`).join('')}</span>`;
+  const QUANTO = {oltre:'oltre i limiti', ripido:'oltre i 30° con pericolo 3', sotto:'sotto pendii ripidi in zona critica'};
+  const quanto = S => S.quattro ? `<span class="num">${S.quattro} m</span> con pericolo 4 o 5` : `<span class="num">${S.m} m</span> ${QUANTO[S.tipo]}${S.tipo === 'oltre' && S.pend ? `, fino a <span class="num">${S.pend}°</span>` : ''}`;
+
   // il voto in mezza riga: da che quota comincia il problema
   function inBreve(g){
     const c = colore(g);
     if (gi) return c !== g.colore && g.colore !== SB ? `Con il pericolo di ${nomeGiorno(0, {weekday:'long'})} sarebbe ${NOME[g.colore].toLowerCase()}` : '';
     if (c === 'verde' || c === SB || !g.dove) return '';
     const v = g.dove.valutare, o = g.dove.oltre, da = t => t.salita_m >= 100 ? `da ${t.quota} m` : 'quasi dalla partenza';
-    if (c === 'rosso' && o) return `Oltre i limiti ${da(o)}`;
+    if (c === 'rosso' && o) return oltre(g) ? `Il problema comincia ${da(o)}` : `Oltre i limiti ${da(o)}`;
     return (v ? `Da valutare ${da(v)}` : o ? `Oltre i limiti ${da(o)}` : '') + (g.due_linee ? ', dipende dalla linea' : '');
   }
 
@@ -958,7 +966,7 @@ SITO.vai();
     return `<article class="row corta" data-gid="${esc(g.gid)}">
       <div class="sin">${mini(g)}<div class="segni"><span class="dot ${colore(g)}"></span><span class="solo-voce">${NOME[colore(g)] || esc(colore(g))}</span>${g.grado_max && !gi ? dgr(g.grado_min, g.grado_max) : ''}</div></div>
       <div><div class="titolo"><span class="name"><a href="${indirizzo(g)}">${esc(g.nome)}</a></span> <span class="var">${esc(g.variante || (g.partenza ? 'da ' + g.partenza : ''))}</span></div>
-        <div class="righe">${P.filter(Boolean).map(p => `<span>${p}</span>`).join('')}${f ? `<span class="fin">${esc(f)}</span>` : ''}${g.neve && g.neve.valanghe_viste.length ? '<span class="tag nz">Valanghe osservate nella valle</span>' : ''}</div></div>
+        <div class="righe">${P.filter(Boolean).map(p => `<span>${p}</span>`).join('')}${oltre(g) ? `<span class="fin">${tacche(oltre(g))}${quanto(oltre(g))}</span>` : ''}${f ? `<span class="fin">${esc(f)}</span>` : ''}${g.neve && g.neve.valanghe_viste.length ? '<span class="tag nz">Valanghe osservate nella valle</span>' : ''}</div></div>
       ${stella(g)}
     </article>`;
   }
@@ -991,7 +999,8 @@ SITO.vai();
     const x = previsto(g), T = (g.tratti_critici || []).slice().sort((a, b) => b.lungo_m - a.lungo_m)[0], sotto = (g.sopra_critica_m || 0) + (g.sopra_attenzione_m || 0);
     // il perché in punti: dove comincia il problema, quanto è lungo, cosa non si sa. Il testo completo resta un tocco più in là
     const punti = (gi ? [perche(g)] : (g.dove ? g.dove.testo : g.motivo).split('. ').map(t => t.replace(/\.$/, '') + '.')).map(esc);
-    if (!gi && T) punti.push(`In tutto <b>${g.oltre_m} m di traccia oltre il limite</b> di pendenza; il tratto più lungo è di ${T.lungo_m} m, fino a ${T.pend}°, a ${T.quota[0]}${T.quota[1] - T.quota[0] < 10 ? '' : '-' + T.quota[1]} m.`);
+    if (oltre(g)) punti.push(`${tacche(oltre(g))}<b>Quanto è oltre:</b> ${quanto(oltre(g))} (${oltre(g).pct}% della traccia). Conta il terreno sulla traccia, accanto e sopra. Anche un solo passaggio corto basta per il rosso.`);
+    else if (!gi && T) punti.push(`In tutto <b>${g.oltre_m} m di traccia oltre il limite</b> di pendenza; il tratto più lungo è di ${T.lungo_m} m, fino a ${T.pend}°, a ${T.quota[0]}${T.quota[1] - T.quota[0] < 10 ? '' : '-' + T.quota[1]} m.`);
     if (!gi && sotto) punti.push(`${sotto} m di traccia passano sotto pendii ripidi.`);
     if (!gi && g.due_linee) punti.push('Entro 100 m c\'è un passaggio meno ripido, la linea tratteggiata sulla mappa: per questo è gialla e non rossa. La linea va scelta sul posto.');
     if (N && N.stato !== 'confermata') punti.push(`Il voto riguarda solo le pendenze: la neve ${N.stato === 'stimata' ? 'è solo stimata' : N.stato === 'senza dati' ? 'non ha dati' : 'è improbabile'}.`);
@@ -1065,6 +1074,7 @@ SITO.vai();
       <p class="aiuto">${gi ? `Voto provvisorio: il bollettino di ${nomeGiorno(gi, {weekday:'long'})} esce il giorno prima verso le 17, allora ricontrolla. ` : ''}Un verde non vuol dire che la gita è sicura: leggi il bollettino.</p>
       <table class="confronto"><thead><tr>${L.map(g => `<th scope="col"><a href="${indirizzo(g)}">${esc(breve(g))}</a><small>${esc(g.variante || '')}</small></th>`).join('')}</tr></thead><tbody>
       ${r('Voto', g => `<span class="pill ${COL.includes(colore(g)) ? colore(g) : ''}${gi ? ' prov' : ''}">${NOME[colore(g)] || esc(colore(g))}</span>`)}
+      ${L.some(oltre) ? r('Quanto è oltre', g => oltre(g) ? tacche(oltre(g)) + quanto(oltre(g)) : 'non è rossa') : ''}
       ${r('Perché', g => esc(inBreve(g)) || (gi ? 'come con l\'ultimo bollettino' : 'nessun tratto critico'))}
       ${r('Profilo', g => mini(g, 110, 54))}
       ${r('Dislivello', g => g.dislivello && esc(g.dislivello) + ' m')}${r('Auto da Milano', g => auto(g))}
@@ -1366,7 +1376,7 @@ SITO.vai();
     const L = D.gite.filter(g => parole.length ? parole.every(w => testo(g).includes(w))
         : st.col.includes(colore(g)) && passa(g))
       // nei giorni provvisori, a parità di voto, prima le gite che reggono un grado in più
-      .sort((a, b) => (ord[colore(a)] - ord[colore(b)]) || (SCELTO[st.ordine] ? SCELTO[st.ordine](a, b) : 0) || (gi ? ord[a.piu1] - ord[b.piu1] : 0) || ((a.punteggio + np(a) + PESO * (PEN[a.discesa_classe] ?? 400)) - (b.punteggio + np(b) + PESO * (PEN[b.discesa_classe] ?? 400))));
+      .sort((a, b) => (ord[colore(a)] - ord[colore(b)]) || (SCELTO[st.ordine] ? SCELTO[st.ordine](a, b) : 0) || (gi ? ord[a.piu1] - ord[b.piu1] : 0) || ((oltre(a) || {grado:0}).grado - (oltre(b) || {grado:0}).grado) || ((a.punteggio + np(a) + PESO * (PEN[a.discesa_classe] ?? 400)) - (b.punteggio + np(b) + PESO * (PEN[b.discesa_classe] ?? 400))));
     mostrate = L;
     $('quadro').hidden = vista !== 'mappa'; $('v-gite').classList.toggle('con-mappa', vista === 'mappa');
     if (vista === 'mappa') mappaTutte();
