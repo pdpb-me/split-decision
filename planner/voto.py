@@ -306,7 +306,7 @@ def valuta(t, reg, boll, R=REGOLE):
         "prof_zona": "".join(map(str, zone)),   # 0 dentro i limiti, 1 da valutare, 2 oltre
         "prof_grado": "".join(str(d or 0) for d in D),
         # per il cursore sul profilo: pendenza entro 20 m, esposizione, limite del giorno, perché il punto è colorato
-        "prof_punto": [{"pend": t["sv"][k], "esp": t["a"][k], "lim": lim[k], "causa": causa(
+        "prof_punto": [{"grado": D[k] or 0, "pend": t["sv"][k], "esp": t["a"][k], "lim": lim[k], "causa": causa(
             oltre[k], over[k], [e for e in t["up"][k] if e[1] - e[7] >= R["celle_min_sopra"]] if up_core[k] or up_att[k] else [])} for k in range(n)],
         "microregioni": [{"id": r, "nome": bs[r].nome, "fonte": bs[r].fonte} for r in bs] or [{"id": r} for r in dict.fromkeys(reg)],
         "punteggio": (5000 if quattro else 0) + 3 * V3 + Vc12 + Vf12 // 2 + 2 * Vs + 2 * Uc + Ua // 2,

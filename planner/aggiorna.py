@@ -53,6 +53,7 @@ def compatta(g):
     # valori del cursore: di ogni coppia di punti si tiene quello messo peggio, così il numero spiega il colore
     peso = lambda i: ("-0124".index(g["prof_stato"][i]), int(g["prof_zona"][i]), int(g["prof_grado"][i]), g["prof_punto"][i]["pend"])
     P = [g["prof_punto"][max(range(i, min(i + K, len(g["prof_z"]))), key=lambda j: (peso(j)[1],) + peso(j))] for i in idx]
+    out["cg"] = "".join(str(p["grado"]) for p in P)
     out["cp"] = [p["pend"] for p in P]
     out["ce"] = "".join("-" if p["esp"] is None else str(p["esp"]) for p in P)
     out["cl"] = "".join(str(LIMITI.index(p["lim"])) for p in P)
@@ -108,7 +109,7 @@ def pagina(V, relazioni_c2c):
     if V["bollettini_mancanti"]:
         avvisi.insert(0, "Bollettino non disponibile per: " + ", ".join(V["bollettini_mancanti"]) + ". Le gite di quelle zone restano senza voto.")
     dati = {k: V[k] for k in ("data", "creato", "fonti", "relazioni", "giorni", "meteo")}
-    dati |= {"avviso": " ".join(avvisi) or None, "regola_txt": regola, "passo_profilo": 20 * K, "limiti": LIMITI, "gite": [compatta(g) for g in V["gite"]],
+    dati |= {"avviso": " ".join(avvisi) or None, "regola_txt": regola, "passo_profilo": 20 * K, "limiti": LIMITI, "regola_limiti": V["regole"]["limiti"], "gite": [compatta(g) for g in V["gite"]],
               "ultime": ultime(relazioni_c2c, V["gite"])}
     # limiti geografici delle immagini delle mappe; una gita senza immagine resta senza mappa
     dati["mappe"] = json.loads((RADICE / "planner" / "mappe" / "mappe.json").read_text(encoding="utf-8"))

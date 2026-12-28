@@ -348,13 +348,24 @@ summary{cursor:pointer;font-size:.95rem;font-weight:500;padding-block:4px;width:
 summary:hover,summary::marker{color:var(--accent)}
 .prof{width:100%;height:auto;display:block}
 /* profilo con cursore: i valori stanno sopra, così il dito non li copre. In orizzontale sposta il cursore, in verticale scorre la pagina */
-.profilo{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.profilo{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .corsa{touch-action:pan-y;cursor:ew-resize;border-radius:6px;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .corsa:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .valori{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px 0;margin:0}
 .valori div{grid-column:span 3}.valori .v{grid-column:span 4}   /* sopra dove sei, sotto cosa conta per il voto */
 .valori dt{font-size:.8rem;line-height:1.3;color:var(--muted)}
 .valori dd{margin:0;font-weight:600;font-size:1.02rem;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
+.valori dt button{appearance:none;font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;display:inline-flex;align-items:center;gap:5px;position:relative;white-space:nowrap}
+.valori dt button::before{content:"";position:absolute;inset:-6px -8px -26px -8px}   /* si tocca anche il numero sotto */
+.valori dt button::after{content:"?";display:grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid currentColor;font-size:.68rem;font-weight:600;line-height:1}
+.valori dt button:hover,.valori dt button[aria-expanded="true"]{color:var(--accent)}
+/* spiegazione di un valore: si apre sotto i numeri, sopra il profilo */
+.spiega{position:absolute;z-index:5;left:0;right:0;max-width:460px;background:var(--bg);border:1px solid var(--ink);border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.22);padding:14px 16px;display:grid;gap:8px;font-size:.92rem;line-height:1.45}
+.spiega h3{font-size:1rem;padding-right:32px}
+.spiega .chiudi-sp{position:absolute;top:4px;right:4px;width:40px;height:40px;border:0;background:none;font:inherit;font-size:1.3rem;line-height:1;color:var(--muted);cursor:pointer}
+.spiega table{min-width:0;font-size:.88rem;font-variant-numeric:tabular-nums}
+.spiega :is(th,td){padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:middle}.spiega th{line-height:1.25}
+.spiega td.qui{background:var(--ink);color:var(--bg);font-weight:600;border-radius:5px}
 .stato{display:flex;gap:8px;align-items:baseline;font-size:.92rem;line-height:1.35;min-height:2.7em}
 .stato i{flex:none;width:10px;height:10px;border-radius:50%}
 .stato b{font-weight:600}
@@ -717,12 +728,12 @@ SITO.vai();
       s += `<path d="M${X(i).toFixed(1)} ${(Y(z[i]) - 6).toFixed(1)} l-3.5 -7 h7 z" fill="${g.pu[i]==='2'?'var(--p-strong)':'var(--p-over)'}"/>`;
     const ticks = [zmin, zmax].map(v => `<text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--muted)" >${v}</text><line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-dasharray="2 4"/>`).join('');
     const len = (N - 1) * D.passo_profilo;
-    return `<div class="profilo"><dl class="valori" id="valori"></dl><p class="stato" id="stato"></p>
+    return `<div class="profilo"><dl class="valori" id="valori"></dl><p class="stato" id="stato"></p><div class="spiega" id="spiega" role="dialog" hidden></div>
       <div class="corsa" id="corsa" tabindex="0" role="slider" aria-label="Punto sul profilo, dalla partenza alla cima" aria-valuemin="0" aria-valuemax="${len}"><svg class="prof" viewBox="0 0 ${W} ${H}" aria-hidden="true">${ticks}${s}
       <text x="${pl}" y="${H-3}" font-size="12" fill="var(--muted)">partenza</text><text x="${W-pr}" y="${H-3}" text-anchor="end" font-size="12" fill="var(--muted)">${g.sotto_cima ? 'meta' : 'cima'} · ${km(len)}</text>
       <g id="cursore"><line y1="2" y2="${H - pb + 11}" stroke="var(--ink)" stroke-width="1.5"/><circle r="6.5" stroke="#fff" stroke-width="2.5"/></g></svg></div></div>`;
   }
-  const legendaProfilo = g => `<p class="aiuto">Scorri sul profilo${conMappa(g) && !g.senza_linea ? ', o tocca la traccia sulla mappa,' : ''} per leggere i valori di ogni punto. "Pendio attorno" è il più ripido entro 20 m; se arriva al "limite pendio" di quel giorno, il passaggio è da valutare. <a href="#come-si-legge">Come si legge</a></p>
+  const legendaProfilo = g => `<p class="aiuto">Scorri sul profilo${conMappa(g) && !g.senza_linea ? ', o tocca la traccia sulla mappa,' : ''} per leggere i valori di ogni punto. Tocca un "?" per sapere cosa vuol dire un valore.</p>
       <p class="aiuto">Salita: circa <b>${ore(minuti(0))}</b> con le pause, cioè ${Math.round(prof.su[0] / minuti(0) * 6) * 10} m all'ora su questa gita.</p>
       <div class="legend"><span>Profilo:</span><span><i style="background:var(--p-ok)"></i>dentro i limiti</span><span><i style="background:var(--p-over)"></i>da valutare</span><span><i style="background:var(--p-strong)"></i>oltre i limiti</span><span><i style="background:var(--p-four)"></i>pericolo 4 o 5</span><span>▼ pendii ripidi sopra la traccia</span><span>fascia in basso: grado di pericolo</span></div>`;
 
@@ -733,12 +744,54 @@ SITO.vai();
   // salita vera cronometrata, 955 m in 3h26 con le pause: la stima dà 3h30. I soli metri all'ora sbaglierebbero le gite con molto piano
   const minuti = i => Math.round(((prof.N - 1 - i) * D.passo_profilo / 1000 + prof.su[i] / 100) / 4 * 12) * 5;
   function punto(g, i){
-    const N = g.pz.length, dist = (N - 1 - i) * D.passo_profilo, k = zona(g, i), gr = +g.pg[i], lim = D.limiti[g.cl[i]];
+    const N = g.pz.length, dist = (N - 1 - i) * D.passo_profilo, k = zona(g, i), gr = +g.cg[i], lim = D.limiti[g.cl[i]];
     const nome = {'0':'Dentro i limiti','1':'Da valutare','2':'Oltre i limiti','4':'Pericolo 4 o 5','-':'Senza bollettino'}[k];
     const testo = k === '4' ? 'non si va' : k === '-' ? 'manca il grado di pericolo' : k === '0' ? (lim ? `pendio fino a ${g.cp[i]}°, da valutare da ${lim}°` : 'qui pericolo 1 e nessun problema del bollettino') : PERCHE[g.cc[i]] ? PERCHE[g.cc[i]](g.cp[i], (g.cs || {})[i]) : '';
     return {k, nome, testo, dist, V:[['Tempo', dist ? '~' + ore(minuti(i)) : '0h00'], ['Distanza', km(dist)], ['Quota', g.pz[i] + ' m'], ['Salita', Math.round(prof.su[i]) + ' m'],
       ['Pendio attorno', `${g.cp[i]}°${g.ce[i] === '-' ? '' : ' ' + LATI[g.ce[i]]}`], ['Limite pendio', k === '-' ? 'n.d.' : gr >= 4 ? 'non si va' : lim ? lim + '°' : 'nessuno'], ['Pericolo', gr || 'n.d.']]};
   }
+  // ---- spiegazione di un valore, riferita al punto del cursore
+  const SPIEGO = {
+    Tempo:(g, i) => `<p>Tempo di salita dalla partenza, <b>pause comprese</b>: un'ora ogni 400 m di salita o 4 km di strada, sommati.</p><p>È una stima. Con neve profonda o traccia da battere ci vuole di più.</p>`,
+    Salita:() => `<p>I metri di salita fatti dalla partenza fino a qui, comprese le risalite dopo una discesa. I saliscendi sotto i 10 m non contano.</p>`,
+    'Pendio attorno':(g, i) => `<p>Qui il terreno arriva a <b>${g.cp[i]}°</b>${g.ce[i] === '-' ? '' : ` ed è rivolto a <b>${LATI[g.ce[i]]}</b>`}. È il punto più ripido entro 20 m dalla traccia: una valanga può partire anche se tu sali a zig-zag su una linea più dolce.</p><p>Si confronta con il "limite pendio".</p>`,
+    'Limite pendio':(g, i) => {
+      const d = +g.cg[i], lim = D.limiti[g.cl[i]], p = g.cp[i], R = D.regola_limiti;
+      if (g.ps[i] === '-') return '<p>In questo punto manca il bollettino, quindi non c\'è un limite.</p>';
+      if (d >= 4) return `<p>Qui il pericolo è <b>${d}</b>: non si va, qualunque sia la pendenza.</p>`;
+      const dentro = R[d].critica === lim;   // con pericolo 3 i due limiti sono uguali
+      const cella = (n, k) => `<td${n === d && (k === 'critica') === dentro ? ' class="qui"' : ''}>${R[n][k] ? R[n][k] + '°' : 'nessuno'}</td>`;
+      const altro = p < (lim || 99) && zona(g, i) !== '0' ? ` Il passaggio è comunque ${zona(g, i) === '2' ? 'oltre i limiti' : 'da valutare'} per un altro motivo: ${punto(g, i).testo}.` : '';
+      return `<p>${lim ? `Qui, con il bollettino di quel giorno, un pendio è "da valutare" da <b>${lim}°</b> in su. Quello attorno arriva a ${p}°: ${p >= lim ? '<b>raggiunge il limite</b>' : '<b>sotto il limite</b>'}.${altro}`
+        : `È la pendenza da cui un pendio è "da valutare". Qui non c'è, perché il pericolo è 1 e il bollettino non segnala problemi a questa quota ed esposizione. <b>Non vuol dire che il pendio è sicuro.</b>${altro}`}</p>
+        <table><thead><tr><th>Pericolo</th><th>Dove il bollettino segnala un problema</th><th>Altrove</th></tr></thead><tbody>${[1, 2, 3].map(n => `<tr><td>${n}</td>${cella(n, 'critica')}${cella(n, 'fuori')}</tr>`).join('')}<tr><td>4 o 5</td><td colspan="2">non si va</td></tr></tbody></table>
+        <p class="muted">Un problema è, per esempio, neve ventata a nord sopra i 2300 m.</p>`;
+    },
+    Pericolo:(g, i) => `<p>Il grado di pericolo valanghe del bollettino a questa quota: ${g.ps[i] === '-' ? 'qui manca' : `<b>${g.cg[i]}</b> su 5`}. Può cambiare lungo la gita, perché spesso il bollettino dà un grado diverso sopra e sotto una certa quota.</p><p>Più è alto, più basso è il limite di pendenza.</p>`
+  };
+  function spiega(v){
+    const e = $('spiega'); if (!e) return;
+    const prima = e.hidden ? null : e.dataset.v;
+    document.querySelectorAll('#valori button').forEach(b => b.setAttribute('aria-expanded', b.dataset.v === v));
+    e.hidden = !v; if (!v) return;
+    e.dataset.v = v; e.setAttribute('aria-label', v);
+    e.innerHTML = `<h3>${v}</h3>${SPIEGO[v](prof.g, prof.i)}<button type="button" class="chiudi-sp" aria-label="Chiudi">×</button>`;
+    if (prima === v) return;
+    // sotto i numeri e la frase, allineata al valore toccato senza uscire dal blocco
+    const c = e.parentElement.getBoundingClientRect(), b = document.querySelector(`#valori button[data-v="${v}"]`).getBoundingClientRect();
+    e.style.top = $('stato').offsetTop + $('stato').firstElementChild.nextElementSibling.offsetHeight + 8 + 'px';
+    e.style.right = 'auto'; e.style.width = Math.min(460, c.width) + 'px';
+    e.style.left = Math.max(0, Math.min(c.width - e.offsetWidth, b.left - c.left - 16)) + 'px';
+    const sotto = e.getBoundingClientRect().bottom - innerHeight + 12;   // se esce dallo schermo la pagina scende quanto basta
+    if (sotto > 0) scrollBy({top:sotto, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  }
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest('#valori button'), s = $('spiega');
+    if (b) spiega(b.getAttribute('aria-expanded') === 'true' ? null : b.dataset.v);
+    else if (s && !s.hidden && (ev.target.closest('.chiudi-sp') || !ev.target.closest('#spiega, #mappa-gita'))) spiega(null);
+  });
+  addEventListener('keydown', ev => { const s = $('spiega'); if (ev.key === 'Escape' && s && !s.hidden) { const b = document.querySelector(`#valori button[data-v="${s.dataset.v}"]`); spiega(null); b.focus(); } });
+
   let segno = null;   // il punto sulla mappa
   function cursore(i, muovi){
     if (!prof || !$('cursore')) return;
@@ -747,7 +800,9 @@ SITO.vai();
       prof.i = i;
       const p = punto(g, i), c = $('cursore'), l = c.firstElementChild, o = c.lastElementChild;
       l.setAttribute('x1', X(i)); l.setAttribute('x2', X(i)); o.setAttribute('cx', X(i)); o.setAttribute('cy', Y(g.pz[i])); o.style.fill = TONO[p.k];
-      $('valori').innerHTML = p.V.map((v, j) => `<div${j > 3 ? ' class="v"' : ''}><dt>${v[0]}</dt><dd>${v[1]}</dd></div>`).join('');
+      if (!$('valori').children.length) $('valori').innerHTML = p.V.map((v, j) => `<div${j > 3 ? ' class="v"' : ''}><dt>${SPIEGO[v[0]] ? `<button type="button" data-v="${v[0]}" aria-haspopup="dialog" aria-expanded="false" title="Cosa vuol dire">${v[0]}</button>` : v[0]}</dt><dd></dd></div>`).join('');
+      $('valori').querySelectorAll('dd').forEach((e, j) => { e.textContent = p.V[j][1]; });
+      if (!$('spiega').hidden) spiega($('spiega').dataset.v);
       $('stato').innerHTML = `<i style="background:${TONO[p.k]}"></i><span><b>${p.nome}</b>${p.testo ? ': ' + p.testo : ''}</span>`;
       $('corsa').setAttribute('aria-valuenow', p.dist);
       $('corsa').setAttribute('aria-valuetext', p.V.map(v => v[0] + ' ' + v[1]).join(', ') + '. ' + p.nome + (p.testo ? ': ' + p.testo : ''));
@@ -1349,7 +1404,7 @@ SITO.vai();
   $('velo').addEventListener('click', () => filtriMappa(false));
   largo.addEventListener('change', () => { if (vista === 'elenco') filtriMappa(false, false); });
   $('chiudi-filtri').addEventListener('click', () => filtriMappa(false));
-  addEventListener('keydown', e => { if (e.key !== 'Escape') return; if ($('v-gite').classList.contains('filtri')) filtriMappa(false); else chiudiScelta(); });
+  addEventListener('keydown', e => { if (e.key !== 'Escape' || SITO.vista !== 'gite') return; if ($('v-gite').classList.contains('filtri')) filtriMappa(false); else chiudiScelta(); });
   $('mappa').addEventListener('pointerdown', () => { if ($('v-gite').classList.contains('filtri')) filtriMappa(false); });
   largo.addEventListener('change', apri); apri();
   const cambiaVoto = e => { const b = e.target.closest('button[data-c]'); if (!b) return; const c = b.dataset.c, dove = e.currentTarget;
