@@ -258,14 +258,15 @@ summary:hover,summary::marker{color:var(--accent)}
 .profilo{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .corsa{touch-action:pan-y;cursor:ew-resize;border-radius:6px;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .corsa:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.valori{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 12px;margin:0}
+.valori{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px 0;margin:0}
+.valori div{grid-column:span 3}.valori .v{grid-column:span 4}   /* sopra dove sei, sotto cosa conta per il voto */
 .valori dt{font-size:.8rem;line-height:1.3;color:var(--muted)}
 .valori dd{margin:0;font-weight:600;font-size:1.02rem;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
 .stato{display:flex;gap:8px;align-items:baseline;font-size:.92rem;line-height:1.35;min-height:2.7em}
 .stato i{flex:none;width:10px;height:10px;border-radius:50%}
 .stato b{font-weight:600}
 .cursore{border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #161616,0 1px 5px rgba(0,0,0,.5)}
-@media (min-width:700px){.valori{grid-template-columns:repeat(8,auto);justify-content:space-between}.stato{min-height:1.35em}}
+@media (min-width:700px){.valori{grid-template-columns:repeat(7,auto);justify-content:space-between}.valori div,.valori .v{grid-column:auto}.stato{min-height:1.35em}}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.85rem;color:var(--muted)}
 .legend span{display:inline-flex;gap:6px;align-items:center}
 .legend i{display:inline-block;width:18px;height:4px;border-radius:2px}
@@ -410,8 +411,8 @@ td.num{white-space:nowrap}
         <li><b>Numeri su fondo colorato:</b> il grado di pericolo del bollettino sulla gita; due numeri se cambia con la quota o la zona.</li>
         <li><b>Da spingere:</b> i chilometri di discesa quasi in piano, sotto 5°, o in risalita. È una noia in tavola, non un pericolo. Pesano poco nell'ordine; con il filtro "Piatti in discesa" si tolgono le gite che ne hanno troppi.</li>
         <li><b>Traversi:</b> tratti di almeno 80 m quasi in piano su un pendio di lato di 20° o più. Medi da 200 m in tutto, lunghi oltre 600 m in tutto o con un tratto di almeno 300 m.</li>
-        <li><b>Profilo:</b> nella scheda di ogni gita, dalla partenza alla cima, con i tratti da valutare e quelli oltre i limiti colorati. Scorrendo si leggono i valori di ogni punto. "Pendio" è la pendenza più ripida del terreno entro 20 m, quella usata per il voto, con la sua esposizione; "limite" è la pendenza da cui, lì e quel giorno, un passaggio è da valutare; "traccia" è quanto sale la linea.</li>
-        <li><b>Tempo sul profilo:</b> stima di sola salita, senza pause, con la formula di Munter: un'ora ogni 4 unità, dove un'unità è 1 km oppure 100 m di salita. Con neve profonda o traccia da battere ci vuole di più.</li>
+        <li><b>Profilo:</b> nella scheda di ogni gita, dalla partenza alla cima, con i tratti da valutare e quelli oltre i limiti colorati. Scorrendo si leggono i valori di ogni punto. "Pendio attorno" è la pendenza più ripida del terreno entro 20 m, non della traccia, con la sua esposizione. "Limite pendio" è la pendenza da cui, in quel punto e quel giorno, il passaggio è da valutare: dipende da pericolo, quota ed esposizione. "Nessuno" vuol dire pericolo 1 e nessun problema del bollettino a quella quota ed esposizione, non che il pendio è sicuro.</li>
+        <li><b>Tempo sul profilo:</b> salita con le pause: un'ora ogni 4 km in piano o 400 m di dislivello, sommati. Di solito fa 240-300 m all'ora, meno se la gita ha molto piano. Il ritmo torna con una nostra salita di 955 m, durata 3h26 con le pause; con neve profonda o traccia da battere ci vuole di più.</li>
       </ul></div>
     <div class="card"><h3>Cosa non vede</h3>
       <ul>
@@ -593,20 +594,22 @@ SITO.vai();
       <text x="${pl}" y="${H-3}" font-size="12" fill="var(--muted)">partenza</text><text x="${W-pr}" y="${H-3}" text-anchor="end" font-size="12" fill="var(--muted)">${g.sotto_cima ? 'meta' : 'cima'} · ${km(len)}</text>
       <g id="cursore"><line y1="2" y2="${H - pb + 11}" stroke="var(--ink)" stroke-width="1.5"/><circle r="6.5" stroke="#fff" stroke-width="2.5"/></g></svg></div></div>`;
   }
-  const legendaProfilo = g => `<p class="aiuto">Scorri sul profilo${conMappa(g) && !g.senza_linea ? ', o tocca la traccia sulla mappa,' : ''} per leggere i valori di ogni punto. Il tempo è una stima di sola salita, senza pause. "Pendio" è il terreno entro 20 m, quello del voto; "traccia" è quanto sale la linea. <a href="#come-si-legge">Come si legge</a></p>
+  const legendaProfilo = g => `<p class="aiuto">Scorri sul profilo${conMappa(g) && !g.senza_linea ? ', o tocca la traccia sulla mappa,' : ''} per leggere i valori di ogni punto. "Pendio attorno" è il più ripido entro 20 m; se arriva al "limite pendio" di quel giorno, il passaggio è da valutare. <a href="#come-si-legge">Come si legge</a></p>
+      <p class="aiuto">Salita: circa <b>${ore(minuti(0))}</b> con le pause, cioè ${Math.round(prof.su[0] / minuti(0) * 6) * 10} m all'ora su questa gita.</p>
       <div class="legend"><span>Profilo:</span><span><i style="background:var(--p-ok)"></i>dentro i limiti</span><span><i style="background:var(--p-over)"></i>da valutare</span><span><i style="background:var(--p-strong)"></i>oltre i limiti</span><span><i style="background:var(--p-four)"></i>pericolo 4 o 5</span><span>▼ pendii ripidi sopra la traccia</span><span>fascia in basso: grado di pericolo</span></div>`;
 
   // cosa c'è nel punto i: i numeri sono quelli usati per il voto, del punto messo peggio in 40 m
   const PERCHE = {1:p => `${p}° sulla traccia`, 2:(p, q) => `pendii fino a ${q}° sopra la traccia`, 4:(p, q) => `pendii fino a ${q}° accanto alla traccia`,
     3:(p, q) => `${p}° sulla traccia e pendii fino a ${q}° sopra`, 5:(p, q) => `${p}° sulla traccia e fino a ${q}° accanto`, 6:(p, q) => `pendii fino a ${q}° sopra e accanto alla traccia`, 7:(p, q) => `${p}° sulla traccia, fino a ${q}° sopra e accanto`};
+  // tempo di salita con le pause: un'ora ogni 4 km in piano o 400 m di salita, sommati (formula di Munter). Il ritmo torna con una
+  // salita vera cronometrata, 955 m in 3h26 con le pause: la stima dà 3h30. I soli metri all'ora sbaglierebbero le gite con molto piano
+  const minuti = i => Math.round(((prof.N - 1 - i) * D.passo_profilo / 1000 + prof.su[i] / 100) / 4 * 12) * 5;
   function punto(g, i){
     const N = g.pz.length, dist = (N - 1 - i) * D.passo_profilo, k = zona(g, i), gr = +g.pg[i], lim = D.limiti[g.cl[i]];
-    const min = Math.round((dist / 1000 + prof.su[i] / 100) / 4 * 12) * 5;   // formula di Munter: 4 unità all'ora, una ogni km e ogni 100 m di salita
-    const a = Math.max(0, i - 1), b = Math.min(N - 1, i + 1), sale = Math.round(Math.atan2(g.pz[a] - g.pz[b], (b - a) * D.passo_profilo) * 180 / Math.PI);
     const nome = {'0':'Dentro i limiti','1':'Da valutare','2':'Oltre i limiti','4':'Pericolo 4 o 5','-':'Senza bollettino'}[k];
-    const testo = k === '4' ? 'non si va' : k === '-' ? 'manca il grado di pericolo' : k === '0' ? '' : PERCHE[g.cc[i]] ? PERCHE[g.cc[i]](g.cp[i], (g.cs || {})[i]) : '';
-    return {k, nome, testo, dist, V:[['Tempo', dist ? '~' + ore(min) : '0h00'], ['Distanza', km(dist)], ['Quota', g.pz[i] + ' m'], ['Salita', Math.round(prof.su[i]) + ' m'],
-      ['Pendio', `${g.cp[i]}°${g.ce[i] === '-' ? '' : ' ' + LATI[g.ce[i]]}`], ['Limite', k === '-' ? 'n.d.' : gr >= 4 ? 'non si va' : lim ? lim + '°' : 'nessuno'], ['Pericolo', gr || 'n.d.'], ['Traccia', (sale < 0 ? '−' : '') + Math.abs(sale) + '°']]};
+    const testo = k === '4' ? 'non si va' : k === '-' ? 'manca il grado di pericolo' : k === '0' ? (lim ? `pendio fino a ${g.cp[i]}°, da valutare da ${lim}°` : 'qui pericolo 1 e nessun problema del bollettino') : PERCHE[g.cc[i]] ? PERCHE[g.cc[i]](g.cp[i], (g.cs || {})[i]) : '';
+    return {k, nome, testo, dist, V:[['Tempo', dist ? '~' + ore(minuti(i)) : '0h00'], ['Distanza', km(dist)], ['Quota', g.pz[i] + ' m'], ['Salita', Math.round(prof.su[i]) + ' m'],
+      ['Pendio attorno', `${g.cp[i]}°${g.ce[i] === '-' ? '' : ' ' + LATI[g.ce[i]]}`], ['Limite pendio', k === '-' ? 'n.d.' : gr >= 4 ? 'non si va' : lim ? lim + '°' : 'nessuno'], ['Pericolo', gr || 'n.d.']]};
   }
   let segno = null;   // il punto sulla mappa
   function cursore(i, muovi){
@@ -616,7 +619,7 @@ SITO.vai();
       prof.i = i;
       const p = punto(g, i), c = $('cursore'), l = c.firstElementChild, o = c.lastElementChild;
       l.setAttribute('x1', X(i)); l.setAttribute('x2', X(i)); o.setAttribute('cx', X(i)); o.setAttribute('cy', Y(g.pz[i])); o.style.fill = TONO[p.k];
-      $('valori').innerHTML = p.V.map(v => `<div><dt>${v[0]}</dt><dd>${v[1]}</dd></div>`).join('');
+      $('valori').innerHTML = p.V.map((v, j) => `<div${j > 3 ? ' class="v"' : ''}><dt>${v[0]}</dt><dd>${v[1]}</dd></div>`).join('');
       $('stato').innerHTML = `<i style="background:${TONO[p.k]}"></i><span><b>${p.nome}</b>${p.testo ? ': ' + p.testo : ''}</span>`;
       $('corsa').setAttribute('aria-valuenow', p.dist);
       $('corsa').setAttribute('aria-valuetext', p.V.map(v => v[0] + ' ' + v[1]).join(', ') + '. ' + p.nome + (p.testo ? ': ' + p.testo : ''));
