@@ -157,7 +157,12 @@ def main():
     if not scelte:
         M["rilievo"] = panoramica(ZONA, Z_ZONA, "rilievo.webp", 1.6, 150, 70)
         M["fondo"] = panoramica(FONDO, Z_FONDO, "fondo.webp", 3.2, 12, 0)
-    for t in json.loads((RADICE / "dati" / "tratti.json").read_text(encoding="utf-8")):
+    tratti = json.loads((RADICE / "dati" / "tratti.json").read_text(encoding="utf-8"))
+    if (RADICE / "dati" / "gulliver").is_dir():   # gite con traccia Gulliver, in una cartella a parte
+        tratti += json.loads((RADICE / "dati" / "gulliver" / "tratti.json").read_text(encoding="utf-8"))
+    for t in tratti:
+        if "pts" not in t:   # traccia non pubblicata: l'immagine con la fascia misurata la rivelerebbe
+            continue
         if not scelte or t["gid"] in scelte:
             M[t["gid"]] = gita(t, dtm)
     indice.write_text(json.dumps(M, separators=(",", ":")), encoding="utf-8")
