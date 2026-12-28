@@ -1,5 +1,6 @@
 gid,voto,pericolo_min,pericolo_max,neve,voto_itinerario
 aiguille-lesache-o-des-sasses-da-saint-rhemy,rosso,1,2,stimata,rosso
+bec-di-nana-o-falconetta-da-cheneil,verde,1,1,stimata,verde
 buelenhorn-da-monstein-per-la-inneralp-47420,rosso,2,3,stimata,rosso
 chaiserstuel-traversata-da-bannalp-per-la-isenthal-con-rient-52308,giallo,1,2,improbabile,giallo
 chlin-hureli-cresta-ne-252805,rosso,2,3,stimata,rosso
@@ -14,13 +15,18 @@ cima-vallocci-dalla-val-lunga-46691,rosso,1,3,confermata,rosso
 col-champillon-da-chatellair-per-la-comba-di-champillon,giallo,1,2,improbabile,giallo
 col-des-fontaines-o-di-croux-da-cheneil,verde,1,1,stimata,verde
 col-du-bastillon-combe-de-drone-48750,giallo,1,2,confermata,giallo
+col-du-fourchon-da-saint-rhemy,rosso,1,2,confermata,rosso
 col-n-de-menouve-versant-n-708755,giallo,1,2,confermata,giallo
 col-s-de-menouve-versant-nw-46115,giallo,1,2,confermata,giallo
 col-serena-versante-ne-da-mottes-crevacol-45853,verde,1,1,stimata,verde
 col-w-de-barasson-versante-ne-45695,giallo,1,2,confermata,giallo
+colle-del-gran-san-bernardo-da-saint-rhemy,giallo,1,2,stimata,giallo
 colle-del-gran-san-bernardo-versant-n-par-la-route-du-col-de-45136,giallo,1,2,confermata,rosso
+colma-di-mombarone-da-san-giacomo,verde,1,1,senza dati,verde
 corno-gries-dalla-val-corno-per-la-cresta-ne-51590,rosso,1,2,senza dati,rosso
 corona-troggi-dall-alpe-devero-per-il-versante-nw-51045,verde,1,2,senza dati,verde
+costa-tardiva-da-gorrey,verde,1,1,stimata,verde
+costiera-dell-uja-da-chiapili-di-sopra,rosso,1,2,senza dati,rosso
 cote-de-sereina-pointe-n-2785-m-1100126,verde,1,2,stimata,verde
 dents-du-grand-le-par-la-combe-de-drone-45315,giallo,1,2,stimata,giallo
 einshorn-wannagrat-da-nufenen-121133,rosso,2,3,stimata,rosso
@@ -38,7 +44,10 @@ guggilihorn-dal-zwischbergental-48596,giallo,1,2,improbabile,giallo
 hohture-versante-nw-per-wase-116957,giallo,1,2,stimata,giallo
 horlini-per-il-versante-sud-da-guttet-110095,giallo,1,2,stimata,giallo
 la-brechette-da-mase-mayen-des-pras-per-larpette-45591,giallo,1,2,improbabile,giallo
+la-cialma-o-punta-cia-da-carello,verde,1,1,senza dati,verde
 la-dotse-via-normale-45821,giallo,1,2,confermata,giallo
+la-torretta-da-san-giacomo,verde,1,1,senza dati,verde
+la-torretta-da-trovinasse,verde,1,1,senza dati,verde
 le-chantonnet-via-the-crette-de-la-perche-46555,giallo,1,2,confermata,rosso
 maderhorn-da-egge-per-la-bodmertalli-111346,rosso,1,2,stimata,rosso
 maderhorn-dall-ospizio-del-sempione-46498,giallo,1,2,stimata,rosso
@@ -55,12 +64,14 @@ mont-fourchon-dall-ospizio-del-gran-san-bernardo-45297,giallo,1,2,confermata,ros
 mont-gele-versante-e-per-crete-seche-56759,giallo,1,2,improbabile,rosso
 mont-gele-versante-sw-per-il-glacier-du-mont-gele-e-il-bivac-53698,giallo,1,2,stimata,giallo
 mont-paglietta-da-prailles-51088,verde,1,2,improbabile,verde
+mont-rodzo-da-saint-rhemy,rosso,1,2,stimata,rosso
 monte-barbarossa-da-teveno-per-il-versante-e-46304,verde,1,1,senza dati,verde
 monte-cazzola-dall-alpe-devero-48339,verde,1,2,senza dati,verde
 monte-colombana-per-le-baite-bugione-47637,rosso,1,3,stimata,rosso
 monte-croce-o-brun-da-saint-jacques,verde,1,1,stimata,verde
 monte-del-sangiatto-da-devero-329264,giallo,1,2,senza dati,giallo
 monte-di-salmurano-munt-de-sura-per-la-casera-pescegallo-lag-113045,rosso,1,3,confermata,rosso
+monte-facciabella-quota-2619-m-da-mandriou,verde,1,1,stimata,verde
 monte-lago-per-l-alpe-piazza-47639,rosso,1,3,stimata,rosso
 monte-pagano-da-monno-per-le-baite-di-cantia-e-marina-206596,rosso,1,3,senza dati,rosso
 monte-pedena-dalla-casera-monte-lago-47761,rosso,1,3,stimata,rosso
@@ -111,10 +122,17 @@ punta-di-elgio-da-riale-val-formazza-45868,giallo,1,2,senza dati,giallo
 punta-di-larescia-da-pianezza-46281,verde,1,1,senza dati,verde
 punta-di-valrossa-per-la-valrossa-da-riale-49287,giallo,1,2,senza dati,giallo
 punta-falinere-da-cheneil-per-la-cresta-ovest,verde,1,1,stimata,verde
+punta-fontana-fredda-da-cheneil,verde,1,1,stimata,verde
 punta-palasina-punta-da-estoul-53106,verde,1,1,senza dati,verde
+punta-palettaz-sud-da-thumel-per-il-rifugio-benevolo,verde,1,1,senza dati,verde
 punta-pesciola-dalla-valle-d-arigna-48643,rosso,1,3,senza dati,rosso
+punta-sud-quinzeina-o-quinseina-da-frassinetto,verde,1,1,senza dati,verde
+punta-sud-quinzeina-o-quinseina-da-santa-elisabetta,verde,1,1,senza dati,verde
 punta-valnera-da-estoul-53254,giallo,1,1,senza dati,giallo
 quota-2787-piz-albana-da-silvaplana-per-l-alpe-secha-197460,rosso,2,3,stimata,rosso
+rifugio-jervis-guglielmo-da-chiapili-di-sotto,verde,1,2,senza dati,verde
+rocca-bianca-da-chiapili-di-sopra,rosso,1,2,senza dati,rosso
+rocca-ciarva-da-balme-e-il-colle-battaglia,giallo,1,2,senza dati,giallo
 roisetta-mont-punta-sud-da-cheneil,verde,1,1,stimata,verde
 schafberg-uri-da-realp-323867,giallo,1,2,stimata,giallo
 schilthorn-versante-nw-da-engiloch-47899,rosso,1,2,stimata,rosso
