@@ -3,6 +3,7 @@
 Uso: python3 strumenti/linee.py CARTELLA dolci [gid ...]     scrive dati/tratti_dolce.json (tutte le gite, o solo quelle indicate)
      python3 strumenti/linee.py CARTELLA gpx FILE.gpx GID    la salita del GPX diventa la linea della gita in dati/tratti.json
      python3 strumenti/linee.py CARTELLA verifica [gid ...]  rimisura le linee di dati/tratti.json e conta le differenze
+     python3 strumenti/linee.py CARTELLA cresta              riscrive solo il campo "cresta" delle linee già misurate
      python3 strumenti/linee.py CARTELLA importa FILE.zip    riempie la cartella da una vecchia cache per gita (<gid>.npz, <gid>_bosco.npz)
 
 CARTELLA tiene il terreno già scaricato, in riquadri di 1 km: rilanciando si scarica solo quello che manca.
@@ -19,6 +20,8 @@ Per ogni punto della linea, uno ogni 20 m dalla cima al fondo, i campi sono quel
         pendenza massima, celle nel bosco. Un pendio conta se la linea di massima pendenza arriva entro 30 m dalla linea in
         meno di 350 m, con un angolo di almeno 22°
   lato  pendii accanto, entro 70 m, per esposizione: terza cella più ripida (se di almeno 35°) e quota mediana delle celle da 30°
+  cresta  una cifra per punto: 1 se la linea sta sul filo, cioè il terreno scende da tutte e due le parti (fino a 60 m di lato
+        mai più di 2 m sopra la linea, e almeno 5 m sotto tra 30 e 50 m)
   reg   microregione del bollettino
 
 La linea meno ripida ("dolce") è il cammino di costo minimo dalla cima al fondo dentro un corridoio di 100 m attorno
@@ -55,7 +58,7 @@ PROFILO = "https://api3.geo.admin.ch/rest/services/profile.json"
 WORLDCOVER = "/vsicurl/https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_{}_Map.tif"
 UA = {"User-Agent": "split-decision", "Content-Type": "application/x-www-form-urlencoded"}
 # "pts" manca nelle gite la cui traccia non si può pubblicare: al suo posto "capi", cima e partenza come luoghi
-CAMPI = ["gid", "n", "pts", "capi", "z", "s", "sv", "a", "b", "up", "reg", "lato"]
+CAMPI = ["gid", "n", "pts", "capi", "z", "s", "sv", "a", "b", "up", "reg", "lato", "cresta"]
 
 
 # --- coordinate: formule approssimate di swisstopo, le stesse con cui sono scritti i punti di tratti.json ---
@@ -300,6 +303,20 @@ def attorno(pd, k, raggio, forma, E0, N0):
                 yield j, i, d
 
 
+def cresta(pd, zd, z, E0, N0):
+    """una cifra per punto: 1 se il terreno scende da tutte e due le parti della linea (vedi in alto)."""
+    n, out = len(pd), []
+    for k in range(n):
+        (e0, n0), (e1, n1) = pd[max(0, k - 3)], pd[min(n - 1, k + 3)]; d = math.hypot(e1 - e0, n1 - n0)
+        if not d:
+            out.append("0")
+            continue
+        ux, uy = (n0 - n1) / d, (e1 - e0) / d
+        lati = [[bilineare(z, E0, N0, pd[k][0] + v * m * ux, pd[k][1] + v * m * uy) - zd[k] for m in (20, 30, 40, 50, 60)] for v in (1, -1)]
+        out.append("1" if all(max(q) <= 2 and min(q[1:4]) <= -5 for q in lati) else "0")   # con un NaN i confronti sono falsi
+    return "".join(out)
+
+
 def misura(pd, zd, z, E0, N0, bosco):
     """pd: punti LV95 dalla cima al fondo, uno ogni 20 m; zd: le loro quote. Ritorna i campi di tratti.json, senza gid."""
     s, a = horn(z); dist, vicino = distanze(pd, z.shape, E0, N0, FASCIA); arriva, lungo = scarichi(z, dist, vicino); n = len(pd)
@@ -339,7 +356,7 @@ def misura(pd, zd, z, E0, N0, bosco):
     return {"n": n, "pts": pts, "z": [round(v) for v in zd], "s": [None if math.isnan(v) else round(v) for v in S], "sv": [round(v) for v in sv],
             "a": [None if v is None or math.isnan(v) else settore(v) for v in av], "b": B,
             "up": [[[sc, u[0], int(u[1]), int(u[2]), round(u[3]), round(u[4]), round(u[5]), int(u[6])] for sc, u in sorted(d.items())] for d in up],
-            "reg": reg, "lato": lato}
+            "reg": reg, "lato": lato, "cresta": cresta(pd, zd, z, E0, N0)}
 
 
 # --- linee ---
@@ -441,11 +458,20 @@ def linea_di(t):
 
 
 def main():
-    if len(sys.argv) < 3 or sys.argv[2] not in ("dolci", "gpx", "verifica", "importa"):
+    if len(sys.argv) < 3 or sys.argv[2] not in ("dolci", "gpx", "verifica", "cresta", "importa"):
         raise SystemExit(__doc__)
     terreno, cosa, resto = Terreno(sys.argv[1]), sys.argv[2], sys.argv[3:]
     if cosa == "importa":
         return importa(terreno, resto[0])
+    if cosa == "cresta":
+        for nome in ("tratti.json", "gulliver/tratti.json"):
+            righe = leggi_tratti(nome)
+            for t in righe:
+                if "pts" in t:
+                    pd, zd = linea_di(t); t["cresta"] = cresta(pd, zd, *griglia(terreno, pd)[:3])
+            if righe:
+                scrivi_tratti(nome, righe)
+        return
     tratti = leggi_tratti("tratti.json")
     if cosa == "gpx":
         file, gid = resto
@@ -474,6 +500,7 @@ def main():
             print(t["gid"], "nessun cammino nel corridoio"); dolci.pop(t["gid"], None)
             continue
         dolci[t["gid"]] = {"gid": t["gid"], **misura(*r, *griglia(terreno, r[0]))}
+        del dolci[t["gid"]]["cresta"]   # la regola della cresta vale solo per l'itinerario: due sconti insieme sarebbero troppi
         print(t["gid"], dolci[t["gid"]]["n"], "punti")
     scrivi_tratti("tratti_dolce.json", [dolci[t["gid"]] for t in tratti if t["gid"] in dolci])
 

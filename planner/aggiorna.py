@@ -105,6 +105,8 @@ def pagina(V, relazioni_c2c):
         "La pendenza è quella del terreno entro 20 m dalla traccia (almeno 300 m² a quella pendenza), senza contare i fianchi sotto una cresta.",
         "Un pendio sopra la traccia conta se la linea di massima pendenza arriva entro 30 m dalla traccia in meno di 350 m, con un angolo di almeno 22°. Quelli nel bosco valgono come nota.",
     ]
+    if V["regole"]["cresta"]:
+        regola.append(f"Sul filo di una cresta, dove il terreno scende da tutte e due le parti, i fianchi di {O['3']}° o più che restano sotto la traccia sono da valutare, non oltre i limiti. Se il bollettino segnala neve ventata o cornici su quel fianco, contano per intero.")
     avvisi = list(V["avvisi"])
     if V["bollettini_mancanti"]:
         avvisi.insert(0, "Bollettino non disponibile per: " + ", ".join(V["bollettini_mancanti"]) + ". Le gite di quelle zone restano senza voto.")

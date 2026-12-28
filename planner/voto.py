@@ -30,6 +30,10 @@ Colore della gita:
   Fuori dalla zona critica vale un grado in meno; la quota si sconta una volta sola, perché il grado cambia già con lei.
 Una gita rossa ha anche un grado di superamento (1-3), che non cambia il colore: dice quanta traccia è oltre i limiti, non
 quanto è probabile una valanga. 1 fino a 200 m, 2 oltre, 3 oltre 800 m o un quarto della traccia; 3 sempre con pericolo 4.
+Regola della cresta (REGOLE["cresta"], spenta se False). Quando la linea sta sul filo, cioè il terreno scende da tutte e due
+le parti (campo "cresta" dei tratti), un fianco ripido accanto e più basso della linea non è "oltre" ma "da valutare": la gita
+resta almeno gialla. Il fianco conta per intero se il bollettino dà neve ventata o cornici a quella quota ed esposizione, e
+sempre fuori dal filo, dove la linea taglia un pendio. Non vale per la linea meno ripida: sarebbero due sconti insieme.
 Per ogni gita si dice anche dove comincia il problema salendo: "dentro i limiti" fin dove non c'è niente da valutare,
 poi "da valutare", poi "oltre".
 I pendii ripidi sopra la traccia coperti da bosco (ESA WorldCover) non fanno scattare il rosso: contano come nota.
@@ -56,6 +60,7 @@ REGOLE = {
     "giallo": {"p3_oltre_m": 20, "p3_sopra_critica_m": 60, "sopra_attenzione_m": 150,
                "p12_oltre_critica_m": 40, "p12_oltre_fuori_m": 100, "p12_forte_m": 20},
     "celle_min_sopra": 3,
+    "cresta": False,   # fianchi sotto il filo al massimo gialli: allenta il voto, si accende solo se lo si sceglie
     "superamento": {"medio_m": 200, "alto_m": 800, "alto_pct": 25},
 }
 PASSO = 20
@@ -88,9 +93,21 @@ def grado_locale(b, z, sett):
     return max(1, d - 1)
 
 
-def oltre_metodo(t, k, b, R):
-    """pendii oltre i limiti del metodo di riduzione al punto k: [(dove, pendenza, settore, quota)]."""
+def sotto_cresta(t, k, b, sc, zz, R):
+    """vero se il fianco (settore sc, quota zz) sta sotto il filo di cresta su cui passa la linea, senza neve ventata né cornici."""
+    if not R["cresta"] or zz >= t["z"][k] or t.get("cresta", "")[k:k + 1] != "1":
+        return False
+    return not any(p["tipo"] in ("wind_slab", "cornices") and (not p["asp"] or sc in p["asp"])
+                   and (p["lo"] is None or zz >= p["lo"]) and (p["hi"] is None or zz < p["hi"]) for p in b.problemi)
+
+
+def oltre_metodo(t, k, b, R, cresta=False):
+    """pendii oltre i limiti del metodo di riduzione al punto k: [(dove, pendenza, settore, quota)].
+    Con cresta=True solo i fianchi lasciati fuori dalla regola della cresta, che valgono "da valutare"."""
     z, sett, L, out = t["z"][k], t["a"][k], R["oltre"], []
+    if cresta:
+        return [("accanto", sl, sc, zz) for sc, sl, zz in t["lato"][k] if b.grado(z) < 4 and b.grado(zz) < 4
+                and grado_locale(b, zz, sc) == 3 and sl >= L["3"] and sotto_cresta(t, k, b, sc, zz, R)]
     if b.grado(z) >= 4:
         return [("traccia", t["sv"][k], sett, z)]
     lim = L.get(str(grado_locale(b, z, sett)))
@@ -102,7 +119,7 @@ def oltre_metodo(t, k, b, R):
         if b.grado(zmax) >= 4 or (grado_locale(b, zmax, sc) == 3 and n35 >= R["celle_min_sopra"]):
             out.append(("sopra", smax, sc, zmax))
     for sc, sl, zz in t["lato"][k]:
-        if b.grado(zz) < 4 and grado_locale(b, zz, sc) == 3 and sl >= L["3"]:
+        if b.grado(zz) < 4 and grado_locale(b, zz, sc) == 3 and sl >= L["3"] and not sotto_cresta(t, k, b, sc, zz, R):
             out.append(("accanto", sl, sc, zz))
     return out
 
@@ -117,7 +134,7 @@ def fin_dove(t, zone, livello):
     return None
 
 
-def dove(t, reg, boll, zone, oltre, over, up):
+def dove(t, reg, boll, zone, oltre, over, up, creste):
     """dove comincia il problema salendo dalla partenza, in dati e in una frase."""
     z, n, fondo = t["z"], t["n"], t["z"][-1]
     tappe = {}
@@ -133,7 +150,7 @@ def dove(t, reg, boll, zone, oltre, over, up):
         for j in range(a, k + 1):
             if zone[j] < liv:
                 continue
-            ent += oltre[j]
+            ent += oltre[j] + (creste[j] if liv == 1 else [])
             if liv == 1 and over[j]:
                 ent.append(("traccia", t["sv"][j], t["a"][j], z[j]))
             if liv == 1 and up[j]:
@@ -228,7 +245,8 @@ def valuta(t, reg, boll, R=REGOLE):
     dmax, dmin = (max(noti), min(noti)) if noti else (None, None)
 
     oltre = [oltre_metodo(t, k, boll[reg[k]], R) if reg[k] in boll else [] for k in range(n)]
-    zone = [2 if oltre[k] else 1 if over[k] or up_core[k] or up_att[k] else 0 for k in range(n)]
+    creste = [oltre_metodo(t, k, boll[reg[k]], R, cresta=True) if reg[k] in boll else [] for k in range(n)]
+    zone = [2 if oltre[k] else 1 if creste[k] or over[k] or up_core[k] or up_att[k] else 0 for k in range(n)]
     O12 = m([bool(oltre[k]) and D[k] in (1, 2) for k in range(n)]); O3 = m([bool(oltre[k]) and D[k] == 3 for k in range(n)])
 
     # tratti critici (per il motivo e per la scheda)
@@ -260,7 +278,7 @@ def valuta(t, reg, boll, R=REGOLE):
         colore = "senza bollettino"
     elif (V3 > R["giallo"]["p3_oltre_m"] or Uc > R["giallo"]["p3_sopra_critica_m"] or Ua > R["giallo"]["sopra_attenzione_m"]
           or Vc12 > R["giallo"]["p12_oltre_critica_m"] or Vf12 > R["giallo"]["p12_oltre_fuori_m"] or Vs12 > R["giallo"]["p12_forte_m"]
-          or O12 or O3):
+          or O12 or O3 or any(creste)):
         colore = "giallo"
     else:
         colore = "verde"
@@ -296,6 +314,8 @@ def valuta(t, reg, boll, R=REGOLE):
         frasi.append("La traccia resta sotto il limite di pendenza" if O12 or O3 else "Nessun tratto oltre il limite di pendenza")
     if O3 and not quattro:
         frasi.append(f"{O3} m di traccia con pendii di almeno {R['oltre']['3']}° sulla traccia, accanto o sopra, con pericolo 3: oltre i limiti del metodo di riduzione")
+    if any(creste) and not quattro:
+        frasi.append(f"{m([bool(c) for c in creste])} m sul filo di cresta con fianchi di almeno {R['oltre']['3']}° più in basso: da valutare")
     if Uc:
         frasi.append(f"{Uc} m di traccia sotto pendii ripidi nella zona critica")
     if Ua:
@@ -308,7 +328,7 @@ def valuta(t, reg, boll, R=REGOLE):
         "colore": colore, "motivo": ". ".join(frasi) + ".", "grado_max": dmax, "grado_min": dmin,
         "oltre_m": Vt, "oltre_critica_m": Vc, "oltre_fuori_m": Vf, "forte_m": Vs, "sopra_critica_m": Uc, "sopra_attenzione_m": Ua, "sopra_bosco_m": Ub,
         "tratti_critici": segm, "pendii_sopra": sopra,
-        "dove": dove(t, reg, boll, zone, oltre, over, [x or y for x, y in zip(up_core, up_att)]) if len(noti) == n else None,
+        "dove": dove(t, reg, boll, zone, oltre, over, [x or y for x, y in zip(up_core, up_att)], creste) if len(noti) == n else None,
         # per il profilo: quota e stato di ogni punto (0 ok, 1 oltre il limite, 2 oltre di 5°, 4 pericolo 4, - senza bollettino)
         "prof_z": t["z"],
         "prof_stato": "".join("-" if D[k] is None else "4" if D[k] >= 4 else "2" if strong[k] else "1" if over[k] else "0" for k in range(n)),
@@ -317,7 +337,7 @@ def valuta(t, reg, boll, R=REGOLE):
         "prof_grado": "".join(str(d or 0) for d in D),
         # per il cursore sul profilo: pendenza entro 20 m, esposizione, limite del giorno, perché il punto è colorato
         "prof_punto": [{"grado": D[k] or 0, "pend": t["sv"][k], "esp": t["a"][k], "lim": lim[k], "causa": causa(
-            oltre[k], over[k], [e for e in t["up"][k] if e[1] - e[7] >= R["celle_min_sopra"]] if up_core[k] or up_att[k] else [])} for k in range(n)],
+            oltre[k] + creste[k], over[k], [e for e in t["up"][k] if e[1] - e[7] >= R["celle_min_sopra"]] if up_core[k] or up_att[k] else [])} for k in range(n)],
         "superamento": superamento((O12 + O3, V3, Uc), len(quattro) * PASSO, n, max((e[1] for o in oltre for e in o), default=0), R) if colore == "rosso" else None,
         "microregioni": [{"id": r, "nome": bs[r].nome, "fonte": bs[r].fonte} for r in bs] or [{"id": r} for r in dict.fromkeys(reg)],
         "punteggio": (5000 if quattro else 0) + 3 * V3 + Vc12 + Vf12 // 2 + 2 * Vs + 2 * Uc + Ua // 2,
