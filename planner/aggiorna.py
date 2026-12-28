@@ -117,6 +117,7 @@ def pagina(V, relazioni_c2c):
     shutil.rmtree(SITO, ignore_errors=True)
     SITO.mkdir()
     shutil.copy(RADICE / "planner" / "pagina.html", SITO / "index.html")
+    shutil.copy(RADICE / "planner" / "manifest.webmanifest", SITO)   # nome e icona per chi mette il sito sul telefono
     for d in ("font", "leaflet", "logo", "mappe", "offline"):
         shutil.copytree(RADICE / "planner" / d, SITO / d)
     (SITO / "dati.json").write_text(json.dumps(dati, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
