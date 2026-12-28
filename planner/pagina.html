@@ -254,6 +254,18 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 summary{cursor:pointer;font-size:.95rem;font-weight:500;padding-block:4px;width:max-content;max-width:100%}
 summary:hover,summary::marker{color:var(--accent)}
 .prof{width:100%;height:auto;display:block}
+/* profilo con cursore: i valori stanno sopra, così il dito non li copre. In orizzontale sposta il cursore, in verticale scorre la pagina */
+.profilo{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.corsa{touch-action:pan-y;cursor:ew-resize;border-radius:6px;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.corsa:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.valori{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 12px;margin:0}
+.valori dt{font-size:.8rem;line-height:1.3;color:var(--muted)}
+.valori dd{margin:0;font-weight:600;font-size:1.02rem;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stato{display:flex;gap:8px;align-items:baseline;font-size:.92rem;line-height:1.35;min-height:2.7em}
+.stato i{flex:none;width:10px;height:10px;border-radius:50%}
+.stato b{font-weight:600}
+.cursore{border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #161616,0 1px 5px rgba(0,0,0,.5)}
+@media (min-width:700px){.valori{grid-template-columns:repeat(8,auto);justify-content:space-between}.stato{min-height:1.35em}}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.85rem;color:var(--muted)}
 .legend span{display:inline-flex;gap:6px;align-items:center}
 .legend i{display:inline-block;width:18px;height:4px;border-radius:2px}
@@ -398,7 +410,8 @@ td.num{white-space:nowrap}
         <li><b>Numeri su fondo colorato:</b> il grado di pericolo del bollettino sulla gita; due numeri se cambia con la quota o la zona.</li>
         <li><b>Da spingere:</b> i chilometri di discesa quasi in piano, sotto 5°, o in risalita. È una noia in tavola, non un pericolo. Pesano poco nell'ordine; con il filtro "Piatti in discesa" si tolgono le gite che ne hanno troppi.</li>
         <li><b>Traversi:</b> tratti di almeno 80 m quasi in piano su un pendio di lato di 20° o più. Medi da 200 m in tutto, lunghi oltre 600 m in tutto o con un tratto di almeno 300 m.</li>
-        <li><b>Profilo:</b> nella scheda di ogni gita, dalla partenza alla cima, con i tratti da valutare e quelli oltre i limiti colorati.</li>
+        <li><b>Profilo:</b> nella scheda di ogni gita, dalla partenza alla cima, con i tratti da valutare e quelli oltre i limiti colorati. Scorrendo si leggono i valori di ogni punto. "Pendio" è la pendenza più ripida del terreno entro 20 m, quella usata per il voto, con la sua esposizione; "limite" è la pendenza da cui, lì e quel giorno, un passaggio è da valutare; "traccia" è quanto sale la linea.</li>
+        <li><b>Tempo sul profilo:</b> stima di sola salita, senza pause, con la formula di Munter: un'ora ogni 4 unità, dove un'unità è 1 km oppure 100 m di salita. Con neve profonda o traccia da battere ci vuole di più.</li>
       </ul></div>
     <div class="card"><h3>Cosa non vede</h3>
       <ul>
@@ -549,29 +562,82 @@ SITO.vai();
   function km(m){ return (m/1000).toFixed(1).replace('.', ',') + ' km'; }
   function ore(min){ return min == null ? 'n.d.' : Math.floor(min/60) + 'h' + String(min%60).padStart(2,'0'); }
 
+  // ---- profilo con cursore. I punti vanno dalla cima (0) alla partenza (N - 1), il disegno da sinistra a destra
+  const TONO = {'0':'var(--p-ok)','1':'var(--p-over)','2':'var(--p-strong)','4':'var(--p-four)','-':'var(--line)'};
+  // pd: 0 dentro i limiti, 1 da valutare, 2 oltre; ps dice solo dove manca il bollettino (-) o il pericolo è 4-5
+  const zona = (g, i) => '-4'.includes(g.ps[i]) ? g.ps[i] : g.pd[i];
+  const LATI = ['N','NE','E','SE','S','SO','O','NO'];
+  let prof = null;   // la geometria del profilo aperto: serve al cursore
   function profilo(g){
-    const z = g.pz, N = z.length, W = innerWidth < 640 ? 360 : 720, H = 170, pl = 44, pr = 8, pt = 14, pb = 26;
+    const stretto = innerWidth < 700, z = g.pz, N = z.length, W = Math.max(280, Math.min(1040, $('scheda').clientWidth || 720)), H = stretto ? 150 : 190, pl = 38, pr = 10, pt = 12, pb = 28;
     const zmin = Math.min(...z), zmax = Math.max(...z), sp = Math.max(zmax - zmin, 50);
-    // salita da sinistra: il punto 0 è la cima
     const X = i => pl + (W - pl - pr) * (N - 1 - i) / Math.max(N - 1, 1);
     const Y = v => pt + (H - pt - pb) * (1 - (v - zmin) / sp);
-    const C = {'0':'var(--p-ok)','1':'var(--p-over)','2':'var(--p-strong)','4':'var(--p-four)','-':'var(--line)'};
-    // pd: 0 dentro i limiti, 1 da valutare, 2 oltre; ps dice solo dove manca il bollettino (-) o il pericolo è 4-5
-    const zona = i => '-4'.includes(g.ps[i]) ? g.ps[i] : g.pd[i];
+    // salita fatta fin lì, senza contare i saliscendi sotto i 10 m
+    const su = Array(N); let rif = z[N - 1], fatta = 0;
+    for (let i = N - 1; i >= 0; i--) { if (z[i] - rif >= 10) { fatta += z[i] - rif; rif = z[i]; } else if (rif - z[i] >= 10) rif = z[i]; su[i] = fatta + Math.max(0, z[i] - rif); }
+    prof = {g, N, W, X, Y, pl, pr, su, base:H - pb, i:null};
     let s = '';
     for (let i = 0; i < N - 1; i++) {
-      const a = zona(i), b = zona(i + 1), k = a > b ? a : b;
-      s += `<line x1="${X(i).toFixed(1)}" y1="${Y(z[i]).toFixed(1)}" x2="${X(i+1).toFixed(1)}" y2="${Y(z[i+1]).toFixed(1)}" stroke="${C[k]}" stroke-width="${k==='0'?2:3.5}" stroke-linecap="round"/>`;
+      const a = zona(g, i), b = zona(g, i + 1), k = a > b ? a : b;
+      s += `<line x1="${X(i).toFixed(1)}" y1="${Y(z[i]).toFixed(1)}" x2="${X(i+1).toFixed(1)}" y2="${Y(z[i+1]).toFixed(1)}" stroke="${TONO[k]}" stroke-width="${k==='0'?2:3.5}" stroke-linecap="round"/>`;
       const gr = g.pg[i];
       s += `<rect x="${X(i+1).toFixed(1)}" y="${H - pb + 6}" width="${(X(i) - X(i+1) + .5).toFixed(1)}" height="5" style="fill:var(--d${gr}, var(--soft))"/>`;
     }
     for (let i = 0; i < N; i++) if (g.pu[i] !== '0')
       s += `<path d="M${X(i).toFixed(1)} ${(Y(z[i]) - 6).toFixed(1)} l-3.5 -7 h7 z" fill="${g.pu[i]==='2'?'var(--p-strong)':'var(--p-over)'}"/>`;
-    const ticks = [zmin, zmax].map(v => `<text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)" >${v}</text><line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-dasharray="2 4"/>`).join('');
+    const ticks = [zmin, zmax].map(v => `<text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--muted)" >${v}</text><line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-dasharray="2 4"/>`).join('');
     const len = (N - 1) * D.passo_profilo;
-    return `<svg class="prof" viewBox="0 0 ${W} ${H}" role="img" aria-label="Profilo della gita dalla partenza alla cima, colorato secondo i limiti del voto">${ticks}${s}
-      <text x="${pl}" y="${H-2}" font-size="11" fill="var(--muted)">partenza</text><text x="${W-pr}" y="${H-2}" text-anchor="end" font-size="11" fill="var(--muted)">${g.sotto_cima ? 'meta' : 'cima'} · ${km(len)}</text></svg>
-      <div class="legend"><span><i style="background:var(--p-ok)"></i>dentro i limiti</span><span><i style="background:var(--p-over)"></i>da valutare</span><span><i style="background:var(--p-strong)"></i>oltre i limiti</span><span><i style="background:var(--p-four)"></i>pericolo 4 o 5</span><span>▼ pendii ripidi sopra la traccia</span><span>fascia in basso: grado di pericolo</span></div>`;
+    return `<div class="profilo"><dl class="valori" id="valori"></dl><p class="stato" id="stato"></p>
+      <div class="corsa" id="corsa" tabindex="0" role="slider" aria-label="Punto sul profilo, dalla partenza alla cima" aria-valuemin="0" aria-valuemax="${len}"><svg class="prof" viewBox="0 0 ${W} ${H}" aria-hidden="true">${ticks}${s}
+      <text x="${pl}" y="${H-3}" font-size="12" fill="var(--muted)">partenza</text><text x="${W-pr}" y="${H-3}" text-anchor="end" font-size="12" fill="var(--muted)">${g.sotto_cima ? 'meta' : 'cima'} · ${km(len)}</text>
+      <g id="cursore"><line y1="2" y2="${H - pb + 11}" stroke="var(--ink)" stroke-width="1.5"/><circle r="6.5" stroke="#fff" stroke-width="2.5"/></g></svg></div></div>`;
+  }
+  const legendaProfilo = g => `<p class="aiuto">Scorri sul profilo${conMappa(g) && !g.senza_linea ? ', o tocca la traccia sulla mappa,' : ''} per leggere i valori di ogni punto. Il tempo è una stima di sola salita, senza pause. "Pendio" è il terreno entro 20 m, quello del voto; "traccia" è quanto sale la linea. <a href="#come-si-legge">Come si legge</a></p>
+      <div class="legend"><span>Profilo:</span><span><i style="background:var(--p-ok)"></i>dentro i limiti</span><span><i style="background:var(--p-over)"></i>da valutare</span><span><i style="background:var(--p-strong)"></i>oltre i limiti</span><span><i style="background:var(--p-four)"></i>pericolo 4 o 5</span><span>▼ pendii ripidi sopra la traccia</span><span>fascia in basso: grado di pericolo</span></div>`;
+
+  // cosa c'è nel punto i: i numeri sono quelli usati per il voto, del punto messo peggio in 40 m
+  const PERCHE = {1:p => `${p}° sulla traccia`, 2:(p, q) => `pendii fino a ${q}° sopra la traccia`, 4:(p, q) => `pendii fino a ${q}° accanto alla traccia`,
+    3:(p, q) => `${p}° sulla traccia e pendii fino a ${q}° sopra`, 5:(p, q) => `${p}° sulla traccia e fino a ${q}° accanto`, 6:(p, q) => `pendii fino a ${q}° sopra e accanto alla traccia`, 7:(p, q) => `${p}° sulla traccia, fino a ${q}° sopra e accanto`};
+  function punto(g, i){
+    const N = g.pz.length, dist = (N - 1 - i) * D.passo_profilo, k = zona(g, i), gr = +g.pg[i], lim = D.limiti[g.cl[i]];
+    const min = Math.round((dist / 1000 + prof.su[i] / 100) / 4 * 12) * 5;   // formula di Munter: 4 unità all'ora, una ogni km e ogni 100 m di salita
+    const a = Math.max(0, i - 1), b = Math.min(N - 1, i + 1), sale = Math.round(Math.atan2(g.pz[a] - g.pz[b], (b - a) * D.passo_profilo) * 180 / Math.PI);
+    const nome = {'0':'Dentro i limiti','1':'Da valutare','2':'Oltre i limiti','4':'Pericolo 4 o 5','-':'Senza bollettino'}[k];
+    const testo = k === '4' ? 'non si va' : k === '-' ? 'manca il grado di pericolo' : k === '0' ? '' : PERCHE[g.cc[i]] ? PERCHE[g.cc[i]](g.cp[i], (g.cs || {})[i]) : '';
+    return {k, nome, testo, dist, V:[['Tempo', dist ? '~' + ore(min) : '0h00'], ['Distanza', km(dist)], ['Quota', g.pz[i] + ' m'], ['Salita', Math.round(prof.su[i]) + ' m'],
+      ['Pendio', `${g.cp[i]}°${g.ce[i] === '-' ? '' : ' ' + LATI[g.ce[i]]}`], ['Limite', k === '-' ? 'n.d.' : gr >= 4 ? 'non si va' : lim ? lim + '°' : 'nessuno'], ['Pericolo', gr || 'n.d.'], ['Traccia', (sale < 0 ? '−' : '') + Math.abs(sale) + '°']]};
+  }
+  let segno = null;   // il punto sulla mappa
+  function cursore(i, muovi){
+    if (!prof || !$('cursore')) return;
+    const {g, N, X, Y} = prof; i = Math.max(0, Math.min(N - 1, i));
+    if (prof.i !== i) {
+      prof.i = i;
+      const p = punto(g, i), c = $('cursore'), l = c.firstElementChild, o = c.lastElementChild;
+      l.setAttribute('x1', X(i)); l.setAttribute('x2', X(i)); o.setAttribute('cx', X(i)); o.setAttribute('cy', Y(g.pz[i])); o.style.fill = TONO[p.k];
+      $('valori').innerHTML = p.V.map(v => `<div><dt>${v[0]}</dt><dd>${v[1]}</dd></div>`).join('');
+      $('stato').innerHTML = `<i style="background:${TONO[p.k]}"></i><span><b>${p.nome}</b>${p.testo ? ': ' + p.testo : ''}</span>`;
+      $('corsa').setAttribute('aria-valuenow', p.dist);
+      $('corsa').setAttribute('aria-valuetext', p.V.map(v => v[0] + ' ' + v[1]).join(', ') + '. ' + p.nome + (p.testo ? ': ' + p.testo : ''));
+    }
+    if (segno && mGita) {
+      segno.setLatLng(segno.P[i]); segno.getElement().firstElementChild.style.background = TONO[zona(g, i)];
+      if (muovi) mGita.panInside(segno.P[i], {padding:[24, 24], animate:false});   // con la mappa ingrandita il punto resta in vista
+    }
+  }
+  // si parte dal primo passaggio da valutare, dove comincia il problema; se non ce n'è, dalla cima
+  const primoPunto = g => { const v = g.dove && g.dove.valutare; return v ? Math.floor(v.k / 2) : 0; };
+  function attivaProfilo(g){
+    const e = $('corsa');
+    const vai = ev => { const r = e.getBoundingClientRect(), x = (ev.clientX - r.left) * prof.W / r.width; cursore(Math.round((prof.N - 1) * (1 - (x - prof.pl) / (prof.W - prof.pl - prof.pr))), true); };
+    e.addEventListener('pointerdown', ev => { if (ev.pointerType !== 'mouse') e.setPointerCapture(ev.pointerId); vai(ev); });
+    e.addEventListener('pointermove', vai);
+    e.addEventListener('keydown', ev => {
+      const d = {ArrowRight:-1, ArrowUp:-1, ArrowLeft:1, ArrowDown:1, PageUp:-10, PageDown:10}[ev.key];
+      const i = d ? prof.i + d : ev.key === 'Home' ? prof.N - 1 : ev.key === 'End' ? 0 : null;
+      if (i == null) return; ev.preventDefault(); cursore(i, true); });
+    cursore(primoPunto(g));
   }
 
   // le linee ricostruite citano tutti gli itinerari usati, come chiede la licenza di Camptocamp
@@ -663,7 +729,7 @@ SITO.vai();
   let aperta = null;
   const nostra = g => !!(D.offline && D.offline[g.gid]);   // la mappa che si salva sul telefono; senza, resta l'immagine con la fascia misurata
   const conMappa = g => D.mappe && D.mappe[g.gid];
-  const sottoMappa = (g, n, note = '') => `<div class="legend"><span>Pendenza:</span>${(n ? ['#f8d957','#f6a14d','#df5b5b','#9560aa'] : ['#ffdd40','#f79428','#de3c3c','#8c46a0']).map((c, i) => `<span><i class="q" style="background:${c}"></i>${['30-35°','35-40°','40-45°','oltre 45°'][i]}</span>`).join('')}${n ? '' : '<span>misurata entro 220 m dalla traccia</span>'}</div>${g.due_linee ? '<p class="aiuto">Linea tratteggiata: il passaggio meno ripido entro 100 m dall\'itinerario, calcolato sul modello del terreno. Non è una traccia: non vede bosco, torrenti e salti di roccia.</p>' : ''}
+  const sottoMappa = (g, n, note = '') => `<div class="legend"><span>Mappa, pendenza:</span>${(n ? ['#f8d957','#f6a14d','#df5b5b','#9560aa'] : ['#ffdd40','#f79428','#de3c3c','#8c46a0']).map((c, i) => `<span><i class="q" style="background:${c}"></i>${['30-35°','35-40°','40-45°','oltre 45°'][i]}</span>`).join('')}${n ? '' : '<span>misurata entro 220 m dalla traccia</span>'}</div>${g.due_linee ? '<p class="aiuto">Linea tratteggiata: il passaggio meno ripido entro 100 m dall\'itinerario, calcolato sul modello del terreno. Non è una traccia: non vede bosco, torrenti e salti di roccia.</p>' : ''}
         ${n ? `<p><a href="offline/#${encodeURIComponent(g.gid)}">Apri a tutto schermo o salva sul telefono</a> <span class="muted">${(D.offline[g.gid] / 1e6).toFixed(1).replace('.', ',')} MB, poi funziona senza rete</span></p>
         <p class="aiuto">Le pendenze della mappa e i colori della traccia vengono da due modelli del terreno diversi: su qualche pendio possono non coincidere. Nel dubbio considera il più ripido.</p>
         <details class="aiuto"><summary>Fonti della mappa</summary><p>${esc(note || 'Terreno: swisstopo, Regione Piemonte, Regione autonoma Valle d\'Aosta. Nomi, strade e sentieri: © OpenStreetMap contributors (ODbL).')}</p></details>` : ''}`;
@@ -677,8 +743,9 @@ SITO.vai();
         ${meteo(g)}
         <p class="muted">${gi ? `Voto provvisorio per ${nomeGiorno(gi)}: il bollettino di quel giorno non c'è ancora` : `Voto per ${giorno}, calcolato il ${esc(D.creato)}`}</p></div>
       <div class="card"><h2>Perché questo voto</h2><p class="why">${esc(perche(g))}</p>${g.dove || gi ? `<p class="why muted">${gi ? `Bollettino di ${nomeGiorno(0)}. ` : ''}${esc(g.motivo)}</p>` : ''}${attenzione(g)}</div>
-      <div class="card"><h2>Mappa e profilo</h2>${g.senza_linea ? `<p class="aiuto">Profilo, misure e voto vengono da una traccia vera che qui non si può pubblicare: sulla mappa non c'è la linea.${g.fonte_url ? ` La trovi nella <a href="${esc(g.fonte_url)}" target="_blank" rel="noopener">scheda della gita</a>.` : ''}</p>` : ''}${conMappa(g) ? `<div class="mappa" id="mappa-gita"></div><div id="sotto-mappa">${sottoMappa(g, nostra(g))}</div>` : ''}${profilo(g)}
-        ${gi ? `<p class="aiuto">Traccia e profilo sono colorati con il pericolo di ${nomeGiorno(0)}.</p>` : ''}</div>
+      <div class="card"><h2>Mappa e profilo</h2>${g.senza_linea ? `<p class="aiuto">Profilo, misure e voto vengono da una traccia vera che qui non si può pubblicare: sulla mappa non c'è la linea.${g.fonte_url ? ` La trovi nella <a href="${esc(g.fonte_url)}" target="_blank" rel="noopener">scheda della gita</a>.` : ''}</p>` : ''}${conMappa(g) ? '<div class="mappa" id="mappa-gita"></div>' : ''}${profilo(g)}
+        ${gi ? `<p class="aiuto">Colori, limiti e pericolo di traccia e profilo sono quelli di ${nomeGiorno(0)}.</p>` : ''}${legendaProfilo(g)}
+        ${conMappa(g) ? `<div id="sotto-mappa">${sottoMappa(g, nostra(g))}</div>` : ''}</div>
       <div class="card"><h2>La gita</h2><dl class="dati">${campo('Partenza', esc(g.partenza))}${campo('Zona', esc(g.area))}${campo('Dislivello', g.dislivello && esc(g.dislivello) + ' m')}${campo(g.sotto_cima ? 'Meta' : 'Cima', g.quota_cima + ' m')}${campo('Auto da Milano', auto(g))}${campo('Difficoltà', esc([g.livello, g.labande].filter(Boolean).join(' · ')))}${campo('Origine', g.extra && g.extra.startsWith('da ') ? esc(g.extra) : '')}</dl></div>
       ${N ? `<div class="card"><h2>La neve</h2><p class="why">${esc(N.motivo)}${N.giudizio ? ' Giudizio medio delle relazioni: ' + String(N.giudizio).replace('.', ',') + '/5.' : ''}${N.prima_scelta ? '' : ' <b>Non può essere prima scelta senza verifica.</b>'}</p><p><a href="${esc(gulliver(g))}" target="_blank" rel="noopener">Ultime relazioni su Gulliver</a></p></div>` : ''}
       <div class="card"><h2>Dettagli</h2><div class="det">${dettagli(g)}</div></div>`;
@@ -687,7 +754,9 @@ SITO.vai();
     const g = aperta = D.gite.find(x => x.gid === gid) || null;
     $('condividi').hidden = !g;
     if (mGita) { mGita.remove(); mGita = null; }
+    segno = prof = null;
     $('scheda').innerHTML = g ? scheda(g) : '<h1 tabindex="-1">Gita non trovata</h1><p>Questa gita non è nel calcolo di oggi. Cercala nell\'<a href="#gite">elenco delle gite</a>.</p>';
+    if (g) attivaProfilo(g);
     if (g && $('mappa-gita')) mappaGita(g);
     return g ? g.nome : 'Gita non trovata';
   };
@@ -884,7 +953,7 @@ SITO.vai();
   function mappaGita(g){
     conLeaflet().then(() => {
       if (aperta !== g || !$('mappa-gita') || mGita) return;
-      const P = punti(g), m = mGita = (altezza('mappa-gita', D.mappe[g.gid], 280, 560),
+      const P = punti(g), m = mGita = (altezza('mappa-gita', D.mappe[g.gid], 240, Math.max(240, Math.min(560, innerHeight - 80 - document.querySelector('.profilo').offsetHeight))),   // mappa e profilo insieme sullo schermo
         // con un dito si scorre la pagina, con due si muove la mappa
         L.map('mappa-gita', {maxBoundsViscosity:1, zoomSnap:.1, maxZoom:17, scrollWheelZoom:false, dragging:!L.Browser.mobile, attributionControl:false}));
       m.fitBounds(L.latLngBounds(P), {padding:[30, 26]});   // la traccia si vede sempre tutta
@@ -906,6 +975,17 @@ SITO.vai();
         while (j < P.length - 1 && Math.max(+g.pd[j], +g.pd[j + 1]) === z) j++;
         if (z) L.polyline(P.slice(i, j + 1), {color:z === 2 ? '#e0104a' : '#ffb000', weight:4, lineCap:'butt'}).addTo(mGita);
         i = j;
+      }
+      // il punto del cursore: si sposta anche toccando la traccia sulla mappa, o passandoci sopra con il mouse
+      if (!g.senza_linea) {
+        segno = L.marker(P[0], {interactive:false, keyboard:false, zIndexOffset:1000, icon:L.divIcon({className:'', iconSize:[18, 18], html:'<div class="cursore" style="width:18px;height:18px"></div>'})}).addTo(mGita);
+        segno.P = P; cursore(prof.i);
+        const vicino = raggio => e => {
+          let k = -1, min = raggio * raggio;
+          P.forEach((p, i) => { const q = mGita.latLngToContainerPoint(p), d = (q.x - e.containerPoint.x) ** 2 + (q.y - e.containerPoint.y) ** 2; if (d < min) { min = d; k = i; } });
+          if (k >= 0) cursore(k);
+        };
+        mGita.on('click', vicino(40)).on('mousemove', vicino(24));
       }
       // vicino al bordo la scritta si sposta verso l'interno, così non viene tagliata
       const scosta = x => { const l = mGita.getSize().x, p = mGita.latLngToContainerPoint(x[0]).x, m = x[1].length * 4 + 8; return Math.max(m, Math.min(l - m, p)) - p; };

@@ -14,6 +14,7 @@ import eaws, neve, relazioni, stazioni, voto
 RADICE = pathlib.Path(__file__).resolve().parent.parent
 SITO = RADICE / "_site"
 K = 2  # un punto del profilo ogni 40 m
+LIMITI = [None] + sorted({x for r in voto.REGOLE["limiti"].values() for x in r.values() if x})   # limiti di pendenza, citati per posizione
 ULTIME_KM = 15  # "Ultime uscite": distanza massima dalla cima di una gita del catalogo
 
 
@@ -49,6 +50,14 @@ def compatta(g):
     out["pu"] = "".join(max(g["prof_sopra"][i:i + K]) for i in idx)
     out["pd"] = "".join(max(g["prof_zona"][i:i + K]) for i in idx)
     out["pg"] = "".join(max(g["prof_grado"][i:i + K]) for i in idx)
+    # valori del cursore: di ogni coppia di punti si tiene quello messo peggio, così il numero spiega il colore
+    peso = lambda i: ("-0124".index(g["prof_stato"][i]), int(g["prof_zona"][i]), int(g["prof_grado"][i]), g["prof_punto"][i]["pend"])
+    P = [g["prof_punto"][max(range(i, min(i + K, len(g["prof_z"]))), key=lambda j: (peso(j)[1],) + peso(j))] for i in idx]
+    out["cp"] = [p["pend"] for p in P]
+    out["ce"] = "".join("-" if p["esp"] is None else str(p["esp"]) for p in P)
+    out["cl"] = "".join(str(LIMITI.index(p["lim"])) for p in P)
+    out["cc"] = "".join(str(p["causa"][0]) for p in P)   # 1 sulla traccia, 2 sopra, 4 accanto, sommati
+    out["cs"] = {i: p["causa"][1] for i, p in enumerate(P) if p["causa"][1]}
     # traccia per la mappa, un punto per ogni punto del profilo: il primo in 1e-5 gradi, gli altri come differenza
     out["pt"] = delta(g["pts"][::K])
     if g.get("due_linee"):   # la linea meno ripida, per disegnarla accanto a quella dell'itinerario
@@ -99,7 +108,7 @@ def pagina(V, relazioni_c2c):
     if V["bollettini_mancanti"]:
         avvisi.insert(0, "Bollettino non disponibile per: " + ", ".join(V["bollettini_mancanti"]) + ". Le gite di quelle zone restano senza voto.")
     dati = {k: V[k] for k in ("data", "creato", "fonti", "relazioni", "giorni", "meteo")}
-    dati |= {"avviso": " ".join(avvisi) or None, "regola_txt": regola, "passo_profilo": 20 * K, "gite": [compatta(g) for g in V["gite"]],
+    dati |= {"avviso": " ".join(avvisi) or None, "regola_txt": regola, "passo_profilo": 20 * K, "limiti": LIMITI, "gite": [compatta(g) for g in V["gite"]],
               "ultime": ultime(relazioni_c2c, V["gite"])}
     # limiti geografici delle immagini delle mappe; una gita senza immagine resta senza mappa
     dati["mappe"] = json.loads((RADICE / "planner" / "mappe" / "mappe.json").read_text(encoding="utf-8"))
