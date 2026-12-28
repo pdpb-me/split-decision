@@ -404,7 +404,7 @@ td.num{white-space:nowrap}
         <li>Le valanghe che partono da più di 350 m sopra la traccia: "dentro i limiti" non le esclude.</li>
         <li>Com'è la neve oggi: le relazioni dicono com'era nei giorni scorsi.</li>
         <li>Meteo, vento e visibilità: li trovi accanto a ogni gita, ma non cambiano il voto del giorno con il bollettino.</li>
-        <li>La traccia vera: la linea è quella di Camptocamp o della rete di swisstopo e può scartare anche di 50-100 m dai passaggi abituali. La seconda linea corregge solo il rosso.</li>
+        <li>La traccia vera: la linea è quella di Camptocamp o della rete di swisstopo e può scartare anche di 50-100 m dai passaggi abituali. La seconda linea corregge solo il rosso. Dove la scheda dice «traccia GPS» la linea è quella registrata sul posto dalla persona citata: è una sola uscita, con la neve di quel giorno.</li>
         <li>Il bosco è quello della mappa ESA WorldCover (10 m), che non distingue un lariceto rado da un bosco fitto.</li>
         <li>Il terreno in Italia è il modello TINITALY a 10 m, in Svizzera swissALTI3D campionato a 10 m.</li>
       </ul>
@@ -419,6 +419,7 @@ td.num{white-space:nowrap}
     <ul class="fonti-lista">
       <li><b>Pericolo valanghe:</b> <a href="https://www.slf.ch/it/">WSL Istituto per lo studio della neve e delle valanghe SLF</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>) e <a href="https://bollettini.aineva.it">AINEVA</a>: Arpa Piemonte, Regione Valle d'Aosta, Arpa Lombardia (<a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>). Qui si riportano solo grado e problemi, rielaborati nel voto; il testo si legge sui siti ufficiali. Microregioni: <a href="https://gitlab.com/eaws/eaws-regions">EAWS</a> (CC0).</li>
       <li><b>Itinerari:</b> <a href="https://www.camptocamp.org">Camptocamp</a> e i suoi contributori (<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.it">CC BY-SA 3.0</a>), con il link in ogni gita. Le tracce sono state ricampionate e misurate, e con la stessa licenza si possono riusare. Rete degli itinerari di sci: © swisstopo.</li>
+      <li><b>Tracce GPS:</b> per alcune gite la linea è la traccia di un'uscita pubblicata su Camptocamp (<a href="https://creativecommons.org/licenses/by-nc-nd/3.0/deed.it">CC BY-NC-ND 3.0</a>). Autore, data e link sono nella scheda della gita. La traccia resta dell'autore: qui è ripresa ogni 20 m senza spostarla, non passa sotto CC BY-SA e non si può usare a scopo commerciale. Dove la scheda dice «traccia non pubblicata», misure e voto vengono da una traccia che non abbiamo il permesso di mostrare: sul sito ci sono solo i numeri, la linea si trova dal suo autore.</li>
       <li><b>Relazioni recenti:</b> uscite Camptocamp degli autori collegati (<a href="https://creativecommons.org/licenses/by-nc-nd/3.0/deed.it">CC BY-NC-ND 3.0</a>). Si citano titolo, data, quote, dislivello, esposizione, condizioni e valanghe segnalate, con il link all'originale.</li>
       <li><b>Neve al suolo:</b> stazioni <a href="https://www.slf.ch/it/">SLF</a> (CC BY 4.0). Modello ICON-D2 e previsioni meteo: <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (CC BY 4.0).</li>
       <li><b>Terreno:</b> swissALTI3D e swissALTIRegio © swisstopo; <a href="https://doi.org/10.13127/tinitaly/1.1">TINITALY 1.1</a>, Tarquini e altri, INGV 2023 (CC BY 4.0). Bosco: © ESA WorldCover 2021, dati Copernicus Sentinel modificati (CC BY 4.0). Mappe delle gite: terreno swisstopo, Regione Piemonte e Regione autonoma Valle d'Aosta (CC BY 4.0), rielaborato; nomi, strade e sentieri © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), estratto Overture Maps; rifugi da Camptocamp (CC BY-SA). Rilievo della mappa generale: <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a> di Mapzen su AWS, da SRTM, GMTED2010 ed EU-DEM (prodotto con dati Copernicus, finanziati dall'Unione europea). Mappe disegnate con <a href="https://leafletjs.com">Leaflet</a>.</li>
@@ -571,7 +572,10 @@ SITO.vai();
   }
 
   // le linee ricostruite citano tutti gli itinerari usati, come chiede la licenza di Camptocamp
+  // le tracce delle uscite Camptocamp (CC BY-NC-ND) citano autore, data e link; una traccia non pubblicabile dà solo misure e voto
   function linea(g){
+    if (g.uscita) return `<b>traccia GPS</b> di <a href="https://www.camptocamp.org/outings/${encodeURIComponent(g.uscita.id)}" target="_blank" rel="noopener">${esc(g.uscita.autore)}, ${g.uscita.data.split('-').reverse().join('/')}</a> su Camptocamp (${esc(g.uscita.licenza)})`;
+    if (g.senza_linea) return `<b>${esc(g.linea_fonte)}</b>, traccia non pubblicata`;
     if (!g.linee_c2c) return `<b>${esc(g.linea_fonte || 'n.d.')}</b>`;
     const L = g.linee_c2c.map((id, i) => `<a href="https://www.camptocamp.org/routes/${encodeURIComponent(id)}" target="_blank" rel="noopener">${i + 1}</a>`);
     return `<b>ricostruita</b> da ` + [L.length ? 'itinerari Camptocamp ' + L.join(', ') : '', g.linee_swisstopo ? 'rete swisstopo' : ''].filter(Boolean).join(' e ');
@@ -669,7 +673,7 @@ SITO.vai();
         ${meteo(g)}
         <p class="muted">${gi ? `Voto provvisorio per ${nomeGiorno(gi)}: il bollettino di quel giorno non c'è ancora` : `Voto per ${giorno}, calcolato il ${esc(D.creato)}`}</p></div>
       <div class="card"><h2>Perché questo voto</h2><p class="why">${esc(perche(g))}</p>${g.dove || gi ? `<p class="why muted">${gi ? `Bollettino di ${nomeGiorno(0)}. ` : ''}${esc(g.motivo)}</p>` : ''}${attenzione(g)}</div>
-      <div class="card"><h2>Mappa e profilo</h2>${conMappa(g) ? `<div class="mappa" id="mappa-gita"></div><div id="sotto-mappa">${sottoMappa(g, nostra(g))}</div>` : ''}${profilo(g)}
+      <div class="card"><h2>Mappa e profilo</h2>${g.senza_linea ? `<p class="aiuto">Profilo, misure e voto vengono da una traccia vera che qui non si può pubblicare: sulla mappa non c'è la linea.${g.fonte_url ? ` La trovi nella <a href="${esc(g.fonte_url)}" target="_blank" rel="noopener">scheda della gita</a>.` : ''}</p>` : ''}${conMappa(g) ? `<div class="mappa" id="mappa-gita"></div><div id="sotto-mappa">${sottoMappa(g, nostra(g))}</div>` : ''}${profilo(g)}
         ${gi ? `<p class="aiuto">Traccia e profilo sono colorati con il pericolo di ${nomeGiorno(0)}.</p>` : ''}</div>
       <div class="card"><h2>La gita</h2><dl class="dati">${campo('Partenza', esc(g.partenza))}${campo('Zona', esc(g.area))}${campo('Dislivello', g.dislivello && esc(g.dislivello) + ' m')}${campo(g.sotto_cima ? 'Meta' : 'Cima', g.quota_cima + ' m')}${campo('Auto da Milano', auto(g))}${campo('Difficoltà', esc([g.livello, g.labande].filter(Boolean).join(' · ')))}${campo('Origine', g.extra && g.extra.startsWith('da ') ? esc(g.extra) : '')}</dl></div>
       ${N ? `<div class="card"><h2>La neve</h2><p class="why">${esc(N.motivo)}${N.giudizio ? ' Giudizio medio delle relazioni: ' + String(N.giudizio).replace('.', ',') + '/5.' : ''}${N.prima_scelta ? '' : ' <b>Non può essere prima scelta senza verifica.</b>'}</p><p><a href="${esc(gulliver(g))}" target="_blank" rel="noopener">Ultime relazioni su Gulliver</a></p></div>` : ''}
@@ -890,10 +894,10 @@ SITO.vai();
         $('sotto-mappa').innerHTML = sottoMappa(g, true, M.I.fonti);
       }).catch(() => { if (mGita === m) { immagine(); $('sotto-mappa').innerHTML = sottoMappa(g, false); } });
       if (g.due_linee) { const Q = punti(g.due_linee); L.polyline(Q, {color:'#fff', weight:6, opacity:.9}).addTo(mGita); L.polyline(Q, {color:'#161616', weight:2.5, dashArray:'2 7'}).addTo(mGita); }
-      L.polyline(P, {color:'#fff', weight:8, opacity:.95}).addTo(mGita);
-      L.polyline(P, {color:'#161616', weight:4}).addTo(mGita);
-      // tratti da valutare e oltre i limiti, gli stessi del profilo
-      for (let i = 0; i < P.length - 1; ) {
+      if (!g.senza_linea) L.polyline(P, {color:'#fff', weight:8, opacity:.95}).addTo(mGita);
+      if (!g.senza_linea) L.polyline(P, {color:'#161616', weight:4}).addTo(mGita);
+      // tratti da valutare e oltre i limiti, gli stessi del profilo; senza linea restano solo cima e partenza
+      for (let i = 0; i < P.length - 1 && !g.senza_linea; ) {
         const z = Math.max(+g.pd[i], +g.pd[i + 1]); let j = i + 1;
         while (j < P.length - 1 && Math.max(+g.pd[j], +g.pd[j + 1]) === z) j++;
         if (z) L.polyline(P.slice(i, j + 1), {color:z === 2 ? '#e0104a' : '#ffb000', weight:4, lineCap:'butt'}).addTo(mGita);

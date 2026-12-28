@@ -19,9 +19,10 @@ GitHub Actions (`.github/workflows/aggiorna.yml`) ricalcola tutto da novembre a 
 - `planner/leaflet/`: la libreria delle mappe, inclusa così com'è.
 - `dati/`: catalogo delle gite e terreno già misurato ogni 20 m di traccia: `tratti.json` per la linea dell'itinerario, `tratti_dolce.json` per la linea meno ripida entro 100 m.
 - `strumenti/linee.py`: misura il terreno lungo una linea, cerca la linea meno ripida e porta in `tratti.json` la salita di un GPX (solo le coordinate). Si lancia a mano; servono numpy e rasterio. Con `verifica` rimisura le linee già in `tratti.json`: i punti sono salvati con 5 decimali, circa 1 m, quindi qualche punto cambia di poco e il voto è lo stesso in 340 casi su 342 (114 gite, 3 giorni).
+- `strumenti/camptocamp.py`: porta in `tratti.json` la traccia di un'uscita Camptocamp o la linea di un itinerario, e scrive nel catalogo autore, data e licenza.
 - `dati/escluse.json`: gite tolte dal sito, con il motivo. I dati restano nel catalogo: per rimettere una gita basta cancellare la sua riga.
 
-Le gite con `linea_fonte` "ricostruita" non avevano una traccia con licenza libera: la linea unisce itinerari Camptocamp vicini (`linee_c2c`) e la rete swisstopo, e può scostarsi dall'itinerario abituale. Con `linea_fonte` "traccia GPS" la linea è una salita registrata sul posto: si ferma dove si è fermata la traccia (`sotto_cima`) e non ha la linea meno ripida.
+Le gite con `linea_fonte` "ricostruita" non avevano una traccia con licenza libera: la linea unisce itinerari Camptocamp vicini (`linee_c2c`) e la rete swisstopo, e può scostarsi dall'itinerario abituale. Con `linea_fonte` "traccia GPS" la linea è una traccia registrata sul posto: si ferma dove si è fermata la traccia (`sotto_cima`) e non ha la linea meno ripida. Se la traccia è di un'uscita Camptocamp, il campo `uscita` ne tiene numero, autore, data e licenza, e la pagina li mostra nella scheda (`strumenti/camptocamp.py`). Con `senza_linea` la traccia non si può pubblicare: in `tratti.json` la gita ha le misure ogni 20 m ma non i punti (`pts`), e al loro posto `capi`, cima e partenza presi come luoghi da OpenStreetMap e Camptocamp. La pagina dà profilo e voto, senza linea sulla mappa.
 
 Per provarlo in locale serve solo Python 3.11 o più recente:
 
@@ -35,6 +36,8 @@ python3 -m http.server -d _site
 | Dati | Fonte | Licenza |
 |---|---|---|
 | Itinerari e tracce (`dati/`) | [Camptocamp](https://www.camptocamp.org) e contributori; link per gita in `catalogo.json` | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); valgono le stesse condizioni per `catalogo.json`, `tratti.json` e `tratti_dolce.json`. La linea di Mont Arp Vieille è una traccia GPS di chi cura il sito, pubblicata alle stesse condizioni |
+| Tracce GPS delle gite con il campo `uscita` | uscite [Camptocamp](https://www.camptocamp.org): autore, data e numero dell'uscita in `catalogo.json`, link `https://www.camptocamp.org/outings/<numero>` | [CC BY-NC-ND 3.0](https://creativecommons.org/licenses/by-nc-nd/3.0/): i punti (`pts`) di queste gite restano dell'autore, si riusano solo così come sono, senza scopo commerciale, citando autore e link. Non passano sotto CC BY-SA. La traccia è ripresa ogni 20 m lungo la discesa (o la salita, se la discesa manca), senza spostarla |
+| Cima dell'Asnas (`senza_linea`) | misure fatte su un GPX della [Scuola Righini](https://www.scuolarighini.it) | il GPX non è pubblicato qui: ci sono solo pendenze, esposizioni e quote ogni 20 m, senza coordinate |
 | Rete degli itinerari di sci, terreno | © swisstopo (swissALTI3D, swissALTIRegio) | dati aperti, con citazione della fonte |
 | Terreno in Italia | [TINITALY 1.1](https://doi.org/10.13127/tinitaly/1.1), Tarquini e altri, INGV 2023 | CC BY 4.0 |
 | Bosco | © ESA WorldCover 2021, dati Copernicus Sentinel modificati | CC BY 4.0 |

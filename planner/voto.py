@@ -356,6 +356,11 @@ def calcola(data, boll, manca, relazioni, stazioni, avvisi):
     tratti = {t["gid"]: t for t in json.loads((eaws.DATI / "tratti.json").read_text(encoding="utf-8"))}
     dolci = {t["gid"]: t for t in json.loads((eaws.DATI / "tratti_dolce.json").read_text(encoding="utf-8"))}
     T = [tratti[g["gid"]] for g in cat]
+    for t in T:
+        # traccia non pubblicabile: ci sono solo le misure. Per meteo, neve e mappa generale bastano cima e partenza ("capi")
+        if "pts" not in t:
+            (a, b) = t["capi"]
+            t["pts"] = [a, [round((a[0] + b[0]) / 2, 5), round((a[1] + b[1]) / 2, 5)], b]
     rels, staz = neve.prepara_relazioni(relazioni), neve.prepara_stazioni(stazioni)
     mod = neve.modello([tuple(t["pts"][-1]) for t in T] + [tuple(t["pts"][len(t["pts"]) // 2]) for t in T], data)
     if all(x is None for x in mod):

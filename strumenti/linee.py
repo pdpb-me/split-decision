@@ -54,7 +54,8 @@ VUOTA = -9999.0   # cella chiesta al servizio e rimasta senza quota
 PROFILO = "https://api3.geo.admin.ch/rest/services/profile.json"
 WORLDCOVER = "/vsicurl/https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_{}_Map.tif"
 UA = {"User-Agent": "split-decision", "Content-Type": "application/x-www-form-urlencoded"}
-CAMPI = ["gid", "n", "pts", "z", "s", "sv", "a", "b", "up", "reg", "lato"]
+# "pts" manca nelle gite la cui traccia non si può pubblicare: al suo posto "capi", cima e partenza come luoghi
+CAMPI = ["gid", "n", "pts", "capi", "z", "s", "sv", "a", "b", "up", "reg", "lato"]
 
 
 # --- coordinate: formule approssimate di swisstopo, le stesse con cui sono scritti i punti di tratti.json ---
@@ -430,7 +431,7 @@ def leggi_tratti(nome):
 
 
 def scrivi_tratti(nome, tratti):
-    riga = lambda t: json.dumps({k: t[k] for k in CAMPI}, ensure_ascii=False, separators=(",", ":"))
+    riga = lambda t: json.dumps({k: t[k] for k in CAMPI if k in t}, ensure_ascii=False, separators=(",", ":"))
     (RADICE / "dati" / nome).write_text("[\n" + ",\n".join(riga(t) for t in tratti) + "\n]\n", encoding="utf-8")
 
 
@@ -456,7 +457,7 @@ def main():
         scrivi_tratti("tratti_dolce.json", [t for t in leggi_tratti("tratti_dolce.json") if t["gid"] != gid])
         return print(gid, "da", tratti[k]["z"][0], "a", tratti[k]["z"][-1], "m,", tratti[k]["n"], "punti")
     catalogo = {g["gid"]: g for g in json.loads((RADICE / "dati" / "catalogo.json").read_text(encoding="utf-8"))}
-    scelti = [t for t in tratti if not resto or t["gid"] in resto]
+    scelti = [t for t in tratti if (not resto or t["gid"] in resto) and "pts" in t]   # senza la linea non c'è niente da rifare
     if cosa == "verifica":
         for t in scelti:
             pd, zd = linea_di(t); m = misura(pd, zd, *griglia(terreno, pd))

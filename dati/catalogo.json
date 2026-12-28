@@ -9245,5 +9245,2580 @@
    "piano_m": 0,
    "tratti": []
   }
+ },
+ {
+  "gid": "monte-cazzola-dall-alpe-devero-48339",
+  "nome": "Monte Cazzola",
+  "variante": "Dall'alpe Devero",
+  "area": "Ossola e Sempione",
+  "zona": "Devero - Piemonte",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S2 / PD-",
+  "dislivello": "700",
+  "esposizione": "NE",
+  "partenza": "Alpe Dèvero",
+  "auto_min": 140,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 860,
+  "linea_fonte": "traccia GPS",
+  "c2c": "https://www.camptocamp.org/routes/48339",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=3476",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 140,
+   "traverso_max_m": 140,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": [
+    {
+     "da_m": 3000,
+     "lungo_m": 140,
+     "quota": [
+      1672,
+      1683
+     ],
+     "trav_max": 23,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 6.2,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    }
+   ]
+  },
+  "uscita": {
+   "id": 1076928,
+   "autore": "Giancarlo Langini",
+   "data": "2019-02-05",
+   "licenza": "CC BY-NC-ND 3.0"
+  }
+ },
+ {
+  "gid": "costa-muanda-dal-tracciolino-oropa-206977",
+  "nome": "Costa Muanda",
+  "variante": "dal Tracciolino (Oropa)",
+  "area": "Biellese e Valsesia",
+  "zona": "Biellese - Piemonte",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S3 / PD-",
+  "dislivello": "890",
+  "esposizione": "NE",
+  "partenza": "Oropa",
+  "auto_min": 103,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 220,
+  "linea_fonte": "traccia GPS",
+  "c2c": "https://www.camptocamp.org/routes/206977",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2659",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 0,
+   "traverso_max_m": 0,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": []
+  },
+  "uscita": {
+   "id": 206979,
+   "autore": "Paolo Recalcati",
+   "data": "2010-02-27",
+   "licenza": "CC BY-NC-ND 3.0"
+  }
+ },
+ {
+  "gid": "passo-di-tartano-per-la-casera-porcile-49854",
+  "nome": "Passo di Tartano",
+  "variante": "per la Casera Porcile",
+  "area": "Lario, Valtellina, Orobie",
+  "zona": "Val Tartano - Valtellina",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S2 / PD-",
+  "dislivello": "810",
+  "esposizione": "NE",
+  "partenza": "Val Lunga (Tartano SO)",
+  "auto_min": 136,
+  "auto_stimata": false,
+  "discesa_classe": "giallo",
+  "push_m": 1580,
+  "linea_fonte": "traccia GPS",
+  "c2c": "https://www.camptocamp.org/routes/49854",
+  "fonte_url": "https://www.caisem.org/sezione/gite.asp?pr=S#837",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 560,
+   "traverso_max_m": 280,
+   "aperto_m": 420,
+   "forte_m": 0,
+   "piano_m": 260,
+   "tratti": [
+    {
+     "da_m": 2320,
+     "lungo_m": 140,
+     "quota": [
+      1507,
+      1519
+     ],
+     "trav_max": 24,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 5.5,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 3120,
+     "lungo_m": 280,
+     "quota": [
+      1436,
+      1453
+     ],
+     "trav_max": 25,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 140,
+     "pendenza_traccia": 3.4,
+     "valle": "sinistra",
+     "bosco_pct": 20
+    },
+    {
+     "da_m": 3520,
+     "lungo_m": 140,
+     "quota": [
+      1411,
+      1420
+     ],
+     "trav_max": 26,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 100,
+     "pendenza_traccia": 0.4,
+     "valle": "sinistra",
+     "bosco_pct": 24
+    }
+   ]
+  },
+  "uscita": {
+   "id": 1735243,
+   "autore": "cimaxi",
+   "data": "2025-02-11",
+   "licenza": "CC BY-NC-ND 3.0"
+  }
+ },
+ {
+  "gid": "monte-bo-di-valsesia-bo-valsesiano-da-rassa-203348",
+  "nome": "Monte Bo di Valsesia / Bo Valsesiano",
+  "variante": "da Rassa",
+  "area": "Biellese e Valsesia",
+  "zona": "Valsesia",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S3 / PD-",
+  "dislivello": "1150",
+  "esposizione": "NW",
+  "partenza": "Rassa (Valsesia)",
+  "auto_min": 124,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 260,
+  "linea_fonte": "traccia GPS",
+  "c2c": "https://www.camptocamp.org/routes/203348",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2660",
+  "extra": null,
+  "avvisi": [
+   "ultima uscita CAI nel 2015; relazioni recenti solo su altri itinerari della stessa cima o zona"
+  ],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 240,
+   "traverso_max_m": 140,
+   "aperto_m": 240,
+   "forte_m": 20,
+   "piano_m": 80,
+   "tratti": [
+    {
+     "da_m": 2200,
+     "lungo_m": 100,
+     "quota": [
+      1605,
+      1620
+     ],
+     "trav_max": 23,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 10.4,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4580,
+     "lungo_m": 140,
+     "quota": [
+      925,
+      933
+     ],
+     "trav_max": 30,
+     "trav_medio": 28,
+     "forte_m": 20,
+     "piano_m": 80,
+     "pendenza_traccia": -0.1,
+     "valle": "sinistra",
+     "bosco_pct": 41
+    }
+   ]
+  },
+  "uscita": {
+   "id": 598312,
+   "autore": "luca colombo",
+   "data": "2015-02-08",
+   "licenza": "CC BY-NC-ND 3.0"
+  }
+ },
+ {
+  "gid": "cima-dell-asnas-dalla-bocchetta-di-sessera-113353",
+  "nome": "Cima dell'Asnas",
+  "variante": "dalla Bocchetta di Sessera",
+  "area": "Biellese e Valsesia",
+  "zona": "Tavigliano - Piemonte",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S2 / PD+",
+  "dislivello": "1060",
+  "esposizione": "Sud",
+  "partenza": "Bocchetta di Sessera",
+  "auto_min": 112,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 820,
+  "linea_fonte": "GPX Scuola Righini",
+  "c2c": "https://www.camptocamp.org/routes/113353",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=3475",
+  "extra": null,
+  "avvisi": [
+   "misure e voto vengono dalla traccia della Scuola Righini, che non è pubblicata qui: va dal fondovalle del Sessera (1184 m) a 1907 m. Mancano gli ultimi 132 m fino alla cima (2039 m) e il tratto dalla Bocchetta, che al ritorno è in risalita"
+  ],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1620,
+   "traverso_max_m": 500,
+   "aperto_m": 0,
+   "forte_m": 140,
+   "piano_m": 220,
+   "tratti": [
+    {
+     "da_m": 2300,
+     "lungo_m": 140,
+     "quota": [
+      1389,
+      1398
+     ],
+     "trav_max": 29,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 6.1,
+     "valle": "destra",
+     "bosco_pct": 87
+    },
+    {
+     "da_m": 2480,
+     "lungo_m": 200,
+     "quota": [
+      1359,
+      1382
+     ],
+     "trav_max": 30,
+     "trav_medio": 27,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 5.7,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 2720,
+     "lungo_m": 500,
+     "quota": [
+      1309,
+      1356
+     ],
+     "trav_max": 30,
+     "trav_medio": 26,
+     "forte_m": 20,
+     "piano_m": 100,
+     "pendenza_traccia": 6.2,
+     "valle": "destra",
+     "bosco_pct": 96
+    },
+    {
+     "da_m": 3260,
+     "lungo_m": 200,
+     "quota": [
+      1282,
+      1302
+     ],
+     "trav_max": 26,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 6.1,
+     "valle": "sinistra",
+     "bosco_pct": 69
+    },
+    {
+     "da_m": 3520,
+     "lungo_m": 100,
+     "quota": [
+      1274,
+      1278
+     ],
+     "trav_max": 22,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 3.8,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 3660,
+     "lungo_m": 480,
+     "quota": [
+      1214,
+      1260
+     ],
+     "trav_max": 32,
+     "trav_medio": 28,
+     "forte_m": 120,
+     "piano_m": 20,
+     "pendenza_traccia": 6.2,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    }
+   ]
+  },
+  "senza_linea": true,
+  "sotto_cima": true
+ },
+ {
+  "gid": "monte-generoso-dalla-val-d-intelvi-con-traversata-al-monte-c-50370",
+  "nome": "Monte Generoso",
+  "variante": "dalla Val d' Intelvi con traversata al Monte Crocione",
+  "area": "Lario, Valtellina, Orobie",
+  "zona": "Menaggio (Como)",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S3 / PD-",
+  "dislivello": "900",
+  "esposizione": "NE",
+  "partenza": "Casasco d'Intelvi, loc. La Bolla",
+  "auto_min": 93,
+  "auto_stimata": false,
+  "discesa_classe": "rosso",
+  "push_m": 6020,
+  "linea_fonte": "traccia GPS",
+  "c2c": "https://www.camptocamp.org/routes/50370",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2421",
+  "extra": null,
+  "avvisi": [
+   "la linea misurata copre 594 m su 900 di dislivello: da verificare"
+  ],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 340,
+   "traverso_max_m": 100,
+   "aperto_m": 260,
+   "forte_m": 0,
+   "piano_m": 20,
+   "tratti": [
+    {
+     "da_m": 1640,
+     "lungo_m": 80,
+     "quota": [
+      1161,
+      1166
+     ],
+     "trav_max": 29,
+     "trav_medio": 28,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 5.2,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 4780,
+     "lungo_m": 100,
+     "quota": [
+      1381,
+      1395
+     ],
+     "trav_max": 25,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 9.3,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 7260,
+     "lungo_m": 80,
+     "quota": [
+      1474,
+      1483
+     ],
+     "trav_max": 23,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 9.4,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 7560,
+     "lungo_m": 80,
+     "quota": [
+      1425,
+      1434
+     ],
+     "trav_max": 22,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 8.6,
+     "valle": "destra",
+     "bosco_pct": 0
+    }
+   ]
+  },
+  "uscita": {
+   "id": 493828,
+   "autore": "Paolo Recalcati",
+   "data": "2014-02-14",
+   "licenza": "CC BY-NC-ND 3.0"
+  }
+ },
+ {
+  "gid": "monte-valgussera-da-foppolo-per-le-piste-46149",
+  "nome": "Monte Valgussera",
+  "variante": "Da Foppolo per le piste",
+  "area": "Lario, Valtellina, Orobie",
+  "zona": "Monte Valgussera - Foppolo",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S2 / F",
+  "dislivello": "550",
+  "esposizione": "SE",
+  "partenza": "Foppolo",
+  "auto_min": 115,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 160,
+  "linea_fonte": "traccia GPS",
+  "c2c": "https://www.camptocamp.org/routes/46149",
+  "fonte_url": "https://www.caisem.org/sezione/gite.asp?pr=S#747",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 0,
+   "traverso_max_m": 0,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": []
+  },
+  "uscita": {
+   "id": 617280,
+   "autore": "Davide Ghisleni",
+   "data": "2015-04-04",
+   "licenza": "CC BY-NC-ND 3.0"
+  }
+ },
+ {
+  "gid": "piano-dei-cavalli-da-isola-265245",
+  "nome": "Piano dei Cavalli",
+  "variante": "Da Isola",
+  "area": "Spluga, S. Bernardino, Avers",
+  "zona": "Spluga, S. Bernardino, Avers",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S2 / PD-",
+  "dislivello": "930",
+  "esposizione": "NE",
+  "partenza": "Isola - Madesimo SO",
+  "auto_min": 155,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 300,
+  "linea_fonte": "traccia GPS",
+  "c2c": "https://www.camptocamp.org/routes/265245",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 3 uscite dal 2022, vicino a impianti",
+  "avvisi": [
+   "la traccia si ferma a 2136 m: gli ultimi 40 m fino alla cima (2176 m) non sono nel voto"
+  ],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 200,
+   "traverso_max_m": 200,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 40,
+   "tratti": [
+    {
+     "da_m": 1820,
+     "lungo_m": 200,
+     "quota": [
+      1674,
+      1690
+     ],
+     "trav_max": 30,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 5.7,
+     "valle": "destra",
+     "bosco_pct": 100
+    }
+   ]
+  },
+  "uscita": {
+   "id": 487275,
+   "autore": "Paolo Recalcati",
+   "data": "2014-01-15",
+   "licenza": "CC BY-NC-ND 3.0"
+  },
+  "sotto_cima": true
+ },
+ {
+  "gid": "pizzo-meriggio-per-i-campelli-di-albosaggia-46546",
+  "nome": "Pizzo Meriggio",
+  "variante": "Per i Campelli di Albosaggia",
+  "area": "Lario, Valtellina, Orobie",
+  "zona": "Valtellina - Sondrio",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S2 / PD-",
+  "dislivello": "1000",
+  "esposizione": "N",
+  "partenza": "Campelli di Sotto (Albosaggia SO)",
+  "auto_min": 152,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 540,
+  "linea_fonte": "traccia GPS",
+  "c2c": "https://www.camptocamp.org/routes/46546",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=3474",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 800,
+   "traverso_max_m": 420,
+   "aperto_m": 0,
+   "forte_m": 260,
+   "piano_m": 140,
+   "tratti": [
+    {
+     "da_m": 1880,
+     "lungo_m": 420,
+     "quota": [
+      2014,
+      2052
+     ],
+     "trav_max": 34,
+     "trav_medio": 30,
+     "forte_m": 220,
+     "piano_m": 100,
+     "pendenza_traccia": 5.6,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 3480,
+     "lungo_m": 380,
+     "quota": [
+      1653,
+      1698
+     ],
+     "trav_max": 31,
+     "trav_medio": 25,
+     "forte_m": 40,
+     "piano_m": 40,
+     "pendenza_traccia": 7.5,
+     "valle": "destra",
+     "bosco_pct": 100
+    }
+   ]
+  },
+  "uscita": {
+   "id": 486092,
+   "autore": "Giovanni Rovedatti",
+   "data": "2014-01-11",
+   "licenza": "CC BY-NC-ND 3.0"
+  }
+ },
+ {
+  "gid": "passo-di-porcile-per-la-casera-porcile-50463",
+  "nome": "Passo di Porcile",
+  "variante": "per la Casera Porcile",
+  "area": "Lario, Valtellina, Orobie",
+  "zona": "Orobie - Lombardia",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S3 / PD-",
+  "dislivello": "950",
+  "esposizione": "NW",
+  "partenza": "Val Lunga (Tartano SO)",
+  "auto_min": 136,
+  "auto_stimata": false,
+  "discesa_classe": "rosso",
+  "push_m": 3280,
+  "linea_fonte": "traccia GPS",
+  "c2c": "https://www.camptocamp.org/routes/50463",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2653",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 500,
+   "traverso_max_m": 280,
+   "aperto_m": 500,
+   "forte_m": 0,
+   "piano_m": 200,
+   "tratti": [
+    {
+     "da_m": 2720,
+     "lungo_m": 80,
+     "quota": [
+      2272,
+      2281
+     ],
+     "trav_max": 24,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 8.5,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 6760,
+     "lungo_m": 280,
+     "quota": [
+      1436,
+      1452
+     ],
+     "trav_max": 25,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 120,
+     "pendenza_traccia": 3.6,
+     "valle": "sinistra",
+     "bosco_pct": 23
+    },
+    {
+     "da_m": 7160,
+     "lungo_m": 140,
+     "quota": [
+      1413,
+      1422
+     ],
+     "trav_max": 26,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 80,
+     "pendenza_traccia": 0.4,
+     "valle": "sinistra",
+     "bosco_pct": 35
+    }
+   ]
+  },
+  "uscita": {
+   "id": 852214,
+   "autore": "Roberto Pozzoli",
+   "data": "2017-02-12",
+   "licenza": "CC BY-NC-ND 3.0"
+  }
+ },
+ {
+  "gid": "passo-di-salmurano-da-fenile",
+  "nome": "Passo di Salmurano",
+  "variante": "da Fenile",
+  "area": "Lario, Valtellina, Orobie",
+  "zona": "Lario, Valtellina, Orobie",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "780",
+  "esposizione": "N",
+  "partenza": "Fenile",
+  "auto_min": 139,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 880,
+  "linea_fonte": "traccia GPS",
+  "c2c": null,
+  "fonte_url": null,
+  "extra": null,
+  "avvisi": [
+   "la traccia ha pochi punti, uno ogni 60 m circa: le misure del terreno sono meno precise"
+  ],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 660,
+   "traverso_max_m": 240,
+   "aperto_m": 180,
+   "forte_m": 140,
+   "piano_m": 260,
+   "tratti": [
+    {
+     "da_m": 60,
+     "lungo_m": 180,
+     "quota": [
+      1990,
+      2002
+     ],
+     "trav_max": 41,
+     "trav_medio": 35,
+     "forte_m": 140,
+     "piano_m": 60,
+     "pendenza_traccia": 4.9,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2620,
+     "lungo_m": 240,
+     "quota": [
+      1379,
+      1394
+     ],
+     "trav_max": 27,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 80,
+     "pendenza_traccia": 4.5,
+     "valle": "destra",
+     "bosco_pct": 95
+    },
+    {
+     "da_m": 3460,
+     "lungo_m": 80,
+     "quota": [
+      1273,
+      1278
+     ],
+     "trav_max": 23,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 3.0,
+     "valle": "destra",
+     "bosco_pct": 88
+    },
+    {
+     "da_m": 3700,
+     "lungo_m": 160,
+     "quota": [
+      1254,
+      1266
+     ],
+     "trav_max": 26,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 80,
+     "pendenza_traccia": 4.9,
+     "valle": "destra",
+     "bosco_pct": 97
+    }
+   ]
+  },
+  "uscita": {
+   "id": 976215,
+   "autore": "cimaxi",
+   "data": "2018-03-02",
+   "licenza": "CC BY-NC-ND 3.0"
+  }
+ },
+ {
+  "gid": "monte-barbarossa-da-teveno-per-il-versante-e-46304",
+  "nome": "Monte Barbarossa",
+  "variante": "Da Teveno per il versante E",
+  "area": "Lario, Valtellina, Orobie",
+  "zona": "Val di Scalve",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S2 / PD",
+  "dislivello": "900",
+  "esposizione": "E",
+  "partenza": "Teveno (Val di Scalve BG)",
+  "auto_min": 120,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 880,
+  "linea_fonte": "traccia GPS",
+  "c2c": "https://www.camptocamp.org/routes/46304",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2624",
+  "extra": null,
+  "avvisi": [
+   "ultima uscita CAI nel 2014; relazioni recenti solo su altri itinerari della stessa cima o zona",
+   "la traccia si ferma a 2111 m: gli ultimi 37 m fino alla cima (2148 m) non sono nel voto"
+  ],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 80,
+   "traverso_max_m": 80,
+   "aperto_m": 80,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": [
+    {
+     "da_m": 2360,
+     "lungo_m": 80,
+     "quota": [
+      1580,
+      1590
+     ],
+     "trav_max": 29,
+     "trav_medio": 27,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 9.3,
+     "valle": "sinistra",
+     "bosco_pct": 17
+    }
+   ]
+  },
+  "uscita": {
+   "id": 1266308,
+   "autore": "Paolo Recalcati",
+   "data": "2020-12-13",
+   "licenza": "CC BY-NC-ND 3.0"
+  },
+  "sotto_cima": true
+ },
+ {
+  "gid": "monte-lago-per-l-alpe-piazza-47639",
+  "nome": "Monte Lago",
+  "variante": "Per l'Alpe Piazza",
+  "area": "Lario, Valtellina, Orobie",
+  "zona": "Orobie - Italia",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S3 / PD+",
+  "dislivello": "1200",
+  "esposizione": "W",
+  "partenza": "Albaredo (Morbegno SO)",
+  "auto_min": 125,
+  "auto_stimata": false,
+  "discesa_classe": "giallo",
+  "push_m": 740,
+  "linea_fonte": "traccia GPS",
+  "c2c": "https://www.camptocamp.org/routes/47639",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2744",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 900,
+   "traverso_max_m": 520,
+   "aperto_m": 160,
+   "forte_m": 740,
+   "piano_m": 300,
+   "tratti": [
+    {
+     "da_m": 880,
+     "lungo_m": 160,
+     "quota": [
+      1999,
+      2014
+     ],
+     "trav_max": 33,
+     "trav_medio": 29,
+     "forte_m": 80,
+     "piano_m": 80,
+     "pendenza_traccia": -0.1,
+     "valle": "sinistra",
+     "bosco_pct": 41
+    },
+    {
+     "da_m": 3560,
+     "lungo_m": 220,
+     "quota": [
+      1432,
+      1443
+     ],
+     "trav_max": 46,
+     "trav_medio": 38,
+     "forte_m": 180,
+     "piano_m": 140,
+     "pendenza_traccia": 1.1,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 3820,
+     "lungo_m": 520,
+     "quota": [
+      1371,
+      1430
+     ],
+     "trav_max": 47,
+     "trav_medio": 39,
+     "forte_m": 480,
+     "piano_m": 80,
+     "pendenza_traccia": 6.9,
+     "valle": "sinistra",
+     "bosco_pct": 80
+    }
+   ]
+  },
+  "uscita": {
+   "id": 1282123,
+   "autore": "Mame Bonacina",
+   "data": "2021-02-14",
+   "licenza": "CC BY-NC-ND 3.0"
+  }
+ },
+ {
+  "gid": "punta-palasina-punta-da-estoul-53106",
+  "nome": "Punta Palasina",
+  "variante": "Punta da Estoul",
+  "area": "Valle d'Aosta",
+  "zona": "Val D'Ayas - Val D'Aosta",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S2 / PD-",
+  "dislivello": "920",
+  "esposizione": "SE",
+  "partenza": "Estoul",
+  "auto_min": 137,
+  "auto_stimata": false,
+  "discesa_classe": "giallo",
+  "push_m": 1180,
+  "linea_fonte": "traccia GPS",
+  "c2c": "https://www.camptocamp.org/routes/53106",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2720",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1380,
+   "traverso_max_m": 820,
+   "aperto_m": 1380,
+   "forte_m": 780,
+   "piano_m": 380,
+   "tratti": [
+    {
+     "da_m": 1180,
+     "lungo_m": 80,
+     "quota": [
+      2482,
+      2492
+     ],
+     "trav_max": 36,
+     "trav_medio": 27,
+     "forte_m": 40,
+     "piano_m": 0,
+     "pendenza_traccia": 10.3,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2480,
+     "lungo_m": 200,
+     "quota": [
+      2264,
+      2287
+     ],
+     "trav_max": 32,
+     "trav_medio": 27,
+     "forte_m": 60,
+     "piano_m": 40,
+     "pendenza_traccia": 6.9,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2940,
+     "lungo_m": 820,
+     "quota": [
+      2172,
+      2240
+     ],
+     "trav_max": 49,
+     "trav_medio": 33,
+     "forte_m": 680,
+     "piano_m": 300,
+     "pendenza_traccia": 3.8,
+     "valle": "destra",
+     "bosco_pct": 24
+    },
+    {
+     "da_m": 3900,
+     "lungo_m": 280,
+     "quota": [
+      2144,
+      2166
+     ],
+     "trav_max": 28,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 4.9,
+     "valle": "destra",
+     "bosco_pct": 28
+    }
+   ]
+  },
+  "uscita": {
+   "id": 1171940,
+   "autore": "BertrandSemelet",
+   "data": "2020-01-02",
+   "licenza": "CC BY-NC-ND 3.0"
+  }
+ },
+ {
+  "gid": "pizzo-della-sancia-piz-de-montagnia-per-la-valle-della-sanci-51683",
+  "nome": "Pizzo della Sancia / Piz de Montagnia",
+  "variante": "Per la Valle della Sancia",
+  "area": "Spluga, S. Bernardino, Avers",
+  "zona": "Valle della Sancia - Lombardia",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S3 / PD",
+  "dislivello": "1150",
+  "esposizione": "E",
+  "partenza": "Starleggia (Campodolcino - SO)",
+  "auto_min": 159,
+  "auto_stimata": false,
+  "discesa_classe": "giallo",
+  "push_m": 1540,
+  "linea_fonte": "traccia GPS",
+  "c2c": "https://www.camptocamp.org/routes/51683",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2650",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1220,
+   "traverso_max_m": 320,
+   "aperto_m": 320,
+   "forte_m": 520,
+   "piano_m": 460,
+   "tratti": [
+    {
+     "da_m": 1420,
+     "lungo_m": 140,
+     "quota": [
+      2140,
+      2148
+     ],
+     "trav_max": 25,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 100,
+     "pendenza_traccia": 1.4,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 1740,
+     "lungo_m": 80,
+     "quota": [
+      2118,
+      2127
+     ],
+     "trav_max": 38,
+     "trav_medio": 31,
+     "forte_m": 40,
+     "piano_m": 0,
+     "pendenza_traccia": 9.2,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3480,
+     "lungo_m": 100,
+     "quota": [
+      1831,
+      1837
+     ],
+     "trav_max": 22,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 5.3,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4460,
+     "lungo_m": 320,
+     "quota": [
+      1686,
+      1710
+     ],
+     "trav_max": 38,
+     "trav_medio": 31,
+     "forte_m": 200,
+     "piano_m": 120,
+     "pendenza_traccia": 4.8,
+     "valle": "sinistra",
+     "bosco_pct": 99
+    },
+    {
+     "da_m": 4820,
+     "lungo_m": 240,
+     "quota": [
+      1665,
+      1683
+     ],
+     "trav_max": 36,
+     "trav_medio": 31,
+     "forte_m": 140,
+     "piano_m": 80,
+     "pendenza_traccia": 4.6,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 5100,
+     "lungo_m": 160,
+     "quota": [
+      1628,
+      1646
+     ],
+     "trav_max": 45,
+     "trav_medio": 38,
+     "forte_m": 140,
+     "piano_m": 80,
+     "pendenza_traccia": 3.5,
+     "valle": "destra",
+     "bosco_pct": 98
+    },
+    {
+     "da_m": 5400,
+     "lungo_m": 180,
+     "quota": [
+      1573,
+      1594
+     ],
+     "trav_max": 24,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 7.5,
+     "valle": "destra",
+     "bosco_pct": 97
+    }
+   ]
+  },
+  "uscita": {
+   "id": 1307305,
+   "autore": "Giorgio Galvani",
+   "data": "2021-04-25",
+   "licenza": "CC BY-NC-ND 3.0"
+  }
+ },
+ {
+  "gid": "feil-da-stierva-con-discesa-su-tifencastel-325026",
+  "nome": "Feil",
+  "variante": "da Stierva con discesa su Tifencastel",
+  "area": "Spluga, S. Bernardino, Avers",
+  "zona": "Spluga, S. Bernardino, Avers",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S3 / PD-",
+  "dislivello": "1200",
+  "esposizione": "",
+  "partenza": "Tiefencastel",
+  "auto_min": 166,
+  "auto_stimata": true,
+  "discesa_classe": "rosso",
+  "push_m": 2520,
+  "linea_fonte": "traccia GPS",
+  "c2c": "https://www.camptocamp.org/routes/325026",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 3 uscite dal 2022",
+  "avvisi": [
+   "la linea misurata copre 1633 m su 1200 di dislivello: da verificare",
+   "la traccia si ferma a 2500 m: gli ultimi 51 m fino alla cima (2551 m) non sono nel voto"
+  ],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 500,
+   "traverso_max_m": 260,
+   "aperto_m": 260,
+   "forte_m": 0,
+   "piano_m": 80,
+   "tratti": [
+    {
+     "da_m": 3180,
+     "lungo_m": 160,
+     "quota": [
+      1886,
+      1908
+     ],
+     "trav_max": 30,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 7.5,
+     "valle": "sinistra",
+     "bosco_pct": 99
+    },
+    {
+     "da_m": 6540,
+     "lungo_m": 260,
+     "quota": [
+      1264,
+      1283
+     ],
+     "trav_max": 24,
+     "trav_medio": 22,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 4.6,
+     "valle": "sinistra",
+     "bosco_pct": 21
+    },
+    {
+     "da_m": 9440,
+     "lungo_m": 80,
+     "quota": [
+      902,
+      909
+     ],
+     "trav_max": 27,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 3.8,
+     "valle": "sinistra",
+     "bosco_pct": 74
+    }
+   ]
+  },
+  "uscita": {
+   "id": 325044,
+   "autore": "Giovanni Rovedatti",
+   "data": "2012-02-04",
+   "licenza": "CC BY-NC-ND 3.0"
+  },
+  "sotto_cima": true
+ },
+ {
+  "gid": "monte-colombana-per-le-baite-bugione-47637",
+  "nome": "Monte Colombana",
+  "variante": "per le Baite Bugione",
+  "area": "Lario, Valtellina, Orobie",
+  "zona": "Orobie - Lombardia",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S3 / PD+",
+  "dislivello": "1080",
+  "esposizione": "E",
+  "partenza": "Castello (Val Gerola)",
+  "auto_min": 136,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 40,
+  "linea_fonte": "traccia GPS",
+  "c2c": "https://www.camptocamp.org/routes/47637",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2854",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 160,
+   "traverso_max_m": 160,
+   "aperto_m": 0,
+   "forte_m": 20,
+   "piano_m": 20,
+   "tratti": [
+    {
+     "da_m": 2660,
+     "lungo_m": 160,
+     "quota": [
+      1439,
+      1457
+     ],
+     "trav_max": 30,
+     "trav_medio": 24,
+     "forte_m": 20,
+     "piano_m": 20,
+     "pendenza_traccia": 8.5,
+     "valle": "sinistra",
+     "bosco_pct": 86
+    }
+   ]
+  },
+  "uscita": {
+   "id": 244701,
+   "autore": "Giovanni Rovedatti",
+   "data": "2010-11-27",
+   "licenza": "CC BY-NC-ND 3.0"
+  }
+ },
+ {
+  "gid": "cima-di-val-pianella-cima-occidentale-di-piazzotti-dalla-val-52090",
+  "nome": "Cima di Val Pianella / Cima Occidentale di Piazzotti",
+  "variante": "Dalla Val Pianella, discesa dalla Val Salmurano",
+  "area": "Lario, Valtellina, Orobie",
+  "zona": "Val Gerola",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S4 / AD-",
+  "dislivello": "870",
+  "esposizione": "E",
+  "partenza": "Piani dell'Avaro (Cusio BG)",
+  "auto_min": 123,
+  "auto_stimata": false,
+  "discesa_classe": "rosso",
+  "push_m": 720,
+  "linea_fonte": "traccia GPS",
+  "c2c": "https://www.camptocamp.org/routes/52090",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2398",
+  "extra": null,
+  "avvisi": [
+   "grado S4 / AD-, oltre BS"
+  ],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 0,
+   "traverso_max_m": 0,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 0,
+   "tratti": []
+  },
+  "uscita": {
+   "id": 1890160,
+   "autore": "berus",
+   "data": "2026-04-02",
+   "licenza": "CC BY-NC-ND 3.0"
+  }
+ },
+ {
+  "gid": "monte-ponteranica-orientale-per-la-casera-pescegallo-lago-49772",
+  "nome": "Monte Ponteranica Orientale",
+  "variante": "per la Casera Pescegallo Lago",
+  "area": "Lario, Valtellina, Orobie",
+  "zona": "Gerola alta - Lombardia",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S4 / AD",
+  "dislivello": "924",
+  "esposizione": "Nord",
+  "partenza": "Pescegallo (Val Gerola SO)",
+  "auto_min": 139,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 1020,
+  "linea_fonte": "traccia GPS",
+  "c2c": "https://www.camptocamp.org/routes/49772",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2850",
+  "extra": null,
+  "avvisi": [
+   "grado S4 / AD, oltre BS"
+  ],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1640,
+   "traverso_max_m": 400,
+   "aperto_m": 1020,
+   "forte_m": 460,
+   "piano_m": 720,
+   "tratti": [
+    {
+     "da_m": 1220,
+     "lungo_m": 120,
+     "quota": [
+      1982,
+      1992
+     ],
+     "trav_max": 31,
+     "trav_medio": 28,
+     "forte_m": 40,
+     "piano_m": 40,
+     "pendenza_traccia": 7.6,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 1600,
+     "lungo_m": 100,
+     "quota": [
+      1912,
+      1919
+     ],
+     "trav_max": 28,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 2.2,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2300,
+     "lungo_m": 400,
+     "quota": [
+      1790,
+      1803
+     ],
+     "trav_max": 31,
+     "trav_medio": 26,
+     "forte_m": 40,
+     "piano_m": 280,
+     "pendenza_traccia": 1.4,
+     "valle": "destra",
+     "bosco_pct": 13
+    },
+    {
+     "da_m": 2740,
+     "lungo_m": 220,
+     "quota": [
+      1791,
+      1807
+     ],
+     "trav_max": 45,
+     "trav_medio": 36,
+     "forte_m": 160,
+     "piano_m": 140,
+     "pendenza_traccia": 0.3,
+     "valle": "destra",
+     "bosco_pct": 46
+    },
+    {
+     "da_m": 3020,
+     "lungo_m": 180,
+     "quota": [
+      1758,
+      1774
+     ],
+     "trav_max": 29,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 80,
+     "pendenza_traccia": 2.3,
+     "valle": "destra",
+     "bosco_pct": 9
+    },
+    {
+     "da_m": 3240,
+     "lungo_m": 180,
+     "quota": [
+      1740,
+      1762
+     ],
+     "trav_max": 37,
+     "trav_medio": 32,
+     "forte_m": 100,
+     "piano_m": 40,
+     "pendenza_traccia": 7.2,
+     "valle": "destra",
+     "bosco_pct": 74
+    },
+    {
+     "da_m": 3460,
+     "lungo_m": 140,
+     "quota": [
+      1724,
+      1731
+     ],
+     "trav_max": 31,
+     "trav_medio": 29,
+     "forte_m": 20,
+     "piano_m": 40,
+     "pendenza_traccia": 5.9,
+     "valle": "sinistra",
+     "bosco_pct": 96
+    },
+    {
+     "da_m": 3640,
+     "lungo_m": 100,
+     "quota": [
+      1697,
+      1709
+     ],
+     "trav_max": 30,
+     "trav_medio": 29,
+     "forte_m": 20,
+     "piano_m": 0,
+     "pendenza_traccia": 10.1,
+     "valle": "destra",
+     "bosco_pct": 90
+    },
+    {
+     "da_m": 4080,
+     "lungo_m": 200,
+     "quota": [
+      1627,
+      1642
+     ],
+     "trav_max": 31,
+     "trav_medio": 28,
+     "forte_m": 80,
+     "piano_m": 60,
+     "pendenza_traccia": 5.0,
+     "valle": "destra",
+     "bosco_pct": 72
+    }
+   ]
+  },
+  "uscita": {
+   "id": 1853143,
+   "autore": "Riccardo Ugo",
+   "data": "2025-12-06",
+   "licenza": "CC BY-NC-ND 3.0"
+  }
+ },
+ {
+  "gid": "pointe-de-la-croix-par-le-vallon-d-arpy-et-le-col-de-la-croi-110685",
+  "nome": "Pointe de la Croix",
+  "variante": "Par le Vallon d'Arpy et le col de la Croix",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S3 / PD",
+  "dislivello": "820",
+  "esposizione": "N",
+  "partenza": "Arpy",
+  "auto_min": 167,
+  "auto_stimata": true,
+  "discesa_classe": "giallo",
+  "push_m": 1620,
+  "linea_fonte": "traccia GPS",
+  "c2c": "https://www.camptocamp.org/routes/110685",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 7 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 720,
+   "traverso_max_m": 380,
+   "aperto_m": 0,
+   "forte_m": 100,
+   "piano_m": 280,
+   "tratti": [
+    {
+     "da_m": 2160,
+     "lungo_m": 100,
+     "quota": [
+      2065,
+      2078
+     ],
+     "trav_max": 36,
+     "trav_medio": 30,
+     "forte_m": 80,
+     "piano_m": 40,
+     "pendenza_traccia": 0.8,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 3300,
+     "lungo_m": 140,
+     "quota": [
+      1870,
+      1885
+     ],
+     "trav_max": 31,
+     "trav_medio": 25,
+     "forte_m": 20,
+     "piano_m": 20,
+     "pendenza_traccia": 7.7,
+     "valle": "sinistra",
+     "bosco_pct": 99
+    },
+    {
+     "da_m": 4120,
+     "lungo_m": 100,
+     "quota": [
+      1742,
+      1751
+     ],
+     "trav_max": 24,
+     "trav_medio": 21,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 5.3,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 4460,
+     "lungo_m": 380,
+     "quota": [
+      1732,
+      1757
+     ],
+     "trav_max": 28,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 180,
+     "pendenza_traccia": 3.2,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    }
+   ]
+  },
+  "uscita": {
+   "id": 1613213,
+   "autore": "Franco Pecchio",
+   "data": "2024-01-28",
+   "licenza": "CC BY-NC-ND 3.0"
+  }
+ },
+ {
+  "gid": "monte-ponteranica-centrale-per-la-casera-pescegallo-lago-49031",
+  "nome": "Monte Ponteranica Centrale",
+  "variante": "per la Casera Pescegallo Lago",
+  "area": "Lario, Valtellina, Orobie",
+  "zona": "Lario, Valtellina, Orobie",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S3 / PD+",
+  "dislivello": "918",
+  "esposizione": "NW",
+  "partenza": "Pescegallo (Val Gerola SO)",
+  "auto_min": 139,
+  "auto_stimata": true,
+  "discesa_classe": "giallo",
+  "push_m": 600,
+  "linea_fonte": "traccia GPS",
+  "c2c": "https://www.camptocamp.org/routes/49031",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 3 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 940,
+   "traverso_max_m": 380,
+   "aperto_m": 500,
+   "forte_m": 380,
+   "piano_m": 380,
+   "tratti": [
+    {
+     "da_m": 1180,
+     "lungo_m": 120,
+     "quota": [
+      1910,
+      1927
+     ],
+     "trav_max": 28,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 6.5,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 1740,
+     "lungo_m": 380,
+     "quota": [
+      1786,
+      1799
+     ],
+     "trav_max": 43,
+     "trav_medio": 28,
+     "forte_m": 160,
+     "piano_m": 220,
+     "pendenza_traccia": 1.1,
+     "valle": "destra",
+     "bosco_pct": 13
+    },
+    {
+     "da_m": 2340,
+     "lungo_m": 100,
+     "quota": [
+      1725,
+      1729
+     ],
+     "trav_max": 30,
+     "trav_medio": 28,
+     "forte_m": 20,
+     "piano_m": 60,
+     "pendenza_traccia": -0.2,
+     "valle": "destra",
+     "bosco_pct": 65
+    },
+    {
+     "da_m": 2860,
+     "lungo_m": 140,
+     "quota": [
+      1654,
+      1666
+     ],
+     "trav_max": 34,
+     "trav_medio": 33,
+     "forte_m": 140,
+     "piano_m": 40,
+     "pendenza_traccia": 6.2,
+     "valle": "sinistra",
+     "bosco_pct": 94
+    },
+    {
+     "da_m": 3080,
+     "lungo_m": 200,
+     "quota": [
+      1624,
+      1638
+     ],
+     "trav_max": 31,
+     "trav_medio": 28,
+     "forte_m": 60,
+     "piano_m": 40,
+     "pendenza_traccia": 4.4,
+     "valle": "destra",
+     "bosco_pct": 69
+    }
+   ]
+  },
+  "uscita": {
+   "id": 388715,
+   "autore": "Roberto Pozzoli",
+   "data": "2012-12-12",
+   "licenza": "CC BY-NC-ND 3.0"
+  }
+ },
+ {
+  "gid": "monte-croce-o-brun-da-saint-jacques",
+  "nome": "Monte Croce o Brun",
+  "variante": "da Saint Jacques per il Vallone di Nana",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "1205",
+  "esposizione": "S",
+  "partenza": "Saint Jacques",
+  "auto_min": 136,
+  "auto_stimata": true,
+  "discesa_classe": "giallo",
+  "push_m": 2160,
+  "linea_fonte": "traccia GPS",
+  "c2c": null,
+  "fonte_url": null,
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1540,
+   "traverso_max_m": 400,
+   "aperto_m": 420,
+   "forte_m": 240,
+   "piano_m": 440,
+   "tratti": [
+    {
+     "da_m": 740,
+     "lungo_m": 140,
+     "quota": [
+      2675,
+      2682
+     ],
+     "trav_max": 29,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 5.0,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2540,
+     "lungo_m": 200,
+     "quota": [
+      2363,
+      2385
+     ],
+     "trav_max": 28,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 7.8,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3820,
+     "lungo_m": 80,
+     "quota": [
+      2135,
+      2144
+     ],
+     "trav_max": 29,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 20,
+     "pendenza_traccia": 6.6,
+     "valle": "sinistra",
+     "bosco_pct": 46
+    },
+    {
+     "da_m": 5600,
+     "lungo_m": 340,
+     "quota": [
+      1931,
+      1960
+     ],
+     "trav_max": 43,
+     "trav_medio": 30,
+     "forte_m": 140,
+     "piano_m": 120,
+     "pendenza_traccia": 4.5,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 6160,
+     "lungo_m": 100,
+     "quota": [
+      1889,
+      1891
+     ],
+     "trav_max": 27,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 2.9,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 6660,
+     "lungo_m": 400,
+     "quota": [
+      1823,
+      1845
+     ],
+     "trav_max": 33,
+     "trav_medio": 25,
+     "forte_m": 60,
+     "piano_m": 180,
+     "pendenza_traccia": 3.1,
+     "valle": "destra",
+     "bosco_pct": 92
+    },
+    {
+     "da_m": 7500,
+     "lungo_m": 120,
+     "quota": [
+      1766,
+      1778
+     ],
+     "trav_max": 26,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 7.7,
+     "valle": "destra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 7780,
+     "lungo_m": 160,
+     "quota": [
+      1737,
+      1748
+     ],
+     "trav_max": 32,
+     "trav_medio": 27,
+     "forte_m": 40,
+     "piano_m": 40,
+     "pendenza_traccia": 5.7,
+     "valle": "sinistra",
+     "bosco_pct": 92
+    }
+   ]
+  },
+  "uscita": {
+   "id": 1170083,
+   "autore": "Paolo Recalcati",
+   "data": "2019-12-30",
+   "licenza": "CC BY-NC-ND 3.0"
+  }
+ },
+ {
+  "gid": "monte-pedena-dalla-casera-monte-lago-47761",
+  "nome": "Monte Pedena",
+  "variante": "dalla Casera Monte Lago",
+  "area": "Lario, Valtellina, Orobie",
+  "zona": "Valle del Bitto di Albaredo Alpi Orobie Valtellinesi",
+  "paese": "Italia",
+  "livello": "MSA",
+  "labande": "S3 / PD+",
+  "dislivello": "890",
+  "esposizione": "NW",
+  "partenza": "Albaredo (Morbegno SO)",
+  "auto_min": 125,
+  "auto_stimata": false,
+  "discesa_classe": "rosso",
+  "push_m": 3800,
+  "linea_fonte": "traccia GPS",
+  "c2c": "https://www.camptocamp.org/routes/47761",
+  "fonte_url": "https://www.caisem.org/sezione/gite.asp?pr=S#706",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 2300,
+   "traverso_max_m": 1140,
+   "aperto_m": 0,
+   "forte_m": 1980,
+   "piano_m": 1300,
+   "tratti": [
+    {
+     "da_m": 5200,
+     "lungo_m": 600,
+     "quota": [
+      1488,
+      1518
+     ],
+     "trav_max": 45,
+     "trav_medio": 34,
+     "forte_m": 440,
+     "piano_m": 400,
+     "pendenza_traccia": 2.0,
+     "valle": "sinistra",
+     "bosco_pct": 99
+    },
+    {
+     "da_m": 5840,
+     "lungo_m": 1140,
+     "quota": [
+      1451,
+      1486
+     ],
+     "trav_max": 42,
+     "trav_medio": 35,
+     "forte_m": 1060,
+     "piano_m": 680,
+     "pendenza_traccia": 1.5,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    },
+    {
+     "da_m": 7120,
+     "lungo_m": 460,
+     "quota": [
+      1419,
+      1443
+     ],
+     "trav_max": 45,
+     "trav_medio": 36,
+     "forte_m": 380,
+     "piano_m": 200,
+     "pendenza_traccia": 2.7,
+     "valle": "sinistra",
+     "bosco_pct": 97
+    },
+    {
+     "da_m": 8460,
+     "lungo_m": 100,
+     "quota": [
+      1367,
+      1372
+     ],
+     "trav_max": 33,
+     "trav_medio": 32,
+     "forte_m": 100,
+     "piano_m": 20,
+     "pendenza_traccia": 5.0,
+     "valle": "sinistra",
+     "bosco_pct": 89
+    }
+   ]
+  },
+  "uscita": {
+   "id": 967067,
+   "autore": "Paolo Recalcati",
+   "data": "2018-02-04",
+   "licenza": "CC BY-NC-ND 3.0"
+  }
+ },
+ {
+  "gid": "quota-2787-piz-albana-da-silvaplana-per-l-alpe-secha-197460",
+  "nome": "quota 2787 (Piz Albana)",
+  "variante": "Da Silvaplana per l'alpe Secha",
+  "area": "Engadina e Bregaglia",
+  "zona": "Engadina e Bregaglia",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S3 / PD+",
+  "dislivello": "1000",
+  "esposizione": "SE",
+  "partenza": "Silvaplana",
+  "auto_min": 178,
+  "auto_stimata": true,
+  "discesa_classe": "verde",
+  "push_m": 120,
+  "linea_fonte": "traccia GPS",
+  "c2c": "https://www.camptocamp.org/routes/197460",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 3 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "pochi",
+   "traversi_m": 100,
+   "traverso_max_m": 100,
+   "aperto_m": 0,
+   "forte_m": 0,
+   "piano_m": 40,
+   "tratti": [
+    {
+     "da_m": 1560,
+     "lungo_m": 100,
+     "quota": [
+      2107,
+      2110
+     ],
+     "trav_max": 27,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": -0.5,
+     "valle": "sinistra",
+     "bosco_pct": 100
+    }
+   ]
+  },
+  "uscita": {
+   "id": 1072756,
+   "autore": "federica602",
+   "data": "2019-01-19",
+   "licenza": "CC BY-NC-ND 3.0"
+  }
+ },
+ {
+  "gid": "tete-entre-deux-sauts-traversata-vallon-di-malatra-vallon-di-51207",
+  "nome": "Tête Entre Deux Sauts",
+  "variante": "Traversata : vallon di Malatrà >> vallon di Armina - da Planpincieux",
+  "area": "Valle d'Aosta",
+  "zona": "Val Ferret, VdA",
+  "paese": "Italia",
+  "livello": "BS",
+  "labande": "S3 / PD+",
+  "dislivello": "1150",
+  "esposizione": "S",
+  "partenza": "Val Ferret - Planpincieux",
+  "auto_min": 168,
+  "auto_stimata": false,
+  "discesa_classe": "rosso",
+  "push_m": 3540,
+  "linea_fonte": "traccia GPS",
+  "c2c": "https://www.camptocamp.org/routes/51207",
+  "fonte_url": "https://www.caisem.org/sezione/gite.asp?pr=S#814",
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 540,
+   "traverso_max_m": 200,
+   "aperto_m": 540,
+   "forte_m": 120,
+   "piano_m": 220,
+   "tratti": [
+    {
+     "da_m": 800,
+     "lungo_m": 140,
+     "quota": [
+      2445,
+      2455
+     ],
+     "trav_max": 31,
+     "trav_medio": 27,
+     "forte_m": 20,
+     "piano_m": 60,
+     "pendenza_traccia": 4.3,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2800,
+     "lungo_m": 80,
+     "quota": [
+      2107,
+      2112
+     ],
+     "trav_max": 29,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 60,
+     "pendenza_traccia": 0.9,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2940,
+     "lungo_m": 200,
+     "quota": [
+      2077,
+      2098
+     ],
+     "trav_max": 32,
+     "trav_medio": 28,
+     "forte_m": 80,
+     "piano_m": 60,
+     "pendenza_traccia": 6.2,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3560,
+     "lungo_m": 120,
+     "quota": [
+      1990,
+      1998
+     ],
+     "trav_max": 30,
+     "trav_medio": 24,
+     "forte_m": 20,
+     "piano_m": 40,
+     "pendenza_traccia": 3.1,
+     "valle": "sinistra",
+     "bosco_pct": 6
+    }
+   ]
+  },
+  "uscita": {
+   "id": 1613610,
+   "autore": "o.laurendeau",
+   "data": "2024-01-24",
+   "licenza": "CC BY-NC-ND 3.0"
+  }
+ },
+ {
+  "gid": "cima-settentrionale-di-val-loga-da-montespluga-per-il-bivacc-126276",
+  "nome": "Cima settentrionale di Val Loga",
+  "variante": "da Montespluga per il Bivacco Cecchini",
+  "area": "Spluga, S. Bernardino, Avers",
+  "zona": "Spluga, S. Bernardino, Avers",
+  "paese": "Italia",
+  "livello": "MS",
+  "labande": "S3 / PD",
+  "dislivello": "1050",
+  "esposizione": "E",
+  "partenza": "Montespluga",
+  "auto_min": 148,
+  "auto_stimata": true,
+  "discesa_classe": "rosso",
+  "push_m": 2560,
+  "linea_fonte": "traccia GPS",
+  "c2c": "https://www.camptocamp.org/routes/126276",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 4 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1220,
+   "traverso_max_m": 680,
+   "aperto_m": 1220,
+   "forte_m": 300,
+   "piano_m": 420,
+   "tratti": [
+    {
+     "da_m": 620,
+     "lungo_m": 160,
+     "quota": [
+      2798,
+      2810
+     ],
+     "trav_max": 36,
+     "trav_medio": 28,
+     "forte_m": 40,
+     "piano_m": 80,
+     "pendenza_traccia": 4.6,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2840,
+     "lungo_m": 240,
+     "quota": [
+      2375,
+      2388
+     ],
+     "trav_max": 33,
+     "trav_medio": 27,
+     "forte_m": 100,
+     "piano_m": 140,
+     "pendenza_traccia": -0.3,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4820,
+     "lungo_m": 680,
+     "quota": [
+      2008,
+      2081
+     ],
+     "trav_max": 38,
+     "trav_medio": 28,
+     "forte_m": 160,
+     "piano_m": 120,
+     "pendenza_traccia": 6.2,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 5740,
+     "lungo_m": 140,
+     "quota": [
+      1975,
+      1979
+     ],
+     "trav_max": 26,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 80,
+     "pendenza_traccia": 3.0,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    }
+   ]
+  },
+  "uscita": {
+   "id": 1380812,
+   "autore": "Mame Bonacina",
+   "data": "2022-01-15",
+   "licenza": "CC BY-NC-ND 3.0"
+  }
+ },
+ {
+  "gid": "mont-fourchon-da-saint-rhemy",
+  "nome": "Mont Fourchon",
+  "variante": "da Saint Rhemy",
+  "area": "Valle d'Aosta",
+  "zona": "Valle d'Aosta",
+  "paese": "Italia",
+  "livello": null,
+  "labande": null,
+  "dislivello": "1200",
+  "esposizione": "S",
+  "partenza": "Saint Rhemy",
+  "auto_min": 162,
+  "auto_stimata": true,
+  "discesa_classe": "giallo",
+  "push_m": 2300,
+  "linea_fonte": "traccia GPS",
+  "c2c": null,
+  "fonte_url": null,
+  "extra": null,
+  "avvisi": [],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 1800,
+   "traverso_max_m": 1340,
+   "aperto_m": 460,
+   "forte_m": 460,
+   "piano_m": 640,
+   "tratti": [
+    {
+     "da_m": 840,
+     "lungo_m": 80,
+     "quota": [
+      2697,
+      2707
+     ],
+     "trav_max": 26,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 8.5,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2480,
+     "lungo_m": 100,
+     "quota": [
+      2300,
+      2310
+     ],
+     "trav_max": 36,
+     "trav_medio": 30,
+     "forte_m": 40,
+     "piano_m": 20,
+     "pendenza_traccia": 4.4,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 3900,
+     "lungo_m": 80,
+     "quota": [
+      1902,
+      1912
+     ],
+     "trav_max": 32,
+     "trav_medio": 28,
+     "forte_m": 40,
+     "piano_m": 20,
+     "pendenza_traccia": 6.8,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4680,
+     "lungo_m": 1340,
+     "quota": [
+      1740,
+      1859
+     ],
+     "trav_max": 37,
+     "trav_medio": 28,
+     "forte_m": 380,
+     "piano_m": 460,
+     "pendenza_traccia": 5.1,
+     "valle": "sinistra",
+     "bosco_pct": 92
+    },
+    {
+     "da_m": 6420,
+     "lungo_m": 120,
+     "quota": [
+      1714,
+      1717
+     ],
+     "trav_max": 25,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 60,
+     "pendenza_traccia": 1.8,
+     "valle": "destra",
+     "bosco_pct": 45
+    },
+    {
+     "da_m": 6660,
+     "lungo_m": 80,
+     "quota": [
+      1705,
+      1707
+     ],
+     "trav_max": 24,
+     "trav_medio": 23,
+     "forte_m": 0,
+     "piano_m": 80,
+     "pendenza_traccia": 1.6,
+     "valle": "destra",
+     "bosco_pct": 24
+    }
+   ]
+  },
+  "uscita": {
+   "id": 481993,
+   "autore": "Giovanni Rovedatti",
+   "data": "2013-12-23",
+   "licenza": "CC BY-NC-ND 3.0"
+  }
+ },
+ {
+  "gid": "tochuhorn-cresta-w-via-normale-51051",
+  "nome": "Tochuhorn",
+  "variante": "Cresta W (via normale)",
+  "area": "Ossola e Sempione",
+  "zona": "Ossola e Sempione",
+  "paese": "Svizzera",
+  "livello": "MS",
+  "labande": "S3 / PD",
+  "dislivello": "670",
+  "esposizione": "SW",
+  "partenza": "Simplonpass",
+  "auto_min": 139,
+  "auto_stimata": true,
+  "discesa_classe": "giallo",
+  "push_m": 1240,
+  "linea_fonte": "traccia GPS",
+  "c2c": "https://www.camptocamp.org/routes/51051",
+  "fonte_url": "",
+  "extra": "da Camptocamp, 3 uscite dal 2022",
+  "avvisi": [],
+  "traversi": {
+   "classe": "medi",
+   "traversi_m": 320,
+   "traverso_max_m": 220,
+   "aperto_m": 320,
+   "forte_m": 60,
+   "piano_m": 200,
+   "tratti": [
+    {
+     "da_m": 1640,
+     "lungo_m": 220,
+     "quota": [
+      2226,
+      2231
+     ],
+     "trav_max": 33,
+     "trav_medio": 26,
+     "forte_m": 20,
+     "piano_m": 160,
+     "pendenza_traccia": 1.1,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2420,
+     "lungo_m": 100,
+     "quota": [
+      2149,
+      2154
+     ],
+     "trav_max": 38,
+     "trav_medio": 30,
+     "forte_m": 40,
+     "piano_m": 40,
+     "pendenza_traccia": 3.1,
+     "valle": "destra",
+     "bosco_pct": 0
+    }
+   ]
+  },
+  "uscita": {
+   "id": 581935,
+   "autore": "tolo_68",
+   "data": "2014-11-23",
+   "licenza": "CC BY-NC-ND 3.0"
+  }
+ },
+ {
+  "gid": "maderhorn-da-egge-per-la-bodmertalli-111346",
+  "nome": "Mäderhorn",
+  "variante": "da Egge per la Bodmertälli",
+  "area": "Ossola e Sempione",
+  "zona": "Sempione - Svizzera / Valais",
+  "paese": "Svizzera",
+  "livello": "BS",
+  "labande": "S3 / AD-",
+  "dislivello": "1200",
+  "esposizione": "N",
+  "partenza": "Rothwald",
+  "auto_min": 147,
+  "auto_stimata": false,
+  "discesa_classe": "verde",
+  "push_m": 440,
+  "linea_fonte": "traccia GPS",
+  "c2c": "https://www.camptocamp.org/routes/111346",
+  "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2861",
+  "extra": null,
+  "avvisi": [
+   "grado S3 / AD-, oltre BS"
+  ],
+  "traversi": {
+   "classe": "lunghi",
+   "traversi_m": 860,
+   "traverso_max_m": 440,
+   "aperto_m": 720,
+   "forte_m": 100,
+   "piano_m": 120,
+   "tratti": [
+    {
+     "da_m": 980,
+     "lungo_m": 80,
+     "quota": [
+      2510,
+      2522
+     ],
+     "trav_max": 31,
+     "trav_medio": 27,
+     "forte_m": 20,
+     "piano_m": 0,
+     "pendenza_traccia": 10.4,
+     "valle": "sinistra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 2660,
+     "lungo_m": 440,
+     "quota": [
+      2101,
+      2159
+     ],
+     "trav_max": 38,
+     "trav_medio": 25,
+     "forte_m": 80,
+     "piano_m": 80,
+     "pendenza_traccia": 7.3,
+     "valle": "sinistra",
+     "bosco_pct": 29
+    },
+    {
+     "da_m": 3560,
+     "lungo_m": 80,
+     "quota": [
+      2007,
+      2011
+     ],
+     "trav_max": 28,
+     "trav_medio": 25,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 4.9,
+     "valle": "destra",
+     "bosco_pct": 46
+    },
+    {
+     "da_m": 4400,
+     "lungo_m": 120,
+     "quota": [
+      1795,
+      1808
+     ],
+     "trav_max": 29,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 7.4,
+     "valle": "destra",
+     "bosco_pct": 0
+    },
+    {
+     "da_m": 4960,
+     "lungo_m": 140,
+     "quota": [
+      1647,
+      1658
+     ],
+     "trav_max": 30,
+     "trav_medio": 26,
+     "forte_m": 0,
+     "piano_m": 40,
+     "pendenza_traccia": 5.4,
+     "valle": "destra",
+     "bosco_pct": 85
+    }
+   ]
+  },
+  "uscita": {
+   "id": 476592,
+   "autore": "Giancarlo Langini",
+   "data": "2013-12-01",
+   "licenza": "CC BY-NC-ND 3.0"
+  }
  }
 ]
