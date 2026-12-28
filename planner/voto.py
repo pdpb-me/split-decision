@@ -30,7 +30,7 @@ Colore della gita:
   Fuori dalla zona critica vale un grado in meno; la quota si sconta una volta sola, perché il grado cambia già con lei.
 Una gita rossa ha anche un grado di superamento (1-3), che non cambia il colore: dice quanta traccia è oltre i limiti, non
 quanto è probabile una valanga. 1 fino a 200 m, 2 oltre, 3 oltre 800 m o un quarto della traccia; 3 sempre con pericolo 4.
-Regola della cresta (REGOLE["cresta"], spenta se False). Quando la linea sta sul filo, cioè il terreno scende da tutte e due
+Regola della cresta (REGOLE["cresta"], scelta il 28 dicembre 2026; False la spegne). Quando la linea sta sul filo, cioè il terreno scende da tutte e due
 le parti (campo "cresta" dei tratti), un fianco ripido accanto e più basso della linea non è "oltre" ma "da valutare": la gita
 resta almeno gialla. Il fianco conta per intero se il bollettino dà neve ventata o cornici a quella quota ed esposizione, e
 sempre fuori dal filo, dove la linea taglia un pendio. Non vale per la linea meno ripida: sarebbero due sconti insieme.
@@ -60,7 +60,7 @@ REGOLE = {
     "giallo": {"p3_oltre_m": 20, "p3_sopra_critica_m": 60, "sopra_attenzione_m": 150,
                "p12_oltre_critica_m": 40, "p12_oltre_fuori_m": 100, "p12_forte_m": 20},
     "celle_min_sopra": 3,
-    "cresta": False,   # fianchi sotto il filo al massimo gialli: allenta il voto, si accende solo se lo si sceglie
+    "cresta": True,   # fianchi sotto il filo al massimo gialli; False per spegnerla
     "superamento": {"medio_m": 200, "alto_m": 800, "alto_pct": 25},
 }
 PASSO = 20
