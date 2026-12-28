@@ -102,13 +102,18 @@ def piemonte(gid, B, grezzi):
     b = [max(b[0], L[0]), max(b[1], L[1]), min(b[2], L[2]), min(b[3], L[3])]
     if b[0] >= b[2] or b[1] >= b[3]:
         return []
-    f = grezzi / "piemonte" / f"{gid}.tif"
-    if not f.exists():
-        dati = leggi(PIEMONTE + ",".join(map(str, b)))
-        if dati[:2] not in (b"II", b"MM"):
-            raise ValueError("Piemonte: risposta non valida " + repr(dati[:200]))
-        salva(f, dati)
-    return [f]
+    # il servizio dà al massimo 2048 punti per lato: un riquadro più alto o più largo si chiede a pezzi
+    lato, file = 2000 * 5, []
+    for i, x in enumerate(range(b[0], b[2], lato)):
+        for j, y in enumerate(range(b[1], b[3], lato)):
+            f = grezzi / "piemonte" / (f"{gid}.tif" if i == j == 0 else f"{gid}_{i}_{j}.tif")
+            if not f.exists():
+                dati = leggi(PIEMONTE + ",".join(map(str, (x, y, min(x + lato, b[2]), min(y + lato, b[3])))))
+                if dati[:2] not in (b"II", b"MM"):
+                    raise ValueError("Piemonte: risposta non valida " + repr(dati[:200]))
+                salva(f, dati)
+            file.append(f)
+    return file
 
 
 def valle_daosta(B, grezzi):
