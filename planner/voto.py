@@ -28,6 +28,8 @@ Colore della gita:
         pericolo 3: 35° su tutto il pendio (entro 70 m dalla traccia, o sopra se scarica sulla traccia)
         pericolo 4-5: sempre
   Fuori dalla zona critica vale un grado in meno; la quota si sconta una volta sola, perché il grado cambia già con lei.
+Una gita rossa ha anche un grado di superamento (1-3), che non cambia il colore: dice quanta traccia è oltre i limiti, non
+quanto è probabile una valanga. 1 fino a 200 m, 2 oltre, 3 oltre 800 m o un quarto della traccia; 3 sempre con pericolo 4.
 Per ogni gita si dice anche dove comincia il problema salendo: "dentro i limiti" fin dove non c'è niente da valutare,
 poi "da valutare", poi "oltre".
 I pendii ripidi sopra la traccia coperti da bosco (ESA WorldCover) non fanno scattare il rosso: contano come nota.
@@ -54,6 +56,7 @@ REGOLE = {
     "giallo": {"p3_oltre_m": 20, "p3_sopra_critica_m": 60, "sopra_attenzione_m": 150,
                "p12_oltre_critica_m": 40, "p12_oltre_fuori_m": 100, "p12_forte_m": 20},
     "celle_min_sopra": 3,
+    "superamento": {"medio_m": 200, "alto_m": 800, "alto_pct": 25},
 }
 PASSO = 20
 
@@ -170,6 +173,13 @@ def causa(oltre, over, up):
     dove = {d for d, *_ in oltre} | ({"traccia"} if over else set()) | ({"sopra"} if up else set())
     pend = [e[1] for e in oltre if e[0] != "traccia"] + [e[6] for e in up]
     return [sum(v for d, v in (("traccia", 1), ("sopra", 2), ("accanto", 4)) if d in dove), max(pend, default=0)]
+
+
+def superamento(metri, quattro, n, pend, R):
+    """quanto una gita rossa è oltre i limiti: metri (traccia oltre, oltre i 30° con pericolo 3, sotto pendii critici) e grado 1-3."""
+    tipo = next((i for i, m in enumerate(metri) if m), 0); m, pct = metri[tipo], round(100 * metri[tipo] / (n * PASSO)); S = R["superamento"]
+    grado = 3 if quattro or m > S["alto_m"] or pct >= S["alto_pct"] else 2 if m > S["medio_m"] else 1
+    return {"grado": grado, "m": m, "pct": pct, "tipo": ("oltre", "ripido", "sotto")[tipo], "pend": pend, "quattro": quattro}
 
 
 def valuta(t, reg, boll, R=REGOLE):
@@ -308,6 +318,7 @@ def valuta(t, reg, boll, R=REGOLE):
         # per il cursore sul profilo: pendenza entro 20 m, esposizione, limite del giorno, perché il punto è colorato
         "prof_punto": [{"grado": D[k] or 0, "pend": t["sv"][k], "esp": t["a"][k], "lim": lim[k], "causa": causa(
             oltre[k], over[k], [e for e in t["up"][k] if e[1] - e[7] >= R["celle_min_sopra"]] if up_core[k] or up_att[k] else [])} for k in range(n)],
+        "superamento": superamento((O12 + O3, V3, Uc), len(quattro) * PASSO, n, max((e[1] for o in oltre for e in o), default=0), R) if colore == "rosso" else None,
         "microregioni": [{"id": r, "nome": bs[r].nome, "fonte": bs[r].fonte} for r in bs] or [{"id": r} for r in dict.fromkeys(reg)],
         "punteggio": (5000 if quattro else 0) + 3 * V3 + Vc12 + Vf12 // 2 + 2 * Vs + 2 * Uc + Ua // 2,
     }

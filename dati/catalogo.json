@@ -9171,7 +9171,7 @@
  {
   "gid": "winterhorn-pendio-w-da-hospental-53103",
   "nome": "Winterhorn",
-  "variante": "Pendio W - da Hospental",
+  "variante": "Dorsale NE - da Hospental",
   "area": "Uri e Oberalp",
   "zona": "Hospental",
   "paese": "Svizzera",
@@ -9179,9 +9179,9 @@
   "labande": "S2 / PD-",
   "dislivello": "1210",
   "esposizione": "NE",
-  "partenza": "Realp",
-  "auto_min": 147,
-  "auto_stimata": false,
+  "partenza": "Hospental",
+  "auto_min": 140,
+  "auto_stimata": true,
   "discesa_classe": "verde",
   "push_m": 260,
   "linea_fonte": "rete swisstopo",
@@ -9194,21 +9194,21 @@
    "traversi_m": 80,
    "traverso_max_m": 80,
    "aperto_m": 80,
-   "forte_m": 20,
-   "piano_m": 40,
+   "forte_m": 0,
+   "piano_m": 0,
    "tratti": [
     {
-     "da_m": 1780,
+     "da_m": 520,
      "lungo_m": 80,
      "quota": [
-      2024,
-      2028
+      2483,
+      2493
      ],
-     "trav_max": 31,
-     "trav_medio": 28,
-     "forte_m": 20,
-     "piano_m": 40,
-     "pendenza_traccia": 2.8,
+     "trav_max": 28,
+     "trav_medio": 24,
+     "forte_m": 0,
+     "piano_m": 0,
+     "pendenza_traccia": 9.1,
      "valle": "destra",
      "bosco_pct": 0
     }
