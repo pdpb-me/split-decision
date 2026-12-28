@@ -262,6 +262,8 @@ input[type=search]{width:100%;font-size:1rem;min-height:44px}
 .corta .righe{display:grid;gap:1px;font-size:.88rem;line-height:1.45;color:var(--muted)}
 .corta .righe b{color:var(--ink);font-weight:500}
 .corta .righe .fin{color:var(--ink)}
+.corta .righe .viaggio{color:var(--ink)}
+.altre-b>summary{cursor:pointer;padding:12px 0}
 .solo-voce{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .stella{appearance:none;position:relative;z-index:1;border:0;background:none;color:var(--muted);width:44px;height:44px;padding:10px;cursor:pointer;border-radius:8px}
 .stella svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
@@ -519,7 +521,7 @@ td.num{white-space:nowrap}
         <li><b>Colori:</b> un tocco lascia solo quel colore, un altro tocco lo toglie. Le gite sono sempre in ordine di voto; con i filtri si sceglie l'ordine dentro ogni colore.</li>
         <li><b>Rosa:</b> la stella mette da parte fino a tre gite, che restano su questo dispositivo. Si confrontano una accanto all'altra e si mandano con un solo link.</li>
         <li><b>Link:</b> gita e rosa si aprono sul giorno per cui le hai mandate, con il voto dell'ultimo calcolo, che può essere cambiato. Se quel giorno è passato, la pagina lo dice.</li>
-        <li><b>Piano B:</b> le gite con partenza entro 25 km in linea d'aria e un voto uguale o migliore per quel giorno. Mai una rossa, né una con neve improbabile.</li>
+        <li><b>Piano B:</b> le gite entro un'ora d'auto da quella partenza (1h15 se non ce n'è nessuna) con un voto uguale o migliore per quel giorno. Mai una rossa, né una con neve improbabile. Per ognuna c'è anche dove si divide la strada da Milano, per chi cambia idea in viaggio. I tempi sono stimati sulle strade di OpenStreetMap, senza quelle chiuse d'inverno: non contano traffico, neve sulla strada e chiusure del giorno.</li>
       </ul></div>
     <div class="card"><h3>I giorni senza bollettino</h3>
       <p>Il bollettino vale fino al giorno dopo ed esce verso le 17. Per i giorni successivi il voto è provvisorio e ha il bordo tratteggiato:</p>
@@ -569,6 +571,7 @@ td.num{white-space:nowrap}
       <li><b>Relazioni recenti:</b> uscite Camptocamp degli autori collegati (<a href="https://creativecommons.org/licenses/by-nc-nd/3.0/deed.it">CC BY-NC-ND 3.0</a>). Si citano titolo, data, quote, dislivello, esposizione, condizioni e valanghe segnalate, con il link all'originale.</li>
       <li><b>Neve al suolo:</b> stazioni <a href="https://www.slf.ch/it/">SLF</a> (CC BY 4.0). Modello ICON-D2 e previsioni meteo: <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (CC BY 4.0).</li>
       <li><b>Terreno:</b> swissALTI3D e swissALTIRegio © swisstopo; <a href="https://doi.org/10.13127/tinitaly/1.1">TINITALY 1.1</a>, Tarquini e altri, INGV 2023 (CC BY 4.0). Bosco: © ESA WorldCover 2021, dati Copernicus Sentinel modificati (CC BY 4.0). Mappe delle gite: terreno swisstopo, Regione Piemonte e Regione autonoma Valle d'Aosta (CC BY 4.0), rielaborato; nomi, strade e sentieri © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), estratto Overture Maps; rifugi da Camptocamp (CC BY-SA). Rilievo della mappa generale: <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a> di Mapzen su AWS, da SRTM, GMTED2010 ed EU-DEM (prodotto con dati Copernicus, finanziati dall'Unione europea). Mappe disegnate con <a href="https://leafletjs.com">Leaflet</a>.</li>
+      <li><b>Tempi d'auto del Piano B:</b> calcolati da noi sulle strade di <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), estratto Overture Maps, con le chiusure invernali indicate lì.</li>
       <li><b>Elenco delle gite:</b> scelto a partire dalle uscite di <a href="https://www.scuolarighini.it">Scuola Righini</a> e <a href="https://www.caisem.org">CAI SEM</a> e dagli itinerari più frequentati su Camptocamp. Il sito non è collegato a queste associazioni.</li>
     </ul>
   </div>
@@ -958,7 +961,7 @@ SITO.vai();
   }
 
   // una gita nell'elenco: quello che serve per scegliere; il resto sta nella scheda
-  function riga(g){
+  function riga(g, viaggio = ''){
     const E = etichette(g), x = previsto(g), f = inBreve(g), P = [];
     P.push(`<b class="num">${esc(g.dislivello || '?')} m</b> · auto <b class="num">${auto(g)}</b> · ${esc(g.area)}`);
     P.push([E.ntag, g.push_m >= 50 ? `<span class="num">${km(g.push_m)}</span> a spinta` : ''].filter(Boolean).join(' · '));
@@ -966,7 +969,7 @@ SITO.vai();
     return `<article class="row corta" data-gid="${esc(g.gid)}">
       <div class="sin">${mini(g)}<div class="segni"><span class="dot ${colore(g)}"></span><span class="solo-voce">${NOME[colore(g)] || esc(colore(g))}</span>${g.grado_max && !gi ? dgr(g.grado_min, g.grado_max) : ''}</div></div>
       <div><div class="titolo"><span class="name"><a href="${indirizzo(g)}">${esc(g.nome)}</a></span> <span class="var">${esc(g.variante || (g.partenza ? 'da ' + g.partenza : ''))}</span></div>
-        <div class="righe">${P.filter(Boolean).map(p => `<span>${p}</span>`).join('')}${oltre(g) ? `<span class="fin">${tacche(oltre(g))}${quanto(oltre(g))}</span>` : ''}${f ? `<span class="fin">${esc(f)}</span>` : ''}${g.neve && g.neve.valanghe_viste.length ? '<span class="tag nz">Valanghe osservate nella valle</span>' : ''}</div></div>
+        <div class="righe">${viaggio ? `<span class="viaggio">${viaggio}</span>` : ''}${P.filter(Boolean).map(p => `<span>${p}</span>`).join('')}${oltre(g) ? `<span class="fin">${tacche(oltre(g))}${quanto(oltre(g))}</span>` : ''}${f ? `<span class="fin">${esc(f)}</span>` : ''}${g.neve && g.neve.valanghe_viste.length ? '<span class="tag nz">Valanghe osservate nella valle</span>' : ''}</div></div>
       ${stella(g)}
     </article>`;
   }
@@ -982,15 +985,36 @@ SITO.vai();
 
   // inizio della traccia: l'ultimo punto, perché le tracce vanno dalla cima alla partenza
   const partenza = g => { if (!g.pt) return ''; const P = puntiDi(g), p = P[P.length - 1]; return `https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${p[0].toFixed(5)},${p[1].toFixed(5)}`; };
-  // piano B: le gite che partono più vicino con un voto uguale o migliore per lo stesso giorno, mai una rossa e mai senza neve
-  const ORD = {verde:0, giallo:1, rosso:2, [SB]:3}, VICINO = 25;
+  // piano B: le gite più vicine in auto con un voto uguale o migliore per lo stesso giorno, mai una rossa e mai senza neve.
+  // I tempi sono in dati/auto.json, con le strade aperte d'inverno; il conto è in strumenti/auto.py
+  const ORD = {verde:0, giallo:1, rosso:2, [SB]:3}, B_MIN = 60, B_MAX = 75, B_PRIME = 3, B_STESSA = 2;
+  function viaggioB(g, x){
+    const A = D.auto, a = A.gite[g.gid], b = A.gite[x.gid];
+    if (b == null) return null;
+    if (a === b) return {min:0, testo:'<b>Stessa partenza</b>'};
+    const v = A.vicine[a].find(v => v[0] === b);
+    if (!v) return null;
+    const [, min, comune, luogo, traforo] = v, resta = A.partenze[a][1] - comune, resto = A.partenze[b][1] - comune, fino = luogo ? ` fino ${/^a/i.test(luogo) ? 'ad' : 'a'} ${esc(luogo)}` : '';
+    // resto: dal bivio a questa gita; resta: dal bivio alla gita della scheda
+    const strada = resto <= 4 ? 'è lungo la strada da Milano' : resta <= 4 ? `si prosegue per altri <span class="num">${resto} min</span>`
+      : `stessa strada da Milano${fino || ` per <span class="num">${ore(comune)}</span>`}, poi <span class="num">${resto} min</span> invece di <span class="num">${resta}</span>`;
+    return {min, testo:`<b class="num">${min} min</b> da qui · ${strada}${traforo ? ' · traforo a pedaggio' : ''}`};
+  }
   function pianoB(g){
-    if (!g.pt) return '';
-    const fine = x => { const P = puntiDi(x); return P[P.length - 1]; }, a = fine(g), max = Math.min(ORD[colore(g)], 1);
-    const lontano = x => { const b = fine(x); return Math.hypot((a[0] - b[0]) * 111.2, (a[1] - b[1]) * 111.2 * Math.cos(a[0] * Math.PI / 180)); };
-    const L = D.gite.filter(x => x !== g && x.pt && ORD[colore(x)] <= max && (!x.neve || x.neve.stato !== 'improbabile')).map(x => [x, lontano(x)]).filter(x => x[1] <= VICINO)
-      .sort((p, q) => ORD[colore(p[0])] - ORD[colore(q[0])] || p[1] - q[1]).slice(0, 3);
-    return `<div class="card"><h2>Piano B</h2><p class="aiuto">${L.length ? `Gite con voto uguale o migliore ${nomeGiorno(gi, {weekday:'long', day:'numeric', month:'long'})}, con partenza entro ${VICINO} km in linea d'aria: in auto possono essere molti di più.` : `Nessuna gita verde o gialla con voto uguale o migliore entro ${VICINO} km in linea d'aria.`}</p><div class="list">${L.map(x => riga(x[0])).join('')}</div></div>`;
+    const A = D.auto;
+    if (!A || !(g.gid in A.gite)) return '';
+    const scatola = (testo, elenco = '') => `<div class="card"><h2>Piano B</h2><p class="aiuto">${testo}</p>${elenco}</div>`;
+    if (A.gite[g.gid] == null) return scatola("D'inverno nessuna strada aperta arriva vicino a questa partenza: non ci sono tempi d'auto verso le altre gite.");
+    const max = Math.min(ORD[colore(g)], 1), quando = nomeGiorno(gi, {weekday:'long', day:'numeric', month:'long'});
+    const tutte = D.gite.filter(x => x !== g && ORD[colore(x)] <= max && (!x.neve || x.neve.stato !== 'improbabile')).map(x => [x, viaggioB(g, x)]).filter(x => x[1])
+      .sort((p, q) => ORD[colore(p[0])] - ORD[colore(q[0])] || p[1].min - q[1].min);
+    const entro = tutte.filter(x => x[1].min <= B_MIN), L = entro.length ? entro : tutte.filter(x => x[1].min <= B_MAX), limite = entro.length ? "un'ora" : ore(B_MAX);
+    if (!L.length) return scatola(`Nessuna gita verde o gialla con voto uguale o migliore entro ${ore(B_MAX)} d'auto da questa partenza.`);
+    // le prime: al massimo due dallo stesso posto, perché un piano B serve anche quando il problema è il posto
+    const n = {}, prime = L.filter(x => { const p = A.gite[x[0].gid]; n[p] = (n[p] || 0) + 1; return n[p] <= B_STESSA; }).slice(0, B_PRIME), altre = L.filter(x => !prime.includes(x));
+    const lista = V => `<div class="list">${V.map(x => riga(x[0], x[1].testo)).join('')}</div>`;
+    return scatola(`Gite con voto uguale o migliore ${quando}, entro ${limite} d'auto da questa partenza. Tempi stimati con i passi chiusi d'inverno, senza traffico, neve sulla strada e chiusure del giorno.`,
+      lista(prime) + (altre.length ? `<details class="altre-b"><summary>${altre.length === 1 ? "Un'altra gita" : `Altre ${altre.length} gite`} entro ${limite}</summary>${lista(altre)}</details>` : ''));
   }
 
   function scheda(g){

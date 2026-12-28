@@ -117,6 +117,8 @@ def pagina(V, relazioni_c2c):
     dati["mappe"] = json.loads((RADICE / "planner" / "mappe" / "mappe.json").read_text(encoding="utf-8"))
     # peso in byte delle mappe offline; i file stanno nel ramo mappe-offline, li aggiunge il workflow
     dati["offline"] = json.loads((RADICE / "planner" / "offline" / "pesi.json").read_text(encoding="utf-8"))
+    # tempi d'auto tra le partenze, per il Piano B; una gita che manca lì resta senza Piano B
+    dati["auto"] = {k: v for k, v in json.loads((RADICE / "dati" / "auto.json").read_text(encoding="utf-8")).items() if k != "strade"}
     shutil.rmtree(SITO, ignore_errors=True)
     SITO.mkdir()
     shutil.copy(RADICE / "planner" / "pagina.html", SITO / "index.html")
