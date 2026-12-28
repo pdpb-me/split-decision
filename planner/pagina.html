@@ -365,6 +365,15 @@ td.num{white-space:nowrap}
         <li><b>Rosso, oltre i limiti:</b> pericolo 4 o 5, oppure tratti lunghi oltre il limite: più di 100 m con pericolo 3, più di 40 m a 40° o più nella zona critica con pericolo 2, oppure più di 200 m sotto pendii ripidi in zona critica con pericolo 3. Con pericolo 3 è rossa anche la gita con più di 200 m di traccia accanto o sotto pendii di almeno 35°.</li>
         <li><b>Senza bollettino:</b> manca il grado di pericolo anche solo su un tratto, quindi non c'è voto.</li>
       </ul></div>
+    <div class="card"><h3>Le due linee</h3>
+      <p>La linea di un itinerario è disegnata a mano e spesso taglia pendii più ripidi di quelli dove si passa davvero. Per questo ogni gita ha una seconda linea: il passaggio meno ripido entro 100 m dall'itinerario, calcolato sul modello del terreno.</p>
+      <ul>
+        <li>Se la linea dell'itinerario è rossa, ma quella meno ripida non lo è e non ha nessun tratto oltre i limiti, la gita è <b>gialla</b> con l'etichetta "dipende dalla linea": la scheda dice dove l'itinerario è oltre i limiti e mostra l'altra linea tratteggiata.</li>
+        <li>Negli altri casi una gita rossa sull'itinerario resta <b>rossa</b>.</li>
+        <li>Il <b>verde</b> lo dà solo la linea dell'itinerario.</li>
+        <li>La linea meno ripida è il caso migliore, non una traccia da seguire: non vede bosco, torrenti e salti di roccia.</li>
+      </ul>
+      <p class="muted">Controllo su 19 tracce GPS vere e 3 bollettini di dicembre 2026, sulla parte di gita davvero percorsa: con le due linee il colore è lo stesso della traccia vera in 50 confronti su 57 (46 con la sola linea dell'itinerario), più severo in 3 (erano 7), più ottimista in 4 (gli stessi). Le gite con una traccia GPS vera usano quella e non hanno la seconda linea.</p></div>
     <div class="card"><h3>La neve</h3>
       <ul id="rule-neve"></ul>
       <p class="muted">La quota neve è quella scritta nelle relazioni; se una relazione dice solo che la neve c'era dalla partenza, vale la sua quota di partenza.</p></div>
@@ -395,7 +404,7 @@ td.num{white-space:nowrap}
         <li>Le valanghe che partono da più di 350 m sopra la traccia: "dentro i limiti" non le esclude.</li>
         <li>Com'è la neve oggi: le relazioni dicono com'era nei giorni scorsi.</li>
         <li>Meteo, vento e visibilità: li trovi accanto a ogni gita, ma non cambiano il voto del giorno con il bollettino.</li>
-        <li>La traccia vera: la linea è quella di Camptocamp o della rete di swisstopo e può scartare di 20-30 m.</li>
+        <li>La traccia vera: la linea è quella di Camptocamp o della rete di swisstopo e può scartare anche di 50-100 m dai passaggi abituali. La seconda linea corregge solo il rosso.</li>
         <li>Il bosco è quello della mappa ESA WorldCover (10 m), che non distingue un lariceto rado da un bosco fitto.</li>
         <li>Il terreno in Italia è il modello TINITALY a 10 m, in Svizzera swissALTI3D campionato a 10 m.</li>
       </ul>
@@ -557,7 +566,7 @@ SITO.vai();
     const ticks = [zmin, zmax].map(v => `<text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)" >${v}</text><line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-dasharray="2 4"/>`).join('');
     const len = (N - 1) * D.passo_profilo;
     return `<svg class="prof" viewBox="0 0 ${W} ${H}" role="img" aria-label="Profilo della gita dalla partenza alla cima, colorato secondo i limiti del voto">${ticks}${s}
-      <text x="${pl}" y="${H-2}" font-size="11" fill="var(--muted)">partenza</text><text x="${W-pr}" y="${H-2}" text-anchor="end" font-size="11" fill="var(--muted)">cima · ${km(len)}</text></svg>
+      <text x="${pl}" y="${H-2}" font-size="11" fill="var(--muted)">partenza</text><text x="${W-pr}" y="${H-2}" text-anchor="end" font-size="11" fill="var(--muted)">${g.sotto_cima ? 'meta' : 'cima'} · ${km(len)}</text></svg>
       <div class="legend"><span><i style="background:var(--p-ok)"></i>dentro i limiti</span><span><i style="background:var(--p-over)"></i>da valutare</span><span><i style="background:var(--p-strong)"></i>oltre i limiti</span><span><i style="background:var(--p-four)"></i>pericolo 4 o 5</span><span>▼ pendii ripidi sopra la traccia</span><span>fascia in basso: grado di pericolo</span></div>`;
   }
 
@@ -604,7 +613,8 @@ SITO.vai();
     const TV = g.traversi;
     const ttag = TV && TV.classe !== 'pochi' ? `<span class="tag${TV.classe === 'lunghi' ? ' tl' : ''}" title="traversi: tratti di almeno 80 m con il pendio di lato di 20° o più; il più lungo è di ${TV.traverso_max_m} m, ${TV.aperto_m} m fuori dal bosco">traversi ${TV.classe} · ${km(TV.traversi_m)}</span>` : '';
     const ntag = N ? `<span class="tag ${NCLS[N.stato] || ''}" title="stato della neve dalle relazioni recenti e dalle stazioni">neve ${N.stato}${N.stato === 'confermata' && N.senza_neve_m > 50 ? ' da ' + N.quota_neve + ' m' : ''}${N.stato === 'stimata' ? ', da verificare' : ''}</span>` : '';
-    return {dtag, ttag, ntag};
+    const ltag = g.due_linee && !gi ? `<span class="tag" title="sulla linea dell'itinerario sarebbe rossa; entro 100 m c'è terreno meno ripido, da scegliere sul posto">dipende dalla linea</span>` : '';
+    return {dtag, ttag, ntag, ltag};
   }
   const pericolo = g => `<span class="pill ${COL.includes(colore(g)) ? colore(g) : ''}${gi ? ' prov' : ''}">${NOME[colore(g)] || esc(colore(g))}</span>${g.grado_max && !gi ? dgr(g.grado_min, g.grado_max) : ''}`;
   const cielo = n => n < 25 ? 'sereno' : n < 60 ? 'poco nuvoloso' : n < 90 ? 'nuvoloso' : 'coperto';
@@ -615,7 +625,8 @@ SITO.vai();
   // il perché del voto; nei giorni senza bollettino dice da quale pericolo si parte
   function perche(g){
     const N = g.neve;
-    const base = (g.dove ? g.dove.testo : g.motivo) + (colore(g) === 'verde' && N && N.stato !== 'confermata' ? ` Il verde riguarda solo le pendenze: la neve ${N.stato === 'stimata' ? 'è solo stimata' : N.stato === 'senza dati' ? 'non ha dati' : 'è improbabile'}.` : '');
+    const min = t => t[0].toLowerCase() + t.slice(1), DL = g.due_linee, it = g.dove ? g.dove.testo : g.motivo;
+    const base = (DL ? `Gialla e non rossa perché dipende dalla linea. Sulla linea dell'itinerario: ${min(it)} Sul terreno meno ripido entro 100 m, la linea tratteggiata sulla mappa: ${min(DL.testo)} La linea va scelta sul posto.` : it) + (colore(g) === 'verde' && N && N.stato !== 'confermata' ? ` Il verde riguarda solo le pendenze: la neve ${N.stato === 'stimata' ? 'è solo stimata' : N.stato === 'senza dati' ? 'non ha dati' : 'è improbabile'}.` : '');
     if (!gi || g.colore === SB) return base;
     const a = inArrivo(g), di = nomeGiorno(0, {weekday:'long'});
     if (!sale(g)) return `Con il pericolo di ${di}: ${base[0].toLowerCase() + base.slice(1)} Se sale di un grado: ${NOME[g.piu1].toLowerCase()}.`;
@@ -636,7 +647,7 @@ SITO.vai();
       <div class="meta"><span>${esc(g.area)}</span><span>da <b>${esc(g.partenza || 'n.d.')}</b></span><span><b class="num">${esc(g.dislivello || '?')} m</b> di dislivello</span><span>auto <b class="num">${auto(g)}</b></span></div>
       <p class="why">${esc(perche(g))}</p>
       ${attenzione(g)}${meteo(g)}
-      <div class="top"><div class="tags">${E.ntag}${E.dtag}${E.ttag}</div><span class="apri" aria-hidden="true">→</span></div>
+      <div class="top"><div class="tags">${E.ltag}${E.ntag}${E.dtag}${E.ttag}</div><span class="apri" aria-hidden="true">→</span></div>
     </article>`;
   }
 
@@ -644,7 +655,7 @@ SITO.vai();
   let aperta = null;
   const nostra = g => !!(D.offline && D.offline[g.gid]);   // la mappa che si salva sul telefono; senza, resta l'immagine con la fascia misurata
   const conMappa = g => D.mappe && D.mappe[g.gid];
-  const sottoMappa = (g, n, note = '') => `<div class="legend"><span>Pendenza:</span>${(n ? ['#f8d957','#f6a14d','#df5b5b','#9560aa'] : ['#ffdd40','#f79428','#de3c3c','#8c46a0']).map((c, i) => `<span><i class="q" style="background:${c}"></i>${['30-35°','35-40°','40-45°','oltre 45°'][i]}</span>`).join('')}${n ? '' : '<span>misurata entro 220 m dalla traccia</span>'}</div>
+  const sottoMappa = (g, n, note = '') => `<div class="legend"><span>Pendenza:</span>${(n ? ['#f8d957','#f6a14d','#df5b5b','#9560aa'] : ['#ffdd40','#f79428','#de3c3c','#8c46a0']).map((c, i) => `<span><i class="q" style="background:${c}"></i>${['30-35°','35-40°','40-45°','oltre 45°'][i]}</span>`).join('')}${n ? '' : '<span>misurata entro 220 m dalla traccia</span>'}</div>${g.due_linee ? '<p class="aiuto">Linea tratteggiata: il passaggio meno ripido entro 100 m dall\'itinerario, calcolato sul modello del terreno. Non è una traccia: non vede bosco, torrenti e salti di roccia.</p>' : ''}
         ${n ? `<p><a href="offline/#${encodeURIComponent(g.gid)}">Apri a tutto schermo o salva sul telefono</a> <span class="muted">${(D.offline[g.gid] / 1e6).toFixed(1).replace('.', ',')} MB, poi funziona senza rete</span></p>
         <p class="aiuto">Le pendenze della mappa e i colori della traccia vengono da due modelli del terreno diversi: su qualche pendio possono non coincidere. Nel dubbio considera il più ripido.</p>
         <details class="aiuto"><summary>Fonti della mappa</summary><p>${esc(note || 'Terreno: swisstopo, Regione Piemonte, Regione autonoma Valle d\'Aosta. Nomi, strade e sentieri: © OpenStreetMap contributors (ODbL).')}</p></details>` : ''}`;
@@ -654,13 +665,13 @@ SITO.vai();
     const campo = (k, v) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : '';
     return `<div class="cima"><h1 tabindex="-1">${esc(g.nome)}</h1>
         ${g.variante ? `<p class="muted">${esc(g.variante)}</p>` : ''}
-        <div class="badges">${pericolo(g)}</div><div class="tags">${E.ntag}${E.dtag}${E.ttag}</div>
+        <div class="badges">${pericolo(g)}</div><div class="tags">${E.ltag}${E.ntag}${E.dtag}${E.ttag}</div>
         ${meteo(g)}
         <p class="muted">${gi ? `Voto provvisorio per ${nomeGiorno(gi)}: il bollettino di quel giorno non c'è ancora` : `Voto per ${giorno}, calcolato il ${esc(D.creato)}`}</p></div>
       <div class="card"><h2>Perché questo voto</h2><p class="why">${esc(perche(g))}</p>${g.dove || gi ? `<p class="why muted">${gi ? `Bollettino di ${nomeGiorno(0)}. ` : ''}${esc(g.motivo)}</p>` : ''}${attenzione(g)}</div>
       <div class="card"><h2>Mappa e profilo</h2>${conMappa(g) ? `<div class="mappa" id="mappa-gita"></div><div id="sotto-mappa">${sottoMappa(g, nostra(g))}</div>` : ''}${profilo(g)}
         ${gi ? `<p class="aiuto">Traccia e profilo sono colorati con il pericolo di ${nomeGiorno(0)}.</p>` : ''}</div>
-      <div class="card"><h2>La gita</h2><dl class="dati">${campo('Partenza', esc(g.partenza))}${campo('Zona', esc(g.area))}${campo('Dislivello', g.dislivello && esc(g.dislivello) + ' m')}${campo('Cima', g.quota_cima + ' m')}${campo('Auto da Milano', auto(g))}${campo('Difficoltà', esc([g.livello, g.labande].filter(Boolean).join(' · ')))}${campo('Origine', g.extra && g.extra.startsWith('da ') ? esc(g.extra) : '')}</dl></div>
+      <div class="card"><h2>La gita</h2><dl class="dati">${campo('Partenza', esc(g.partenza))}${campo('Zona', esc(g.area))}${campo('Dislivello', g.dislivello && esc(g.dislivello) + ' m')}${campo(g.sotto_cima ? 'Meta' : 'Cima', g.quota_cima + ' m')}${campo('Auto da Milano', auto(g))}${campo('Difficoltà', esc([g.livello, g.labande].filter(Boolean).join(' · ')))}${campo('Origine', g.extra && g.extra.startsWith('da ') ? esc(g.extra) : '')}</dl></div>
       ${N ? `<div class="card"><h2>La neve</h2><p class="why">${esc(N.motivo)}${N.giudizio ? ' Giudizio medio delle relazioni: ' + String(N.giudizio).replace('.', ',') + '/5.' : ''}${N.prima_scelta ? '' : ' <b>Non può essere prima scelta senza verifica.</b>'}</p><p><a href="${esc(gulliver(g))}" target="_blank" rel="noopener">Ultime relazioni su Gulliver</a></p></div>` : ''}
       <div class="card"><h2>Dettagli</h2><div class="det">${dettagli(g)}</div></div>`;
   }
@@ -878,6 +889,7 @@ SITO.vai();
         stratoPezzi(M, B).addTo(m); confini(B);
         $('sotto-mappa').innerHTML = sottoMappa(g, true, M.I.fonti);
       }).catch(() => { if (mGita === m) { immagine(); $('sotto-mappa').innerHTML = sottoMappa(g, false); } });
+      if (g.due_linee) { const Q = punti(g.due_linee); L.polyline(Q, {color:'#fff', weight:6, opacity:.9}).addTo(mGita); L.polyline(Q, {color:'#161616', weight:2.5, dashArray:'2 7'}).addTo(mGita); }
       L.polyline(P, {color:'#fff', weight:8, opacity:.95}).addTo(mGita);
       L.polyline(P, {color:'#161616', weight:4}).addTo(mGita);
       // tratti da valutare e oltre i limiti, gli stessi del profilo
@@ -889,7 +901,7 @@ SITO.vai();
       }
       // vicino al bordo la scritta si sposta verso l'interno, così non viene tagliata
       const scosta = x => { const l = mGita.getSize().x, p = mGita.latLngToContainerPoint(x[0]).x, m = x[1].length * 4 + 8; return Math.max(m, Math.min(l - m, p)) - p; };
-      [[P[0], nostra(g) ? 'cima' : `cima ${g.quota_cima} m`], [P[P.length - 1], 'partenza']].forEach(x => L.circleMarker(x[0], {radius:6, color:'#161616', weight:3, fillColor:'#fff', fillOpacity:1}).addTo(mGita)
+      [[P[0], (g.sotto_cima ? 'meta' : 'cima') + (nostra(g) ? '' : ` ${g.quota_cima} m`)], [P[P.length - 1], 'partenza']].forEach(x => L.circleMarker(x[0], {radius:6, color:'#161616', weight:3, fillColor:'#fff', fillOpacity:1}).addTo(mGita)
         .bindTooltip(x[1], {permanent:true, direction:'top', offset:[scosta(x), -6], className:'luogo punto'}));
     }).catch(guasto('mappa-gita'));
   }

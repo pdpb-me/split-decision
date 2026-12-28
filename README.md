@@ -10,17 +10,18 @@ GitHub Actions (`.github/workflows/aggiorna.yml`) ricalcola tutto da novembre a 
 
 - `planner/aggiorna.py`: sceglie la data, legge le fonti, scrive il sito in `_site/` e una riga per gita in `storico/`.
 - `planner/eaws.py`: bollettini e microregioni.
-- `planner/voto.py`: la regola del voto; le soglie sono in `REGOLE`.
+- `planner/voto.py`: la regola del voto; le soglie sono in `REGOLE`. Una gita rossa sulla linea dell'itinerario diventa gialla ("dipende dalla linea") se la linea meno ripida entro 100 m non è rossa e non ha tratti oltre i limiti; il verde lo dà solo la linea dell'itinerario.
 - `planner/meteo.py`: previsioni per i cinque giorni dopo quello del bollettino. Per quei giorni il voto è provvisorio: parte dall'ultimo bollettino e, con almeno 10 cm di neve nuova o vento di almeno 50 km/h a 3000 m, usa un grado di pericolo in più; con almeno 30 cm niente verde. È una regola prudente scelta per questo sito, non una regola pubblicata.
 - `planner/neve.py`, `relazioni.py`, `stazioni.py`: stato della neve.
 - `planner/pagina.html`: il sito. Le viste (`#gite`, `#gita-<gid>`, `#come-si-legge`, `#fonti`) stanno nello stesso file e leggono `dati.json`.
 - `planner/mappe/`: immagini di fondo delle mappe (`fondo` e `rilievo` per quella con tutte le gite, una per ogni gita), disegnate da `strumenti/mappe.py`. Si rifanno a mano quando cambia il catalogo; una gita senza immagine resta senza mappa. Nella scheda della gita si vede la mappa offline, di cui la pagina scarica solo i riquadri che servono; l'immagine resta di riserva, se il file della mappa manca.
 - `planner/offline/`: le mappe che si salvano sul telefono e si aprono senza rete, una per gita (`offline/#<gid>`), e l'elenco di quelle salvate. Le disegna a mano `strumenti/mappe_offline.py`, dopo `strumenti/scarica_terreno.py` e `strumenti/scarica_dati_mappe.py`. I file `.mappa` pesano circa 260 MB in tutto e stanno nel ramo `mappe-offline`; `pesi.json` dice quali gite ce l'hanno.
 - `planner/leaflet/`: la libreria delle mappe, inclusa così com'è.
-- `dati/`: catalogo delle gite e terreno già misurato ogni 20 m di traccia.
+- `dati/`: catalogo delle gite e terreno già misurato ogni 20 m di traccia: `tratti.json` per la linea dell'itinerario, `tratti_dolce.json` per la linea meno ripida entro 100 m.
+- `strumenti/linee.py`: misura il terreno lungo una linea, cerca la linea meno ripida e porta in `tratti.json` la salita di un GPX (solo le coordinate). Si lancia a mano; servono numpy e rasterio. Con `verifica` rimisura le linee già in `tratti.json`: i punti sono salvati con 5 decimali, circa 1 m, quindi qualche punto cambia di poco e il voto è lo stesso in 340 casi su 342 (114 gite, 3 giorni).
 - `dati/escluse.json`: gite tolte dal sito, con il motivo. I dati restano nel catalogo: per rimettere una gita basta cancellare la sua riga.
 
-Le gite con `linea_fonte` "ricostruita" non avevano una traccia con licenza libera: la linea unisce itinerari Camptocamp vicini (`linee_c2c`) e la rete swisstopo, e può scostarsi dall'itinerario abituale.
+Le gite con `linea_fonte` "ricostruita" non avevano una traccia con licenza libera: la linea unisce itinerari Camptocamp vicini (`linee_c2c`) e la rete swisstopo, e può scostarsi dall'itinerario abituale. Con `linea_fonte` "traccia GPS" la linea è una salita registrata sul posto: si ferma dove si è fermata la traccia (`sotto_cima`) e non ha la linea meno ripida.
 
 Per provarlo in locale serve solo Python 3.11 o più recente:
 
@@ -33,7 +34,7 @@ python3 -m http.server -d _site
 
 | Dati | Fonte | Licenza |
 |---|---|---|
-| Itinerari e tracce (`dati/`) | [Camptocamp](https://www.camptocamp.org) e contributori; link per gita in `catalogo.json` | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); valgono le stesse condizioni per `catalogo.json` e `tratti.json` |
+| Itinerari e tracce (`dati/`) | [Camptocamp](https://www.camptocamp.org) e contributori; link per gita in `catalogo.json` | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); valgono le stesse condizioni per `catalogo.json`, `tratti.json` e `tratti_dolce.json`. La linea di Mont Arp Vieille è una traccia GPS di chi cura il sito, pubblicata alle stesse condizioni |
 | Rete degli itinerari di sci, terreno | © swisstopo (swissALTI3D, swissALTIRegio) | dati aperti, con citazione della fonte |
 | Terreno in Italia | [TINITALY 1.1](https://doi.org/10.13127/tinitaly/1.1), Tarquini e altri, INGV 2023 | CC BY 4.0 |
 | Bosco | © ESA WorldCover 2021, dati Copernicus Sentinel modificati | CC BY 4.0 |
