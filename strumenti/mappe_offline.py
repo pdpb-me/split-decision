@@ -359,6 +359,12 @@ def gita(tif, osm, uscita, t, g):
                 s = io.BytesIO(); im.crop((a, b, a + 256, b + 256)).save(s, "WEBP", quality=QUALITA, method=4)
                 indice[f"{z}/{x}/{y}"] = [len(dati), s.tell()]; dati += s.getvalue()
     linea = {"rete swisstopo": "rete swisstopo", "ricostruita": "ricostruita, può scostarsi dall'itinerario abituale"}.get(g["linea_fonte"], "Camptocamp (CC BY-SA)")
+    if g.get("uscita"):   # traccia di un'uscita Camptocamp: resta dell'autore
+        linea = f"traccia GPS di {g['uscita']['autore']} su Camptocamp ({g['uscita']['licenza']})"
+    elif g.get("traccia_di"):
+        linea = f"traccia GPS dall'itinerario su {g['traccia_di']['fonte']}, tutti i diritti dei loro autori"
+    elif g["linea_fonte"] == "traccia GPS":
+        linea = "traccia GPS di chi cura il sito"
     testa = json.dumps({"gid": t["gid"], "nome": g["nome"], "variante": g["variante"], "limiti": r, "zoom": [ZOOM[0], ZOOM[-1]],
                         "traccia": t["pts"][::-1], "fine": T.fine, "fonti": T.fonti + FONTI + f" Traccia: {linea}.", "tessere": indice},
                        ensure_ascii=False, separators=(",", ":")).encode()
@@ -369,7 +375,12 @@ def gita(tif, osm, uscita, t, g):
 def gite(scelte):
     leggi = lambda n: json.loads((RADICE / "dati" / n).read_text(encoding="utf-8"))
     catalogo, escluse = {g["gid"]: g for g in leggi("catalogo.json")}, leggi("escluse.json")
-    return [(t, catalogo[t["gid"]]) for t in leggi("tratti.json") if t["gid"] in catalogo and (t["gid"] in scelte if scelte else t["gid"] not in escluse)]
+    tratti = leggi("tratti.json")
+    if (RADICE / "dati" / "gulliver").is_dir():   # gite con traccia Gulliver, in una cartella a parte
+        catalogo |= {g["gid"]: g for g in leggi("gulliver/catalogo.json")}; tratti += leggi("gulliver/tratti.json")
+    # una gita senza "pts" ha una traccia che non si può pubblicare: niente mappa, perché il riquadro e la linea la mostrerebbero
+    return [(t, catalogo[t["gid"]]) for t in tratti
+            if "pts" in t and t["gid"] in catalogo and (t["gid"] in scelte if scelte else t["gid"] not in escluse)]
 
 
 def main():

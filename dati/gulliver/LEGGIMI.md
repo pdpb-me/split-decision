@@ -8,4 +8,4 @@ Queste 18 gite hanno come linea la traccia GPS allegata al loro itinerario su [G
 
 ## Per toglierle
 
-Cancellare questa cartella: il voto e il sito tornano alle altre gite senza altri cambi. Restano da cancellare le immagini `planner/mappe/<gid>.webp` di queste gite e le loro righe in `planner/mappe/mappe.json`. Per una sola gita basta aggiungerla a `dati/escluse.json`, oppure toglierla dai due file di questa cartella.
+Cancellare questa cartella: il voto e il sito tornano alle altre gite senza altri cambi. Restano da cancellare le immagini `planner/mappe/<gid>.webp` di queste gite e le loro righe in `planner/mappe/mappe.json`. La traccia è anche dentro le mappe offline: nel ramo `mappe-offline` vanno cancellati i file `<gid>.mappa` di queste gite, e le loro righe in `planner/offline/pesi.json`. Per una sola gita basta aggiungerla a `dati/escluse.json`, oppure toglierla dai due file di questa cartella.
