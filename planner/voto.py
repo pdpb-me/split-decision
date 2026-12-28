@@ -137,7 +137,7 @@ def dove(t, reg, boll, zone, oltre, over, up):
                 ent += [("sopra", e[6], e[0], e[5]) for e in t["up"][j] if e[1] - e[7] >= REGOLE["celle_min_sopra"]]
         b = boll[reg[k]]
         quota = max(z[k:])
-        tappe[nome] = {"quota": quota, "salita_m": quota - fondo, "lungo_m": (k - a + 1) * PASSO, "quota_tratto": [min(z[a:k + 1]), max(z[a:k + 1])],
+        tappe[nome] = {"k": k, "quota": quota, "salita_m": quota - fondo, "lungo_m": (k - a + 1) * PASSO, "quota_tratto": [min(z[a:k + 1]), max(z[a:k + 1])],
                        "pend": max(e[1] for e in ent), "esp": esp_txt([e[2] for e in ent if e[2] is not None]),
                        "tipo": [x for x in ("traccia", "sopra", "accanto") if any(e[0] == x for e in ent)],
                        "grado": max(b.grado(e[3]) for e in ent),
@@ -163,6 +163,13 @@ def dove(t, reg, boll, zone, oltre, over, up):
         else:
             testo += f" Primo passaggio da valutare: {pezzo(v)}. Oltre i limiti da {o['quota']} m ({o['salita_m']} m di salita): {pezzo(o)}."
     return {"testo": testo, **tappe}
+
+
+def causa(oltre, over, up):
+    """perché un punto è colorato: [dove (1 traccia, 2 sopra, 4 accanto, sommati), pendenza massima sopra o accanto]."""
+    dove = {d for d, *_ in oltre} | ({"traccia"} if over else set()) | ({"sopra"} if up else set())
+    pend = [e[1] for e in oltre if e[0] != "traccia"] + [e[6] for e in up]
+    return [sum(v for d, v in (("traccia", 1), ("sopra", 2), ("accanto", 4)) if d in dove), max(pend, default=0)]
 
 
 def valuta(t, reg, boll, R=REGOLE):
@@ -298,6 +305,9 @@ def valuta(t, reg, boll, R=REGOLE):
         "prof_sopra": "".join("2" if up_core[k] else "1" if up_att[k] else "0" for k in range(n)),
         "prof_zona": "".join(map(str, zone)),   # 0 dentro i limiti, 1 da valutare, 2 oltre
         "prof_grado": "".join(str(d or 0) for d in D),
+        # per il cursore sul profilo: pendenza entro 20 m, esposizione, limite del giorno, perché il punto è colorato
+        "prof_punto": [{"grado": D[k] or 0, "pend": t["sv"][k], "esp": t["a"][k], "lim": lim[k], "causa": causa(
+            oltre[k], over[k], [e for e in t["up"][k] if e[1] - e[7] >= R["celle_min_sopra"]] if up_core[k] or up_att[k] else [])} for k in range(n)],
         "microregioni": [{"id": r, "nome": bs[r].nome, "fonte": bs[r].fonte} for r in bs] or [{"id": r} for r in dict.fromkeys(reg)],
         "punteggio": (5000 if quattro else 0) + 3 * V3 + Vc12 + Vf12 // 2 + 2 * Vs + 2 * Uc + Ua // 2,
     }
