@@ -986,9 +986,9 @@ SITO.vai();
     const url = location.href.split('#')[0] + indirizzo, prima = b.textContent;
     let esito = 'Link copiato';
     try {
-      if (navigator.share) { await navigator.share({title:titolo, text:testo, url}); return; }
+      if (navigator.share) try { await navigator.share({title:titolo, text:testo, url}); return; } catch(e){ if (e.name === 'AbortError') return; }
       await navigator.clipboard.writeText(testo + '\n' + url);
-    } catch(e){ if (e.name === 'AbortError') return; esito = 'Copia l\'indirizzo dalla barra del browser'; }
+    } catch(e){ esito = 'Copia l\'indirizzo dalla barra del browser'; }
     b.textContent = esito; setTimeout(() => { b.textContent = prima; }, 2500);
   }
   const perQuando = () => gi ? nomeGiorno(gi) + ' (provvisorio, senza bollettino)' : giorno;
