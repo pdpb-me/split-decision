@@ -9,7 +9,7 @@ Solo libreria standard.
 import csv, datetime, json, os, pathlib, shutil, sys
 from zoneinfo import ZoneInfo
 
-import eaws, neve, relazioni, stazioni, voto
+import eaws, gpx, neve, relazioni, stazioni, voto
 
 RADICE = pathlib.Path(__file__).resolve().parent.parent
 SITO = RADICE / "_site"
@@ -132,6 +132,11 @@ def pagina(V, relazioni_c2c):
     shutil.copy(RADICE / "planner" / "manifest.webmanifest", SITO)   # nome e icona per chi mette il sito sul telefono
     for d in ("font", "leaflet", "logo", "mappe", "offline"):
         shutil.copytree(RADICE / "planner" / d, SITO / d)
+    # GPX per l'orologio, uno per gita; la pagina mostra il bottone solo dove il file c'è
+    (SITO / "gpx").mkdir()
+    intere = gpx.uscite()
+    for g, v in zip(dati["gite"], V["gite"]):
+        g["gpx"] = gpx.scrivi(v, intere, SITO / "gpx")
     (SITO / "dati.json").write_text(json.dumps(dati, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
