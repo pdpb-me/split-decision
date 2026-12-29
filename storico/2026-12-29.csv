@@ -1,8 +1,8 @@
 gid,voto,pericolo_min,pericolo_max,neve,voto_itinerario
-aiguille-lesache-o-des-sasses-da-saint-rhemy,rosso,1,2,stimata,rosso
+aiguille-lesache-o-des-sasses-da-saint-rhemy,rosso,1,2,confermata,rosso
 bec-di-nana-o-falconetta-da-cheneil,verde,1,1,stimata,verde
 buelenhorn-da-monstein-per-la-inneralp-47420,rosso,2,3,stimata,rosso
-chaiserstuel-traversata-da-bannalp-per-la-isenthal-con-rient-52308,giallo,1,2,improbabile,giallo
+chaiserstuel-traversata-da-bannalp-per-la-isenthal-con-rient-52308,giallo,1,2,stimata,giallo
 chlin-hureli-cresta-ne-252805,giallo,2,3,stimata,giallo
 cima-centrale-di-val-loga-per-la-val-loga-48161,rosso,1,3,confermata,rosso
 cima-dell-asnas-dalla-bocchetta-di-sessera-113353,verde,1,1,senza dati,verde
@@ -40,7 +40,7 @@ gandhorn-versant-sw-165340,giallo,1,2,improbabile,giallo
 grande-chenalette-en-boucle-depuis-l-hospice-479808,giallo,1,2,confermata,rosso
 grivola-punta-rossa-traversata-dal-rifugio-vittorio-sella-co-46659,verde,1,1,senza dati,verde
 grosshorn-val-d-avers-da-purt-47784,giallo,2,3,stimata,giallo
-guggilihorn-dal-zwischbergental-48596,giallo,1,2,improbabile,giallo
+guggilihorn-dal-zwischbergental-48596,giallo,1,2,senza dati,giallo
 hohture-versante-nw-per-wase-116957,giallo,1,2,stimata,giallo
 horlini-per-il-versante-sud-da-guttet-110095,giallo,1,2,stimata,giallo
 la-brechette-da-mase-mayen-des-pras-per-larpette-45591,giallo,1,2,improbabile,giallo
@@ -51,7 +51,7 @@ la-torretta-da-trovinasse,verde,1,1,senza dati,verde
 le-chantonnet-via-the-crette-de-la-perche-46555,giallo,1,2,confermata,rosso
 maderhorn-da-egge-per-la-bodmertalli-111346,rosso,1,2,stimata,rosso
 maderhorn-dall-ospizio-del-sempione-46498,giallo,1,2,stimata,rosso
-maderhorn-depuis-rothwald-1066831,giallo,1,2,stimata,giallo
+maderhorn-depuis-rothwald-1066831,giallo,1,2,senza dati,giallo
 maderhorn-versante-w-da-schalbett-53216,giallo,1,2,stimata,giallo
 magehorn-da-engiloch-per-la-ritztalli-47918,giallo,1,2,stimata,giallo
 mittaghorn-splugen-da-splugen-per-la-seehutte-48615,rosso,2,3,stimata,rosso
@@ -63,7 +63,7 @@ mont-fourchon-da-saint-rhemy,rosso,1,2,confermata,rosso
 mont-fourchon-dall-ospizio-del-gran-san-bernardo-45297,giallo,1,2,confermata,rosso
 mont-gele-versante-e-per-crete-seche-56759,giallo,1,2,improbabile,rosso
 mont-gele-versante-sw-per-il-glacier-du-mont-gele-e-il-bivac-53698,giallo,1,2,stimata,giallo
-mont-paglietta-da-prailles-51088,verde,1,2,improbabile,verde
+mont-paglietta-da-prailles-51088,verde,1,2,stimata,verde
 mont-rodzo-da-saint-rhemy,rosso,1,2,stimata,rosso
 monte-barbarossa-da-teveno-per-il-versante-e-46304,verde,1,1,senza dati,verde
 monte-cazzola-dall-alpe-devero-48339,verde,1,2,senza dati,verde
@@ -105,7 +105,7 @@ pointe-de-chaligne-da-gorrey,verde,1,1,stimata,verde
 pointe-de-combette-boucle-par-la-combe-n-51061,giallo,1,2,confermata,rosso
 pointe-de-combette-versant-n-222419,giallo,1,2,confermata,rosso
 pointe-de-la-croix-par-le-vallon-d-arpy-et-le-col-de-la-croi-110685,giallo,1,2,stimata,giallo
-pointe-de-la-pierre-da-pila-154388,verde,1,1,senza dati,verde
+pointe-de-la-pierre-da-pila-154388,verde,1,1,stimata,verde
 pointe-de-la-pierre-via-normale-da-ozein-45389,verde,1,1,senza dati,verde
 pointe-de-moline-voie-normale-45316,giallo,1,2,confermata,giallo
 pointe-des-gros-six-versant-se-45419,giallo,1,2,confermata,giallo
@@ -145,7 +145,7 @@ tallihorn-rheinwald-da-nufenen-48548,rosso,2,3,stimata,rosso
 testa-dei-fra-da-morge-51606,verde,1,1,senza dati,verde
 testa-del-grand-etret-da-pont-per-il-vallone-di-seiva-49075,giallo,1,2,senza dati,giallo
 testa-di-crevacol-da-saint-rhemy-per-il-versante-nord-est,giallo,1,2,stimata,giallo
-testa-di-crevacol-versant-sw-47458,verde,1,2,senza dati,verde
+testa-di-crevacol-versant-sw-47458,verde,1,2,stimata,verde
 tete-cordellaz-versante-e-46220,giallo,1,2,stimata,giallo
 tete-de-fenetre-da-saint-rhemy,giallo,1,2,stimata,giallo
 tete-de-ferret-per-la-dotse-45150,giallo,1,2,confermata,rosso
