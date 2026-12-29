@@ -20,7 +20,7 @@ col-n-de-menouve-versant-n-708755,giallo,1,2,confermata,giallo
 col-s-de-menouve-versant-nw-46115,giallo,1,2,confermata,giallo
 col-serena-versante-ne-da-mottes-crevacol-45853,verde,1,1,stimata,verde
 col-w-de-barasson-versante-ne-45695,giallo,1,2,confermata,giallo
-colle-del-gran-san-bernardo-da-saint-rhemy,verde,1,1,stimata,verde
+colle-del-gran-san-bernardo-da-saint-rhemy,verde,1,1,confermata,verde
 colle-del-gran-san-bernardo-versant-n-par-la-route-du-col-de-45136,giallo,1,2,confermata,rosso
 colma-di-mombarone-da-san-giacomo,verde,1,1,senza dati,verde
 corno-gries-dalla-val-corno-per-la-cresta-ne-51590,rosso,1,2,confermata,rosso
@@ -35,7 +35,7 @@ foisc-versante-w-46258,verde,1,2,confermata,verde
 forcella-per-il-versante-s-e-la-cresta-nw-51595,rosso,1,2,stimata,rosso
 galehorn-per-ritzitalli-1400095,giallo,1,2,stimata,rosso
 galehorn-versante-se-ritzitalli-45732,giallo,1,2,stimata,giallo
-galenstock-per-il-tiefengletscher-49282,rosso,1,2,stimata,rosso
+galenstock-per-il-tiefengletscher-49282,rosso,1,2,confermata,rosso
 gandhorn-versant-sw-165340,giallo,1,2,improbabile,giallo
 grande-chenalette-en-boucle-depuis-l-hospice-479808,giallo,1,2,confermata,giallo
 grivola-punta-rossa-traversata-dal-rifugio-vittorio-sella-co-46659,verde,1,1,senza dati,verde
@@ -56,7 +56,7 @@ maderhorn-versante-w-da-schalbett-53216,giallo,1,2,stimata,giallo
 magehorn-da-engiloch-per-la-ritztalli-47918,giallo,1,2,stimata,giallo
 mittaghorn-splugen-da-splugen-per-la-seehutte-48615,giallo,1,2,stimata,giallo
 moncucco-per-la-val-febbraro-48650,rosso,1,3,stimata,rosso
-mont-arp-vieille-da-valgrisenche-45767,verde,1,1,senza dati,verde
+mont-arp-vieille-da-valgrisenche-45767,verde,1,1,stimata,verde
 mont-corquet-versante-n-337042,verde,1,1,senza dati,verde
 mont-flassin-per-le-baite-di-montagna-flassin-e-il-pendio-w-45369,verde,1,1,stimata,verde
 mont-fourchon-da-saint-rhemy,giallo,1,2,confermata,giallo
@@ -64,7 +64,7 @@ mont-fourchon-dall-ospizio-del-gran-san-bernardo-45297,giallo,1,2,confermata,gia
 mont-gele-versante-e-per-crete-seche-56759,giallo,1,2,improbabile,giallo
 mont-gele-versante-sw-per-il-glacier-du-mont-gele-e-il-bivac-53698,giallo,1,2,stimata,giallo
 mont-paglietta-da-prailles-51088,verde,1,1,improbabile,verde
-mont-rodzo-da-saint-rhemy,giallo,1,1,stimata,giallo
+mont-rodzo-da-saint-rhemy,giallo,1,1,confermata,giallo
 monte-barbarossa-da-teveno-per-il-versante-e-46304,verde,1,1,senza dati,verde
 monte-cazzola-dall-alpe-devero-48339,verde,1,2,senza dati,verde
 monte-colombana-per-le-baite-bugione-47637,rosso,1,3,stimata,rosso
@@ -106,7 +106,7 @@ pointe-de-combette-boucle-par-la-combe-n-51061,giallo,1,2,confermata,rosso
 pointe-de-combette-versant-n-222419,giallo,1,2,confermata,giallo
 pointe-de-la-croix-par-le-vallon-d-arpy-et-le-col-de-la-croi-110685,verde,1,1,stimata,verde
 pointe-de-la-pierre-da-pila-154388,verde,1,1,stimata,verde
-pointe-de-la-pierre-via-normale-da-ozein-45389,verde,1,1,senza dati,verde
+pointe-de-la-pierre-via-normale-da-ozein-45389,verde,1,1,stimata,verde
 pointe-de-moline-voie-normale-45316,giallo,1,2,confermata,giallo
 pointe-des-gros-six-versant-se-45419,giallo,1,2,confermata,giallo
 pointe-leysser-da-vetan-46208,verde,1,1,stimata,verde
@@ -115,8 +115,8 @@ poncione-di-cassina-baggio-cima-sw-da-all-acqua-per-il-geren-49677,giallo,1,2,st
 poncione-di-val-piana-per-la-val-cavagnolo-da-all-acqua-47993,giallo,1,2,confermata,giallo
 punta-aquiletta-o-oilletta-da-vens,verde,1,1,senza dati,verde
 punta-d-orogna-dall-alpe-devero-49359,verde,1,2,senza dati,verde
-punta-del-couis-da-pila-313524,verde,1,1,senza dati,verde
-punta-del-drinc-da-pila-432970,verde,1,1,senza dati,verde
+punta-del-couis-da-pila-313524,verde,1,1,stimata,verde
+punta-del-drinc-da-pila-432970,verde,1,1,stimata,verde
 punta-di-elgio-da-all-acqua-49348,giallo,1,2,stimata,giallo
 punta-di-elgio-da-riale-val-formazza-45868,giallo,1,2,senza dati,giallo
 punta-di-larescia-da-pianezza-46281,verde,1,1,senza dati,verde
@@ -139,17 +139,17 @@ schilthorn-versante-nw-da-engiloch-47899,rosso,1,2,stimata,rosso
 schollahorn-schollenhorn-da-splugen-48611,giallo,1,2,stimata,giallo
 sigaro-di-cussuna-dal-valgrisenche-53527,verde,1,1,senza dati,verde
 spitzhorli-dal-passo-del-sempione-53094,giallo,1,2,stimata,giallo
-stotzigen-firsten-versante-ne-da-realp-48579,giallo,1,2,stimata,giallo
-talligrat-versante-n-da-realp-49718,giallo,1,2,stimata,giallo
+stotzigen-firsten-versante-ne-da-realp-48579,giallo,1,2,confermata,giallo
+talligrat-versante-n-da-realp-49718,giallo,1,2,confermata,giallo
 tallihorn-rheinwald-da-nufenen-48548,giallo,1,2,stimata,giallo
-testa-dei-fra-da-morge-51606,verde,1,1,senza dati,verde
+testa-dei-fra-da-morge-51606,verde,1,1,stimata,verde
 testa-del-grand-etret-da-pont-per-il-vallone-di-seiva-49075,giallo,1,2,senza dati,giallo
-testa-di-crevacol-da-saint-rhemy-per-il-versante-nord-est,verde,1,1,stimata,verde
+testa-di-crevacol-da-saint-rhemy-per-il-versante-nord-est,verde,1,1,confermata,verde
 testa-di-crevacol-versant-sw-47458,verde,1,1,stimata,verde
 tete-cordellaz-versante-e-46220,verde,1,1,stimata,verde
 tete-de-fenetre-da-saint-rhemy,verde,1,2,stimata,verde
 tete-de-ferret-per-la-dotse-45150,giallo,1,2,confermata,rosso
-tete-de-fonteinte-da-saint-rhemy,giallo,1,2,senza dati,giallo
+tete-de-fonteinte-da-saint-rhemy,giallo,1,2,stimata,giallo
 tete-entre-deux-sauts-traversata-vallon-di-malatra-vallon-di-51207,verde,1,1,stimata,verde
 tete-rouge-versant-nw-48192,rosso,1,2,confermata,rosso
 tochuhorn-cresta-w-via-normale-51051,giallo,1,2,stimata,giallo
