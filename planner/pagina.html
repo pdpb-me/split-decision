@@ -595,6 +595,7 @@ td.num{white-space:nowrap}
         <li><b>Link:</b> gita e preferite si aprono sul giorno per cui le hai mandate, con il semaforo dell'ultimo calcolo, che può essere cambiato. Se quel giorno è passato, la pagina lo dice.</li>
         <li><b>Piano B:</b> le gite entro un'ora d'auto da quella partenza (1h15 se non ce n'è nessuna) con un colore uguale o migliore per quel giorno. Mai una rossa, né una con neve improbabile. Per ognuna c'è anche dove si divide la strada da Milano, per chi cambia idea in viaggio.</li>
         <li><b>Tempi d'auto:</b> da Milano centro e tra le partenze, stimati sulle strade di OpenStreetMap senza quelle chiuse d'inverno. Non contano traffico, neve sulla strada e chiusure del giorno. Con «circa» il tempo è meno preciso: la partenza è su una strada chiusa d'inverno, e il tempo vale solo quando è aperta, oppure la gita è appena entrata.</li>
+        <li><b>Parcheggio:</b> quello segnato su OpenStreetMap più vicino all'inizio della traccia, su una strada aperta d'inverno. Apre il punto su Google Maps, e da lì il tragitto. Non sappiamo se è pieno, a pagamento o sgomberato dalla neve. Dove non ne risulta nessuno il pulsante dice «Partenza» e porta all'inizio della traccia.</li>
       </ul></div>
     <div class="card"><h3>I giorni senza bollettino</h3>
       <p>Il bollettino vale fino al giorno dopo ed esce verso le 17. Per i giorni successivi il semaforo è provvisorio e ha il bordo tratteggiato:</p>
@@ -644,7 +645,7 @@ td.num{white-space:nowrap}
       <li><b>Relazioni recenti:</b> uscite Camptocamp degli autori collegati (<a href="https://creativecommons.org/licenses/by-nc-nd/3.0/deed.it">CC BY-NC-ND 3.0</a>). Si citano titolo, data, quote, dislivello, esposizione, condizioni e valanghe segnalate, con il link all'originale.</li>
       <li><b>Neve al suolo:</b> stazioni <a href="https://www.slf.ch/it/">SLF</a> (CC BY 4.0). Modello ICON-D2 e previsioni meteo: <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (CC BY 4.0).</li>
       <li><b>Terreno:</b> swissALTI3D e swissALTIRegio © swisstopo; <a href="https://doi.org/10.13127/tinitaly/1.1">TINITALY 1.1</a>, Tarquini e altri, INGV 2023 (CC BY 4.0). Bosco: © ESA WorldCover 2021, dati Copernicus Sentinel modificati (CC BY 4.0). Mappe delle gite: terreno swisstopo, Regione Piemonte e Regione autonoma Valle d'Aosta (CC BY 4.0), rielaborato; nomi, strade e sentieri © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), estratto Overture Maps; rifugi da Camptocamp (CC BY-SA). Rilievo della mappa generale: <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a> di Mapzen su AWS, da SRTM, GMTED2010 ed EU-DEM (prodotto con dati Copernicus, finanziati dall'Unione europea). Mappe disegnate con <a href="https://leafletjs.com">Leaflet</a>.</li>
-      <li><b>Tempi d'auto:</b> calcolati da noi sulle strade di <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), estratto Overture Maps, con le chiusure invernali indicate lì.</li>
+      <li><b>Tempi d'auto e parcheggi:</b> calcolati da noi sulle strade e sui parcheggi di <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), estratto Overture Maps, con le chiusure invernali indicate lì.</li>
       <li><b>Elenco delle gite:</b> scelto a partire dalle uscite di <a href="https://www.scuolarighini.it">Scuola Righini</a> e <a href="https://www.caisem.org">CAI SEM</a> e dagli itinerari più frequentati su Camptocamp. Il sito non è collegato a queste associazioni.</li>
     </ul>
   </div>
@@ -1107,7 +1108,15 @@ SITO.vai();
         <details class="aiuto"><summary>Fonti della mappa</summary><p>${esc(note || 'Terreno: swisstopo, Regione Piemonte, Regione autonoma Valle d\'Aosta. Nomi, strade e sentieri: © OpenStreetMap contributors (ODbL).')}</p></details>` : ''}`;
 
   // inizio della traccia: l'ultimo punto, perché le tracce vanno dalla cima alla partenza
-  const partenza = g => { if (!g.pt) return ''; const P = puntiDi(g), p = P[P.length - 1]; return `https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${p[0].toFixed(5)},${p[1].toFixed(5)}`; };
+  // dove lasciare l'auto: il parcheggio di OpenStreetMap più vicino all'inizio della traccia (strumenti/parcheggi.py), se no l'inizio stesso.
+  // Il link apre il punto su Google Maps; da lì il tragitto dalla propria posizione è un tocco
+  const parcheggio = g => {
+    const k = D.parcheggi && D.parcheggi.gite[g.gid]; if (!k && !g.pt) return null;
+    const p = k || puntiDi(g).pop(), chiusa = !k && D.parcheggi && D.parcheggi.chiuse.includes(g.gid);
+    return {nome:k ? 'Parcheggio' : 'Partenza', url:`https://www.google.com/maps/search/?api=1&query=${p[0].toFixed(5)},${p[1].toFixed(5)}`,
+      nota:!k ? (chiusa ? 'D\'inverno la strada fino alla partenza è chiusa: il link porta all\'inizio della traccia.' : 'Non conosciamo un parcheggio vicino: il link porta all\'inizio della traccia.')
+        : k[2] >= 150 ? `Il parcheggio segnato più vicino è a circa ${Math.round(k[2] / 50) * 50} m in linea d'aria dall'inizio della traccia.` : ''};
+  };
   // piano B: le gite più vicine in auto con un voto uguale o migliore per lo stesso giorno, mai una rossa e mai senza neve.
   // I tempi sono in dati/auto.json, con le strade aperte d'inverno; il conto è in strumenti/auto.py
   const ORD = {verde:0, giallo:1, rosso:2, [SB]:3}, B_MIN = 60, B_MAX = 75, B_PRIME = 3, B_STESSA = 2;
@@ -1156,15 +1165,15 @@ SITO.vai();
     const che = (k, testo) => `<button type="button" class="che" data-che="${k}" aria-expanded="false">${testo}</button>`;
     const numeri = [['Dislivello', g.dislivello && esc(g.dislivello) + ' m'], ['Auto da Milano', auto(g)], [che('spingere', 'Da spingere'), g.push_m != null && km(g.push_m)], ['Neve', N && esc(N.stato)],
       x && gi ? ['Neve nuova', x.prima + x.neve + ' cm'] : ['Cielo', x && cielo(x.nuvole)], ['Vento a 3000 m', x && x.vento + ' km/h']];
-    const via = partenza(g);
+    const dove = parcheggio(g);
     return `<div class="cima"><h1 tabindex="-1">${esc(g.nome)}</h1>
         <p class="muted">${g.variante ? esc(g.variante) + ' · ' : ''}<b>${nomeGiorno(gi)}</b></p>
         <p class="semaforo">${che('semaforo', 'Semaforo valanghe')}</p>
         <div class="badges">${pericolo(g)}</div>
         <dl class="chiavi">${numeri.filter(v => v[1]).map(v => `<div><dt>${v[0]}</dt><dd>${v[1]}</dd></div>`).join('')}</dl>
         <div class="spiega" id="spiega-gita" role="dialog" hidden></div>
-        <div class="bottoni"><button type="button" class="btn pieno" id="condividi">Manda al gruppo</button>${via ? `<a class="btn" href="${via}" target="_blank" rel="noopener">Indicazioni ↗</a>` : ''}</div>
-        <p class="aiuto">${gi ? 'Semaforo provvisorio: il bollettino di quel giorno non c\'è ancora.' : `Semaforo calcolato il ${esc(D.creato)}.`}${x ? ` Zero termico a ${x.zero} m.` : ''}${via ? ' Le indicazioni portano all\'inizio della traccia, che può non essere il parcheggio.' : ''}</p></div>
+        <div class="bottoni"><button type="button" class="btn pieno" id="condividi">Manda al gruppo</button>${dove ? `<a class="btn" href="${dove.url}" target="_blank" rel="noopener">${dove.nome} ↗</a>` : ''}</div>
+        <p class="aiuto">${gi ? 'Semaforo provvisorio: il bollettino di quel giorno non c\'è ancora.' : `Semaforo calcolato il ${esc(D.creato)}.`}${x ? ` Zero termico a ${x.zero} m.` : ''}${dove && dove.nota ? ' ' + dove.nota : ''}</p></div>
       <div class="card"><h2>Perché questo colore</h2><ul class="punti">${punti.map(p => `<li>${p}</li>`).join('')}</ul>
         <div class="det"><details><summary>Tutto il calcolo</summary><p class="why">${esc(perche(g))}</p><p class="why muted">${gi ? `Bollettino di ${nomeGiorno(0)}. ` : ''}${esc(g.motivo)}</p></details></div></div>
       <div class="card"><h2>Mappa e profilo</h2>${g.senza_linea ? `<p class="aiuto">Profilo, misure e semaforo vengono da una traccia vera che qui non si può pubblicare: sulla mappa non c'è la linea.${g.fonte_url ? ` La trovi nella <a href="${esc(g.fonte_url)}" target="_blank" rel="noopener">scheda della gita</a>.` : ''}</p>` : ''}${conMappa(g) ? '<div class="mappa" id="mappa-gita"></div>' : ''}${profilo(g)}
