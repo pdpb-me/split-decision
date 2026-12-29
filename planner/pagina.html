@@ -837,11 +837,11 @@ SITO.vai();
     const len = (N - 1) * D.passo_profilo;
     return `<div class="profilo"><dl class="valori" id="valori"></dl><p class="stato" id="stato"></p><div class="spiega" id="spiega" role="dialog" hidden></div>
       <div class="corsa" id="corsa" tabindex="0" role="slider" aria-label="Punto sul profilo, dalla partenza alla cima" aria-valuemin="0" aria-valuemax="${len}"><svg class="prof" viewBox="0 0 ${W} ${H}" aria-hidden="true">${ticks}${s}
-      <text x="${pl}" y="${H-3}" font-size="12" fill="var(--muted)">partenza</text><text x="${W-pr}" y="${H-3}" text-anchor="end" font-size="12" fill="var(--muted)">${g.sotto_cima ? 'meta' : 'cima'} · ${km(len)}</text>
+      <text x="${pl}" y="${H-3}" font-size="12" fill="var(--muted)">${g.solo_discesa ? 'arrivo' : 'partenza'}</text><text x="${W-pr}" y="${H-3}" text-anchor="end" font-size="12" fill="var(--muted)">${g.sotto_cima ? 'meta' : 'cima'} · ${km(len)}</text>
       <g id="cursore"><line y1="2" y2="${H - pb + 11}" stroke="var(--ink)" stroke-width="1.5"/><circle r="6.5" stroke="#fff" stroke-width="2.5"/></g></svg></div></div>`;
   }
   const legendaProfilo = g => `<p class="aiuto">Scorri sul profilo${conMappa(g) && !g.senza_linea ? ', o tocca la traccia sulla mappa,' : ''} per leggere i valori di ogni punto. Tocca un "?" per sapere cosa vuol dire un valore.</p>
-      <p class="aiuto">Salita: circa <b>${ore(minuti(0))}</b> con le pause, cioè ${Math.round(prof.su[0] / minuti(0) * 6) * 10} m all'ora su questa gita.</p>
+      <p class="aiuto">${g.solo_discesa ? 'Il profilo è quello della discesa: la salita passa da un\'altra parte e qui non c\'è il suo tempo.' : `Salita: circa <b>${ore(minuti(0))}</b> con le pause, cioè ${Math.round(prof.su[0] / minuti(0) * 6) * 10} m all'ora su questa gita.`}</p>
       <div class="legend"><span>Profilo:</span><span><i style="background:var(--p-ok)"></i>dentro i limiti</span><span><i style="background:var(--p-over)"></i>da valutare</span><span><i style="background:var(--p-strong)"></i>oltre i limiti</span><span><i style="background:var(--p-four)"></i>pericolo 4 o 5</span><span>▼ pendii ripidi sopra la traccia</span><span>fascia in basso: grado di pericolo</span></div>`;
 
   // cosa c'è nel punto i: i numeri sono quelli usati per il voto, del punto messo peggio in 40 m
@@ -854,7 +854,7 @@ SITO.vai();
     const N = g.pz.length, dist = (N - 1 - i) * D.passo_profilo, k = zona(g, i), gr = +g.cg[i], lim = D.limiti[g.cl[i]];
     const nome = {'0':'Dentro i limiti','1':'Da valutare','2':'Oltre i limiti','4':'Pericolo 4 o 5','-':'Senza bollettino'}[k];
     const testo = k === '4' ? 'non si va' : k === '-' ? 'manca il grado di pericolo' : k === '0' ? (lim ? `pendio fino a ${g.cp[i]}°, da valutare da ${lim}°` : 'qui pericolo 1 e nessun problema del bollettino') : PERCHE[g.cc[i]] ? PERCHE[g.cc[i]](g.cp[i], (g.cs || {})[i]) : '';
-    return {k, nome, testo, dist, V:[['Tempo', dist ? '~' + ore(minuti(i)) : '0h00'], ['Distanza', km(dist)], ['Quota', g.pz[i] + ' m'], ['Salita', Math.round(prof.su[i]) + ' m'],
+    return {k, nome, testo, dist, V:[...(g.solo_discesa ? [] : [['Tempo', dist ? '~' + ore(minuti(i)) : '0h00']]), ['Distanza', km(dist)], ['Quota', g.pz[i] + ' m'], ...(g.solo_discesa ? [] : [['Salita', Math.round(prof.su[i]) + ' m']]),
       ['Pendio attorno', `${g.cp[i]}°${g.ce[i] === '-' ? '' : ' ' + LATI[g.ce[i]]}`], ['Limite pendio', k === '-' ? 'n.d.' : gr >= 4 ? 'non si va' : lim ? lim + '°' : 'nessuno'], ['Pericolo', gr || 'n.d.']]};
   }
   // ---- spiegazione di un valore, riferita al punto del cursore
@@ -1082,11 +1082,12 @@ SITO.vai();
     return (v ? `Da valutare ${da(v)}` : o ? `Oltre i limiti ${da(o)}` : '') + (g.due_linee ? ', dipende dalla linea' : '');
   }
 
+  const salitaTot = g => esc(g.dislivello || '?') + ' m' + (g.giorni > 1 ? ` in ${g.giorni} giorni` : '');
   const quotaPartenza = g => g.quota_partenza || null;
   // una gita nell'elenco: quello che serve per scegliere; il resto sta nella scheda
   function riga(g, viaggio = ''){
     const E = etichette(g), x = previsto(g), f = inBreve(g), P = [];
-    P.push(`<b class="num">${esc(g.dislivello || '?')} m</b>${quotaPartenza(g) ? ` · da quota <b class="num">${quotaPartenza(g)}</b>` : ''} · auto <b class="num">${auto(g)}</b> · ${esc(g.area)}`);
+    P.push(`<b class="num">${salitaTot(g)}</b>${quotaPartenza(g) ? ` · da quota <b class="num">${quotaPartenza(g)}</b>` : ''} · auto <b class="num">${auto(g)}</b> · ${esc(g.area)}`);
     P.push([E.ntag, g.push_m >= 50 ? `<span class="num">${km(g.push_m)}</span> a spinta` : ''].filter(Boolean).join(' · '));
     if (x) P.push(gi ? `<b class="num">${x.prima + x.neve} cm</b> di neve nuova · vento <span class="num">${x.vento} km/h</span>` : `${cielo(x.nuvole)}${x.neve ? `, neve ${x.neve} cm` : ''} · vento <span class="num">${x.vento} km/h</span>`);
     return `<article class="row corta" data-gid="${esc(g.gid)}">
@@ -1175,7 +1176,7 @@ SITO.vai();
     if (N && N.valanghe_viste.length) punti.push(`<span class="warnline">Valanghe osservate nella valle: ${esc(N.valanghe_viste.join('; '))}.</span>`);
     g.avvisi.forEach(a => punti.push(`<span class="warnline">Attenzione: ${esc(a)}.</span>`));
     const che = (k, testo) => `<button type="button" class="che" data-che="${k}" aria-expanded="false">${testo}</button>`;
-    const numeri = [['Dislivello', g.dislivello && esc(g.dislivello) + ' m'], ['Auto da Milano', auto(g)], [che('spingere', 'Da spingere'), g.push_m != null && km(g.push_m)], ['Neve', N && esc(N.stato)],
+    const numeri = [['Dislivello', g.dislivello && salitaTot(g)], ['Auto da Milano', auto(g)], [che('spingere', 'Da spingere'), g.push_m != null && km(g.push_m)], ['Neve', N && esc(N.stato)],
       x && gi ? ['Neve nuova', x.prima + x.neve + ' cm'] : ['Cielo', x && cielo(x.nuvole)], ['Vento a 3000 m', x && x.vento + ' km/h']];
     const dove = parcheggio(g);
     return `<div class="cima"><h1 tabindex="-1">${esc(g.nome)}</h1>
@@ -1272,7 +1273,7 @@ SITO.vai();
       ${L.some(oltre) ? r('Quanto è oltre', g => oltre(g) ? tacche(oltre(g)) + quanto(oltre(g)) : 'non è rossa') : ''}
       ${r('Perché', g => esc(inBreve(g)) || (gi ? 'come con l\'ultimo bollettino' : 'nessun tratto critico'))}
       ${r('Dove', g => mini(g))}
-      ${r('Quota di partenza', g => quotaPartenza(g) && quotaPartenza(g) + ' m')}${r('Dislivello', g => g.dislivello && esc(g.dislivello) + ' m')}${r('Auto da Milano', g => auto(g))}
+      ${r('Quota di partenza', g => quotaPartenza(g) && quotaPartenza(g) + ' m')}${r('Dislivello', g => g.dislivello && salitaTot(g))}${r('Auto da Milano', g => auto(g))}
       ${r('Neve a terra', g => g.neve && esc(g.neve.stato))}
       ${gi ? r('Neve nuova prevista', g => x(g) && x(g).prima + x(g).neve + ' cm') : r('Cielo', g => x(g) && cielo(x(g).nuvole))}
       ${r('Vento a 3000 m', g => x(g) && x(g).vento + ' km/h')}
@@ -1290,7 +1291,7 @@ SITO.vai();
     if (b.dataset.i) { gi = Number(b.dataset.i); mostra = PASSO; render(); rifaiRosa(ids); $('rosa-vista').querySelector(`[data-i="${gi}"]`).focus({preventScroll:true}); }
     else if (b.dataset.via) { salvaRosa(rosa.filter(x => x !== b.dataset.via)); rifaiRosa(rosa); }
     else if (b.id === 'prendi-rosa') { salvaRosa(ids); rifaiRosa(ids); }
-    else if (b.id === 'manda-rosa') manda(b, `Gite per ${nomeGiorno(gi)}`, `Gite per ${perQuando()}:\n` + inVista.map(g => `- ${g.nome}: ${votoTesto(g)}, ${g.dislivello || '?'} m, auto ${auto(g)}`).join('\n'), linkRosa(ids));
+    else if (b.id === 'manda-rosa') manda(b, `Gite per ${nomeGiorno(gi)}`, `Gite per ${perQuando()}:\n` + inVista.map(g => `- ${g.nome}: ${votoTesto(g)}, ${salitaTot(g)}, auto ${auto(g)}`).join('\n'), linkRosa(ids));
   });
 
   // ---- ultime uscite: relazioni Camptocamp, con il voto della nostra gita quando l'itinerario è lo stesso
@@ -1533,7 +1534,7 @@ SITO.vai();
       }
       // vicino al bordo la scritta si sposta verso l'interno, così non viene tagliata
       const scosta = x => { const l = mGita.getSize().x, p = mGita.latLngToContainerPoint(x[0]).x, m = x[1].length * 4 + 8; return Math.max(m, Math.min(l - m, p)) - p; };
-      [[P[0], (g.sotto_cima ? 'meta' : 'cima') + (nostra(g) ? '' : ` ${g.quota_cima} m`)], [P[P.length - 1], 'partenza']].forEach(x => L.circleMarker(x[0], {radius:6, color:'#161616', weight:3, fillColor:'#fff', fillOpacity:1}).addTo(mGita)
+      [[P[0], (g.sotto_cima ? 'meta' : 'cima') + (nostra(g) ? '' : ` ${g.quota_cima} m`)], [P[P.length - 1], g.solo_discesa ? 'arrivo' : 'partenza']].forEach(x => L.circleMarker(x[0], {radius:6, color:'#161616', weight:3, fillColor:'#fff', fillOpacity:1}).addTo(mGita)
         .bindTooltip(x[1], {permanent:true, direction:'top', offset:[scosta(x), -6], className:'luogo punto'}));
     }).catch(guasto('mappa-gita'));
   }

@@ -193,6 +193,7 @@ def main():
     for d in (RADICE / "dati", RADICE / "dati" / "gulliver"):
         G += json.loads((d / "catalogo.json").read_text(encoding="utf-8"))
         T |= {t["gid"]: (t.get("pts") or t["capi"])[-1] for t in json.loads((d / "tratti.json").read_text(encoding="utf-8"))}
+    T |= {g["gid"]: g["punto_partenza"] for g in G if g.get("punto_partenza")}   # traversate: si parte lontano dal fondo della linea
     G.sort(key=lambda g: g["gid"])
     t0 = time.time()
     X, A = rete(f, [T[g["gid"]] for g in G])

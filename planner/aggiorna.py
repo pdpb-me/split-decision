@@ -98,8 +98,7 @@ def ultime(relazioni_c2c, gite):
 # Le altre sono state confrontate con gli accessi di Camptocamp il 29/12/2026 (125 gite su 157 ne hanno uno)
 PARTENZE = {
     "325026": 1375,   # Feil: si sale da Stierva, si scende a Tiefencastel
-    "46659": 1666,    # Grivola, Punta Rossa: si parte da Valnontey, si scende a Crétaz
-    "52308": 904,     # Chaiserstuel: si parte da Fell, si scende a Sankt Jakob
+    "46659": 1666,    # Grivola, Punta Rossa: si sale da Valnontey, si scende a Crétaz
     "113353": 1372,   # Cima dell'Asnas: Bocchetta di Sessera, poi la strada scende
 }
 
