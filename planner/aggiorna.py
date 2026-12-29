@@ -109,7 +109,7 @@ def pagina(V, relazioni_c2c):
         regola.append(f"Sul filo di una cresta, dove il terreno scende da tutte e due le parti, i fianchi di {O['3']}° o più che restano sotto la traccia sono da valutare, non oltre i limiti. Se il bollettino segnala neve ventata o cornici su quel fianco, contano per intero.")
     avvisi = list(V["avvisi"])
     if V["bollettini_mancanti"]:
-        avvisi.insert(0, "Bollettino non disponibile per: " + ", ".join(V["bollettini_mancanti"]) + ". Le gite di quelle zone restano senza voto.")
+        avvisi.insert(0, "Bollettino non disponibile per: " + ", ".join(V["bollettini_mancanti"]) + ". Le gite di quelle zone restano senza semaforo.")
     dati = {k: V[k] for k in ("data", "creato", "fonti", "relazioni", "giorni", "meteo")}
     dati |= {"avviso": " ".join(avvisi) or None, "regola_txt": regola, "passo_profilo": 20 * K, "limiti": LIMITI, "regola_limiti": V["regole"]["limiti"], "gite": [compatta(g) for g in V["gite"]],
               "ultime": ultime(relazioni_c2c, V["gite"])}
@@ -121,6 +121,8 @@ def pagina(V, relazioni_c2c):
     # Una gita che manca lì, o la cui strada è chiusa d'inverno, tiene il tempo del catalogo, segnato "circa"
     auto = json.loads((RADICE / "dati" / "auto.json").read_text(encoding="utf-8"))
     dati["auto"] = {k: v for k, v in auto.items() if k != "strade"}
+    parcheggi = json.loads((RADICE / "dati" / "parcheggi.json").read_text(encoding="utf-8"))
+    dati["parcheggi"] = {k: v for k, v in parcheggi.items() if k != "fonte"}
     for g in dati["gite"]:
         gruppo = auto["gite"].get(g["gid"])
         g["auto_stimata"] = gruppo is None
