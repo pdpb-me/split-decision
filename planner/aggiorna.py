@@ -94,6 +94,15 @@ def ultime(relazioni_c2c, gite):
     return out
 
 
+# quote di partenza da Camptocamp dove il fondo della linea misurata non è la partenza: traversate che scendono altrove, o linea che comincia più in basso.
+# Le altre sono state confrontate con gli accessi di Camptocamp il 29/12/2026 (125 gite su 157 ne hanno uno)
+PARTENZE = {
+    "325026": 1375,   # Feil: si sale da Stierva, si scende a Tiefencastel
+    "46659": 1666,    # Grivola, Punta Rossa: si sale da Valnontey, si scende a Crétaz
+    "113353": 1372,   # Cima dell'Asnas: Bocchetta di Sessera, poi la strada scende
+}
+
+
 def pagina(V, relazioni_c2c):
     L, O = V["regole"]["limiti"], V["regole"]["oltre"]
     regola = [
@@ -124,6 +133,7 @@ def pagina(V, relazioni_c2c):
     parcheggi = json.loads((RADICE / "dati" / "parcheggi.json").read_text(encoding="utf-8"))
     dati["parcheggi"] = {k: v for k, v in parcheggi.items() if k != "fonte"}
     for g in dati["gite"]:
+        g["quota_partenza"] = PARTENZE.get(g["gid"].rsplit("-", 1)[-1], g["quota_fondo"])
         gruppo = auto["gite"].get(g["gid"])
         g["auto_stimata"] = gruppo is None
         if gruppo is not None:

@@ -2270,15 +2270,20 @@
  {
   "gid": "grivola-punta-rossa-traversata-dal-rifugio-vittorio-sella-co-46659",
   "nome": "Grivola - Punta Rossa",
-  "variante": "traversata dal rifugio Vittorio Sella con discesa su Crétaz",
+  "variante": "traversata da Valnontey per il rifugio Vittorio Sella, discesa su Crétaz",
   "area": "Valle d'Aosta",
   "zona": "Grand Paradiso - Valnontey - Valle d'Aosta",
   "paese": "Italia",
   "livello": "BS",
   "labande": "S4 / AD",
-  "dislivello": "1080",
+  "dislivello": "2000",
   "esposizione": "SE",
-  "partenza": "Cretaz  (Cogne)",
+  "partenza": "Valnontey (Cogne)",
+  "giorni": 2,
+  "punto_partenza": [
+   45.5879,
+   7.3416
+  ],
   "auto_min": 160,
   "auto_stimata": false,
   "discesa_classe": "verde",
@@ -2289,7 +2294,8 @@
   "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2646",
   "extra": null,
   "avvisi": [
-   "la linea misurata copre 2140 m su 1080 di dislivello: da verificare",
+   "gita di 2 giorni con notte al rifugio Vittorio Sella (2584 m): controlla prima che sia aperto",
+   "la linea misurata è solo la discesa su Crétaz, quindi il semaforo non guarda la salita",
    "grado S4 / AD, oltre BS"
   ],
   "traversi": {

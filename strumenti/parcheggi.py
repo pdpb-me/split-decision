@@ -54,6 +54,8 @@ def main():
     T = {}
     for d in (auto.RADICE / "dati", auto.RADICE / "dati" / "gulliver"):
         T |= {t["gid"]: (t.get("pts") or t["capi"])[-1] for t in json.loads((d / "tratti.json").read_text(encoding="utf-8"))}
+    for d in (auto.RADICE / "dati", auto.RADICE / "dati" / "gulliver"):
+        T |= {g["gid"]: g["punto_partenza"] for g in json.loads((d / "catalogo.json").read_text(encoding="utf-8")) if g.get("punto_partenza")}
     # strade aperte a gennaio e collegate a Milano, come in auto.py
     X, A = auto.rete(f, list(T.values()))
     i, j = A[:, 0].astype(int), A[:, 1].astype(int)

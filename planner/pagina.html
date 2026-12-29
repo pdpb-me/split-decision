@@ -264,11 +264,13 @@ input[type=search]{width:100%;font-size:1rem;min-height:44px}
 .row:hover .name a{color:var(--accent)}
 .row .name a:focus-visible{outline:0}.row:focus-within{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
 .row .var{color:var(--muted)}
-/* una gita in poche righe: profilo in miniatura con voto e pericolo, i numeri per scegliere, il pulsante delle preferite */
-.corta{grid-template-columns:76px minmax(0,1fr);gap:0 14px;padding:12px 0;align-items:center}
+/* una gita in poche righe: dove si trova, con voto e pericolo, i numeri per scegliere, il pulsante delle preferite */
+.corta{grid-template-columns:96px minmax(0,1fr);gap:0 14px;padding:12px 0;align-items:center}
 .corta .stella{position:absolute;top:10px;right:0}.corta .titolo{padding-right:86px;min-height:34px}
 .corta .sin{display:grid;gap:7px;justify-items:start}
-.mini{display:block;width:76px;height:42px}
+.mini{display:block;width:96px;height:70px;border-radius:6px;overflow:hidden;background:#eef0e8}
+.mini text{font-size:10.5px;font-weight:600;letter-spacing:-.01em;text-anchor:middle;fill:#2b2a28;paint-order:stroke;stroke:#fff;stroke-opacity:.85;stroke-width:2.6px;stroke-linejoin:round}
+.mini circle{fill:#2b2a28;stroke:#fff;stroke-width:.8}.mini .qui{fill:var(--accent);stroke-width:1.6}
 .corta .segni{display:flex;align-items:center;gap:6px}
 .corta .segni .dot{width:12px;height:12px}
 .corta .dgr i{width:19px;height:19px;font-size:.72rem;border-radius:4px}
@@ -325,7 +327,7 @@ body:has(.rosa:not([hidden])) #v-gite:not(.con-mappa){padding-bottom:210px}
 .confronto tbody th{font-weight:400;font-size:.82rem;color:var(--muted);padding:9px 0 0;border-top:1px solid var(--line)}
 .confronto td{font-weight:500}.confronto td.num{white-space:normal}
 .confronto .pill{display:inline-block;font-size:.8rem;padding:4px 8px}
-.confronto .mini{width:100%;max-width:200px;height:54px}
+.confronto .mini{width:100%;max-width:150px;height:auto}
 .confronto .togli{font-weight:400;font-size:.85rem;color:var(--muted)}
 .bottoni{display:flex;flex-wrap:wrap;gap:8px}
 .bottoni :is(.btn,a.btn){justify-content:center;flex:1 1 150px;max-width:260px}
@@ -607,6 +609,7 @@ td.num{white-space:nowrap}
         <li>è una regola prudente nostra, non una previsione valanghe: con molta neve il pericolo può salire di più.</li>
       </ul></div>
     <div class="card"><h3>La mappa</h3>
+      <p>Nell'elenco e nelle preferite la cartina piccola dice solo dove si trova la gita: il punto è la cima, i nomi sono il paese più vicino e uno più noto. Non mostra pendenze né pericolo. La quota di partenza è quella del primo punto della traccia misurata, o quella di Camptocamp nelle traversate: se la strada è chiusa più in basso, si parte da più giù.</p>
       <p>Nella mappa di tutte le gite i cartellini con il nome vanno alle gite più in alto nell'elenco, finché c'è posto; le altre sono punti. Ingrandendo ne compaiono di più. Un tocco apre la gita in un riquadro, e con le frecce si passa alla successiva nell'ordine dell'elenco.</p>
       <p>"Neve in arrivo" mostra i centimetri di neve nuova previsti da Open-Meteo sulle cime, dalle 17 del giorno del bollettino fino alle 16 del giorno scelto. La macchia azzurra è sfumata tra una gita e l'altra: lontano dalle gite non dice niente. È una previsione, e a più di due o tre giorni può cambiare molto.</p>
       <p>Nella scheda di ogni gita i colori del terreno sono le classi di pendenza da 30°. La mappa è la stessa che si salva sul telefono: è calcolata su celle da 5 m, tranne in Lombardia, dove il terreno è a 10 m. Il semaforo e i colori della traccia vengono invece da un modello a 10 m, quindi su qualche pendio mappa e traccia possono non coincidere. Nel dubbio considera il più ripido.</p>
@@ -834,11 +837,11 @@ SITO.vai();
     const len = (N - 1) * D.passo_profilo;
     return `<div class="profilo"><dl class="valori" id="valori"></dl><p class="stato" id="stato"></p><div class="spiega" id="spiega" role="dialog" hidden></div>
       <div class="corsa" id="corsa" tabindex="0" role="slider" aria-label="Punto sul profilo, dalla partenza alla cima" aria-valuemin="0" aria-valuemax="${len}"><svg class="prof" viewBox="0 0 ${W} ${H}" aria-hidden="true">${ticks}${s}
-      <text x="${pl}" y="${H-3}" font-size="12" fill="var(--muted)">partenza</text><text x="${W-pr}" y="${H-3}" text-anchor="end" font-size="12" fill="var(--muted)">${g.sotto_cima ? 'meta' : 'cima'} · ${km(len)}</text>
+      <text x="${pl}" y="${H-3}" font-size="12" fill="var(--muted)">${g.solo_discesa ? 'arrivo' : 'partenza'}</text><text x="${W-pr}" y="${H-3}" text-anchor="end" font-size="12" fill="var(--muted)">${g.sotto_cima ? 'meta' : 'cima'} · ${km(len)}</text>
       <g id="cursore"><line y1="2" y2="${H - pb + 11}" stroke="var(--ink)" stroke-width="1.5"/><circle r="6.5" stroke="#fff" stroke-width="2.5"/></g></svg></div></div>`;
   }
   const legendaProfilo = g => `<p class="aiuto">Scorri sul profilo${conMappa(g) && !g.senza_linea ? ', o tocca la traccia sulla mappa,' : ''} per leggere i valori di ogni punto. Tocca un "?" per sapere cosa vuol dire un valore.</p>
-      <p class="aiuto">Salita: circa <b>${ore(minuti(0))}</b> con le pause, cioè ${Math.round(prof.su[0] / minuti(0) * 6) * 10} m all'ora su questa gita.</p>
+      <p class="aiuto">${g.solo_discesa ? 'Il profilo è quello della discesa: la salita passa da un\'altra parte e qui non c\'è il suo tempo.' : `Salita: circa <b>${ore(minuti(0))}</b> con le pause, cioè ${Math.round(prof.su[0] / minuti(0) * 6) * 10} m all'ora su questa gita.`}</p>
       <div class="legend"><span>Profilo:</span><span><i style="background:var(--p-ok)"></i>dentro i limiti</span><span><i style="background:var(--p-over)"></i>da valutare</span><span><i style="background:var(--p-strong)"></i>oltre i limiti</span><span><i style="background:var(--p-four)"></i>pericolo 4 o 5</span><span>▼ pendii ripidi sopra la traccia</span><span>fascia in basso: grado di pericolo</span></div>`;
 
   // cosa c'è nel punto i: i numeri sono quelli usati per il voto, del punto messo peggio in 40 m
@@ -851,7 +854,7 @@ SITO.vai();
     const N = g.pz.length, dist = (N - 1 - i) * D.passo_profilo, k = zona(g, i), gr = +g.cg[i], lim = D.limiti[g.cl[i]];
     const nome = {'0':'Dentro i limiti','1':'Da valutare','2':'Oltre i limiti','4':'Pericolo 4 o 5','-':'Senza bollettino'}[k];
     const testo = k === '4' ? 'non si va' : k === '-' ? 'manca il grado di pericolo' : k === '0' ? (lim ? `pendio fino a ${g.cp[i]}°, da valutare da ${lim}°` : 'qui pericolo 1 e nessun problema del bollettino') : PERCHE[g.cc[i]] ? PERCHE[g.cc[i]](g.cp[i], (g.cs || {})[i]) : '';
-    return {k, nome, testo, dist, V:[['Tempo', dist ? '~' + ore(minuti(i)) : '0h00'], ['Distanza', km(dist)], ['Quota', g.pz[i] + ' m'], ['Salita', Math.round(prof.su[i]) + ' m'],
+    return {k, nome, testo, dist, V:[...(g.solo_discesa ? [] : [['Tempo', dist ? '~' + ore(minuti(i)) : '0h00']]), ['Distanza', km(dist)], ['Quota', g.pz[i] + ' m'], ...(g.solo_discesa ? [] : [['Salita', Math.round(prof.su[i]) + ' m']]),
       ['Pendio attorno', `${g.cp[i]}°${g.ce[i] === '-' ? '' : ' ' + LATI[g.ce[i]]}`], ['Limite pendio', k === '-' ? 'n.d.' : gr >= 4 ? 'non si va' : lim ? lim + '°' : 'nessuno'], ['Pericolo', gr || 'n.d.']]};
   }
   // ---- spiegazione di un valore, riferita al punto del cursore
@@ -1040,19 +1043,27 @@ SITO.vai();
     else { avvisoRosa = `Sono già ${MAX_ROSA}: togline una.`; SITO.barraRosa(); if (b.classList.contains('con-testo')) { b.lastChild.textContent = avvisoRosa; } }
   });
 
-  // profilo in miniatura, dalla partenza alla cima. Nei giorni provvisori resta grigio: i tratti colorati valgono solo per il bollettino
-  function mini(g, W = 76, H = 42){
-    const z = g.pz, N = z.length, a = Math.min(...z), b = Math.max(...z);
-    const X = i => 2 + (W - 4) * (N - 1 - i) / Math.max(N - 1, 1), Y = v => 3 + (H - 6) * (1 - (v - a) / Math.max(b - a, 50));
-    const T = i => gi ? '0' : zona(g, i);
-    let s = '';
-    for (let i = 0; i < N - 1; ) {
-      const k = i => { const p = T(i), q = T(i + 1); return p > q ? p : q; }, c = k(i); let j = i + 1;
-      while (j < N - 1 && k(j) === c) j++;
-      s += `<polyline points="${Array.from({length:j - i + 1}, (_, n) => `${X(i + n).toFixed(1)},${Y(z[i + n]).toFixed(1)}`).join(' ')}" fill="none" stroke="${TONO[c]}" stroke-width="${c === '0' ? 1.8 : 3}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
-      i = j;
-    }
-    return `<svg class="mini" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`;
+  // dove si trova: un ritaglio della carta di zona (fondovalle verdi, laghi, confine) con il punto della gita, il paese più vicino e uno che conoscono tutti (quarto valore 1)
+  const PAESI = [['Aosta',45.737,7.32,1],['Courmayeur',45.787,6.973,1],['Cogne',45.609,7.356,1],['Valtournenche',45.877,7.623,1],['Gressoney',45.779,7.825,1],['Alagna',45.851,7.937,1],['Biella',45.566,8.054,1],['Ivrea',45.467,7.875,1],['Domodossola',46.115,8.292,1],['Verbania',45.934,8.558,1],['Locarno',46.17,8.795,1],['Bellinzona',46.192,9.021,1],['Airolo',46.529,8.609,1],['Andermatt',46.634,8.595,1],['Engelberg',46.822,8.404,1],['Disentis',46.704,8.855,1],['Splügen',46.553,9.323,1],['San Bernardino',46.463,9.192,1],['Chiavenna',46.32,9.401,1],['Sondrio',46.171,9.872,1],['Morbegno',46.131,9.57,1],['Lecco',45.855,9.39,1],['Bormio',46.468,10.377,1],['Livigno',46.538,10.136,1],['Edolo',46.181,10.333,1],['St. Moritz',46.498,9.839,1],['Thusis',46.697,9.439,1],['Davos',46.796,9.824,1],['Coira',46.855,9.526,1],['Sion',46.231,7.359,1],['Martigny',46.103,7.073,1],['Briga',46.316,7.988,1],['Zermatt',46.021,7.749,1],['Leukerbad',46.379,7.627,1],['Verbier',46.096,7.229,1],['Saint-Rhémy',45.824,7.182],['La Thuile',45.716,6.949],['Valgrisenche',45.631,7.065],['Rhêmes',45.569,7.118],['Champoluc',45.832,7.726],['Pont-St-Martin',45.599,7.799],['Bourg-St-Pierre',45.949,7.209],['Orsières',46.03,7.145],['Evolène',46.113,7.496],['Sempione',46.196,8.056],['Saas-Fee',46.107,7.925],['Binn',46.366,8.188],['Fiesch',46.403,8.134],['Ulrichen',46.507,8.305],['Oberwald',46.533,8.352],['Realp',46.599,8.502],['Formazza',46.377,8.426],['Baceno',46.261,8.32],['Macugnaga',45.968,7.968],['Olivone',46.53,8.938],['Mesocco',46.392,9.233],['Hinterrhein',46.531,9.199],['Vals',46.617,9.181],['Madesimo',46.436,9.358],['Bivio',46.469,9.65],['Maloja',46.402,9.695],['Savognin',46.597,9.598],['Bergün',46.629,9.745],['Gerola Alta',46.059,9.551],['Foppolo',46.044,9.751],['Valbondione',46.034,10.006],['Schilpario',46.009,10.154],['Ceresole',45.432,7.232],['Noasca',45.454,7.315],['Balme',45.303,7.215],['Biasca',46.361,8.971],['Valmalenco',46.264,9.85],['Aprica',46.154,10.153],['Poschiavo',46.326,10.058],['Pontresina',46.49,9.904],['Barzio',45.946,9.469],['Meiringen',46.729,8.187]];
+  const merc = (la, lo) => [lo, -Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360)) * 180 / Math.PI];   // come l'immagine; x e y in gradi
+  function mini(g, W = 96, H = 70){
+    const B = D.mappe && D.mappe.zona; if (!B || !g.pt) return '<span class="mini"></span>';
+    const la = g.pt[0] / 1e5, lo = g.pt[1] / 1e5, cos = Math.cos(la * Math.PI / 180), T = merc(la, lo);
+    const V = PAESI.map(p => ({nome:p[0], noto:p[3], q:merc(p[1], p[2]), km:111.2 * Math.hypot(p[1] - la, (p[2] - lo) * cos)})).sort((a, b) => a.km - b.km);
+    const vicino = V[0], noto = V.find(v => v.noto && v !== vicino && v.km < 30), S = [vicino, noto].filter(Boolean);
+    // il ritaglio contiene il punto e i paesi, con lo spazio per i nomi; mai più stretto di 32 km
+    const X = [T, ...S.map(v => v.q)], ext = k => [Math.min(...X.map(p => p[k])), Math.max(...X.map(p => p[k]))], [x0, x1] = ext(0), [y0, y1] = ext(1);
+    const s = Math.min(W / (32 / 111.2 / cos), (W - 36) / Math.max(x1 - x0, 1e-6), (H - 30) / Math.max(y1 - y0, 1e-6)), px = p => [W / 2 + (p[0] - (x0 + x1) / 2) * s, H / 2 + (p[1] - (y0 + y1) / 2) * s];
+    const A = px(merc(B[2], B[1])), Z = px(merc(B[0], B[3])), t = px(T), messi = [[t[0] - 6, t[1] - 6, t[0] + 6, t[1] + 6]];
+    const nomi = S.map(v => {
+      // il nome sotto, sopra o di lato al paese, dove non copre il punto della gita né l'altro nome; il più vicino si scrive sempre
+      const c = px(v.q), w = v.nome.length * 5.6 + 4, dentro = x => Math.max(w / 2 + 1, Math.min(W - w / 2 - 1, x));
+      const posti = [[c[0], c[1] + 12], [c[0], c[1] - 5], [c[0] + w / 2 + 3, c[1] + 4], [c[0] - w / 2 - 3, c[1] + 4], [c[0], c[1] + 20], [c[0], c[1] - 13]].map(([x, y]) => [dentro(x), y]);
+      const [x, y] = posti.find(([x, y]) => y > 9 && y < H - 3 && !messi.some(m => x - w / 2 < m[2] && x + w / 2 > m[0] && y - 8 < m[3] && y + 2 > m[1])) || (v === vicino ? posti[0] : []); if (!y) return '';
+      messi.push([x - w / 2, y - 8, x + w / 2, y + 2], [c[0] - 2, c[1] - 2, c[0] + 2, c[1] + 2]);
+      return `<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="1.8"/><text x="${x.toFixed(1)}" y="${y.toFixed(1)}">${esc(v.nome)}</text>`;
+    }).join('');
+    return `<svg class="mini" viewBox="0 0 ${W} ${H}" role="img" aria-label="Vicino a ${esc(vicino.nome)}"><image href="mappe/zona.webp" x="${A[0].toFixed(1)}" y="${A[1].toFixed(1)}" width="${(Z[0] - A[0]).toFixed(1)}" height="${(Z[1] - A[1]).toFixed(1)}" preserveAspectRatio="none"/>${nomi}<circle class="qui" cx="${t[0].toFixed(1)}" cy="${t[1].toFixed(1)}" r="4.5"/></svg>`;
   }
 
   // quanto una rossa è oltre i limiti: solo con il bollettino, e mai al posto del colore
@@ -1071,10 +1082,12 @@ SITO.vai();
     return (v ? `Da valutare ${da(v)}` : o ? `Oltre i limiti ${da(o)}` : '') + (g.due_linee ? ', dipende dalla linea' : '');
   }
 
+  const salitaTot = g => esc(g.dislivello || '?') + ' m' + (g.giorni > 1 ? ` in ${g.giorni} giorni` : '');
+  const quotaPartenza = g => g.quota_partenza || null;
   // una gita nell'elenco: quello che serve per scegliere; il resto sta nella scheda
   function riga(g, viaggio = ''){
     const E = etichette(g), x = previsto(g), f = inBreve(g), P = [];
-    P.push(`<b class="num">${esc(g.dislivello || '?')} m</b> · auto <b class="num">${auto(g)}</b> · ${esc(g.area)}`);
+    P.push(`<b class="num">${salitaTot(g)}</b>${quotaPartenza(g) ? ` · da quota <b class="num">${quotaPartenza(g)}</b>` : ''} · auto <b class="num">${auto(g)}</b> · ${esc(g.area)}`);
     P.push([E.ntag, g.push_m >= 50 ? `<span class="num">${km(g.push_m)}</span> a spinta` : ''].filter(Boolean).join(' · '));
     if (x) P.push(gi ? `<b class="num">${x.prima + x.neve} cm</b> di neve nuova · vento <span class="num">${x.vento} km/h</span>` : `${cielo(x.nuvole)}${x.neve ? `, neve ${x.neve} cm` : ''} · vento <span class="num">${x.vento} km/h</span>`);
     return `<article class="row corta" data-gid="${esc(g.gid)}">
@@ -1163,7 +1176,7 @@ SITO.vai();
     if (N && N.valanghe_viste.length) punti.push(`<span class="warnline">Valanghe osservate nella valle: ${esc(N.valanghe_viste.join('; '))}.</span>`);
     g.avvisi.forEach(a => punti.push(`<span class="warnline">Attenzione: ${esc(a)}.</span>`));
     const che = (k, testo) => `<button type="button" class="che" data-che="${k}" aria-expanded="false">${testo}</button>`;
-    const numeri = [['Dislivello', g.dislivello && esc(g.dislivello) + ' m'], ['Auto da Milano', auto(g)], [che('spingere', 'Da spingere'), g.push_m != null && km(g.push_m)], ['Neve', N && esc(N.stato)],
+    const numeri = [['Dislivello', g.dislivello && salitaTot(g)], ['Auto da Milano', auto(g)], [che('spingere', 'Da spingere'), g.push_m != null && km(g.push_m)], ['Neve', N && esc(N.stato)],
       x && gi ? ['Neve nuova', x.prima + x.neve + ' cm'] : ['Cielo', x && cielo(x.nuvole)], ['Vento a 3000 m', x && x.vento + ' km/h']];
     const dove = parcheggio(g);
     return `<div class="cima"><h1 tabindex="-1">${esc(g.nome)}</h1>
@@ -1259,8 +1272,8 @@ SITO.vai();
       ${r('Semaforo valanghe', g => `<span class="pill ${COL.includes(colore(g)) ? colore(g) : ''}${gi ? ' prov' : ''}">${NOME[colore(g)] || esc(colore(g))}</span>`)}
       ${L.some(oltre) ? r('Quanto è oltre', g => oltre(g) ? tacche(oltre(g)) + quanto(oltre(g)) : 'non è rossa') : ''}
       ${r('Perché', g => esc(inBreve(g)) || (gi ? 'come con l\'ultimo bollettino' : 'nessun tratto critico'))}
-      ${r('Profilo', g => mini(g, 110, 54))}
-      ${r('Dislivello', g => g.dislivello && esc(g.dislivello) + ' m')}${r('Auto da Milano', g => auto(g))}
+      ${r('Dove', g => mini(g))}
+      ${r('Quota di partenza', g => quotaPartenza(g) && quotaPartenza(g) + ' m')}${r('Dislivello', g => g.dislivello && salitaTot(g))}${r('Auto da Milano', g => auto(g))}
       ${r('Neve a terra', g => g.neve && esc(g.neve.stato))}
       ${gi ? r('Neve nuova prevista', g => x(g) && x(g).prima + x(g).neve + ' cm') : r('Cielo', g => x(g) && cielo(x(g).nuvole))}
       ${r('Vento a 3000 m', g => x(g) && x(g).vento + ' km/h')}
@@ -1278,7 +1291,7 @@ SITO.vai();
     if (b.dataset.i) { gi = Number(b.dataset.i); mostra = PASSO; render(); rifaiRosa(ids); $('rosa-vista').querySelector(`[data-i="${gi}"]`).focus({preventScroll:true}); }
     else if (b.dataset.via) { salvaRosa(rosa.filter(x => x !== b.dataset.via)); rifaiRosa(rosa); }
     else if (b.id === 'prendi-rosa') { salvaRosa(ids); rifaiRosa(ids); }
-    else if (b.id === 'manda-rosa') manda(b, `Gite per ${nomeGiorno(gi)}`, `Gite per ${perQuando()}:\n` + inVista.map(g => `- ${g.nome}: ${votoTesto(g)}, ${g.dislivello || '?'} m, auto ${auto(g)}`).join('\n'), linkRosa(ids));
+    else if (b.id === 'manda-rosa') manda(b, `Gite per ${nomeGiorno(gi)}`, `Gite per ${perQuando()}:\n` + inVista.map(g => `- ${g.nome}: ${votoTesto(g)}, ${salitaTot(g)}, auto ${auto(g)}`).join('\n'), linkRosa(ids));
   });
 
   // ---- ultime uscite: relazioni Camptocamp, con il voto della nostra gita quando l'itinerario è lo stesso
@@ -1521,7 +1534,7 @@ SITO.vai();
       }
       // vicino al bordo la scritta si sposta verso l'interno, così non viene tagliata
       const scosta = x => { const l = mGita.getSize().x, p = mGita.latLngToContainerPoint(x[0]).x, m = x[1].length * 4 + 8; return Math.max(m, Math.min(l - m, p)) - p; };
-      [[P[0], (g.sotto_cima ? 'meta' : 'cima') + (nostra(g) ? '' : ` ${g.quota_cima} m`)], [P[P.length - 1], 'partenza']].forEach(x => L.circleMarker(x[0], {radius:6, color:'#161616', weight:3, fillColor:'#fff', fillOpacity:1}).addTo(mGita)
+      [[P[0], (g.sotto_cima ? 'meta' : 'cima') + (nostra(g) ? '' : ` ${g.quota_cima} m`)], [P[P.length - 1], g.solo_discesa ? 'arrivo' : 'partenza']].forEach(x => L.circleMarker(x[0], {radius:6, color:'#161616', weight:3, fillColor:'#fff', fillOpacity:1}).addTo(mGita)
         .bindTooltip(x[1], {permanent:true, direction:'top', offset:[scosta(x), -6], className:'luogo punto'}));
     }).catch(guasto('mappa-gita'));
   }
