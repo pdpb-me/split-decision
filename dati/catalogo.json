@@ -10583,25 +10583,26 @@
  {
   "gid": "cima-di-val-pianella-cima-occidentale-di-piazzotti-dalla-val-52090",
   "nome": "Cima di Val Pianella / Cima Occidentale di Piazzotti",
-  "variante": "Dalla Val Pianella, discesa dalla Val Salmurano",
+  "variante": "da Pescegallo per la Val Tronellina, discesa dalla Val Salmurano",
   "area": "Lario, Valtellina, Orobie",
   "zona": "Val Gerola",
   "paese": "Italia",
   "livello": "MS",
   "labande": "S4 / AD-",
-  "dislivello": "870",
+  "dislivello": "1060",
   "esposizione": "E",
-  "partenza": "Piani dell'Avaro (Cusio BG)",
-  "auto_min": 123,
+  "partenza": "Pescegallo (Val Gerola SO)",
+  "auto_min": 139,
   "auto_stimata": false,
   "discesa_classe": "rosso",
   "push_m": 720,
   "linea_fonte": "traccia GPS",
-  "c2c": "https://www.camptocamp.org/routes/52090",
+  "c2c": null,
   "fonte_url": "https://www.scuolarighini.it/le-gite-della-righini/?page_id=2398",
   "extra": null,
   "avvisi": [
-   "grado S4 / AD-, oltre BS"
+   "grado S4 / AD-, oltre BS",
+   "rientro con una risalita di circa 160 m al Passo di Salmurano"
   ],
   "traversi": {
    "classe": "pochi",
