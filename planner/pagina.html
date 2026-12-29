@@ -111,7 +111,7 @@ input[type=search]{width:100%;font-size:1rem;min-height:44px}
 /* scelta del giorno */
 .giorni{display:flex;gap:8px;overflow-x:auto;padding:3px;margin:0 -3px;scrollbar-width:thin}
 .giorni button{appearance:none;font:inherit;text-align:left;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-width:116px;flex:1 0 auto;cursor:pointer;display:grid;gap:1px;align-content:start}
-.giorni b{font-weight:600}.giorni span{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.giorni b{font-weight:600}.giorni button > span{font-size:.85rem;color:var(--muted);white-space:nowrap}
 .giorni .cade{color:var(--neve);font-weight:500}
 .giorni button:hover{border-color:var(--ink)}
 .giorni button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 -4px 0 var(--giallo)}
@@ -201,15 +201,22 @@ input[type=search]{width:100%;font-size:1rem;min-height:44px}
 @media (min-width:1000px){
   #v-gite.con-mappa{display:grid;grid-template-columns:minmax(430px,36%) minmax(0,1fr);padding-block:0;align-items:start}
   .con-mappa .quadro{position:sticky;top:57px;height:calc(100vh - var(--sopra,57px))}
-  .con-mappa > .wrap{max-width:none;padding:26px 28px 64px;gap:18px}
-  .con-mappa h1{font-size:1.75rem}
+  .con-mappa > .wrap{max-width:none;padding:16px 28px 64px;gap:12px}
+  .con-mappa h1{font-size:1.25rem;line-height:1.25}
   .con-mappa .nevicata .btn{min-height:0;padding:0;border:0;text-decoration:underline;text-underline-offset:3px}
   .con-mappa #lede,.con-mappa .voto small{display:none}
-  .con-mappa .voti .tre{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
-  .con-mappa .voto{padding:9px 10px;gap:0 7px;font-size:.92rem}
+  .con-mappa .voti .tre{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+  .con-mappa .voto{padding:7px 10px;gap:0 7px;font-size:.92rem}
   .con-mappa .voto .dot{align-self:center}
-  .con-mappa .giorni{flex-wrap:wrap}.con-mappa .giorni button{min-width:112px;flex:1 1 30%;padding:6px 12px}
-  .con-mappa .gite{grid-template-columns:minmax(0,1fr);gap:18px}
+  /* colonna corta: i giorni in una fila, una riga sola di avvertenza (#breve) e la ricerca, così le prime gite si vedono senza scorrere; i filtri si aprono dalla mappa */
+  .con-mappa .giorni{gap:6px}.con-mappa .giorni button{min-width:0;flex:1 1 0;padding:6px 4px 8px;text-align:center}
+  .con-mappa .giorni b{white-space:nowrap}.con-mappa .giorni button > span{font-size:.8rem}
+  .con-mappa :is(.giorni .mese,.giorni .tipo-voto),.con-mappa:not(.filtri) .cerca .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .con-mappa :is(#facts,.voti > p,#provvisorio,.count .ordine),.con-mappa:not(.filtri) .altri{display:none}
+  .con-mappa #breve{display:block;font-size:.85rem;line-height:1.4;color:var(--muted)}
+  .con-mappa .capo{align-items:center;flex-wrap:nowrap}.con-mappa .capo .testata{flex:1 1 0}.con-mappa #f-vista button{padding-inline:14px}
+  .con-mappa .nevicata{padding:8px 12px;font-size:.875rem;gap:4px 14px}.con-mappa .nevicata p{flex:1 1 200px}
+  .con-mappa .gite{grid-template-columns:minmax(0,1fr);gap:12px}
   .con-mappa:not(.filtri) .bar{position:static;max-height:none;overflow:visible;padding:0}
   .con-mappa:not(.filtri) .altri summary{display:flex}.con-mappa:not(.filtri) .altri .campi{padding-top:10px}
   .con-mappa .row:hover{background:var(--soft);box-shadow:-12px 0 0 var(--soft),12px 0 0 var(--soft)}
@@ -226,6 +233,7 @@ input[type=search]{width:100%;font-size:1rem;min-height:44px}
   .con-mappa.filtri .gite{display:block}.con-mappa.filtri .risultati{display:none}
   .con-mappa.filtri .bar{top:auto;right:0;bottom:0;left:0;width:auto;max-height:78vh;border-radius:14px 14px 0 0;padding:18px 20px 20px}
 }
+@media (min-width:1000px) and (max-width:1279px){.con-mappa .giorni b{font-size:.9rem}.con-mappa .giorni button{padding-inline:2px}.con-mappa .giorni button > span{font-size:.75rem}.con-mappa .voti .tre{gap:6px}.con-mappa .voto{padding-inline:7px;gap:0 5px;font-size:.8rem}}
 @media (max-width:999px) and (max-height:720px){.chiave > .muted{display:none}}
 /* cartellini delle gite sulla mappa */
 .cart{position:absolute;white-space:nowrap;font:600 .8rem/1 var(--f-body);padding:5px 8px;border-radius:6px;color:#fff;background:#8a8783;box-shadow:0 1px 3px rgba(0,0,0,.4);cursor:pointer}
@@ -307,6 +315,8 @@ body:has(.rosa:not([hidden])) #v-gite:not(.con-mappa){padding-bottom:210px}
   .con-mappa.scelta .chiave{max-width:calc(100% - 450px - var(--fuori-dx,0px))}
 }
 @media (min-width:1000px){.rosa{bottom:20px}body:has(#v-gite.con-mappa:not([hidden])) .rosa{left:16px;right:auto;width:calc(max(430px,36%) - 32px);max-width:none;bottom:calc(16px + var(--fuori-giu,0px))}body:has(.rosa:not([hidden])) #v-gite.con-mappa > .wrap{padding-bottom:170px}}
+/* sul computer con lo schermo basso, accanto alla mappa la rosa resta su una riga: i tre posti coprirebbero le gite */
+@media (min-width:1000px) and (max-height:800px){body:has(#v-gite.con-mappa:not([hidden])) .rosa .posti{display:none}body:has(.rosa:not([hidden])) #v-gite.con-mappa > .wrap{padding-bottom:110px}}
 .confronto{border-collapse:collapse;table-layout:fixed;min-width:0;width:100%;max-width:760px;font-size:.92rem}
 .confronto :is(th,td){padding:4px 10px 10px 0;border:0;vertical-align:top;overflow-wrap:break-word;white-space:normal}
 .confronto thead th{font-weight:600;font-size:1rem;line-height:1.25;color:var(--ink);padding-top:0}
@@ -786,7 +796,7 @@ SITO.vai();
     }
     $('f-ordine').value = st.ordine;
   }
-  const bottoniGiorni = () => GIORNI.map((d, i) => `<button type="button" data-i="${i}" aria-pressed="${i === gi}"><b>${nomeGiorno(i, {weekday:'short', day:'numeric', month:'short'})}</b><span>${i ? 'provvisorio' : 'con bollettino'}</span>${CADE.some(c => c >= 1) ? `<span class="cade">${CADE[i] >= 1 ? '❄\uFE0E ' + CADE[i] + ' cm' : ''}</span>` : ''}</button>`).join('');
+  const bottoniGiorni = () => GIORNI.map((d, i) => `<button type="button" data-i="${i}" aria-pressed="${i === gi}"><b>${nomeGiorno(i, {weekday:'short', day:'numeric'})} <span class="mese">${nomeGiorno(i, {month:'short'})}</span></b><span class="tipo-voto">${i ? 'provvisorio' : 'con bollettino'}</span>${CADE.some(c => c >= 1) ? `<span class="cade">${CADE[i] >= 1 ? '❄\uFE0E ' + CADE[i] + ' cm' : ''}</span>` : ''}</button>`).join('');
   $('giorni').innerHTML = bottoniGiorni();
 
   function dgr(a, b){ const o=[]; for(let i=a;i<=b;i++) o.push(`<i class="l${i}">${i}</i>`); return `<span class="dgr" title="grado di pericolo sulla gita">${o.join('')}</span>`; }
@@ -1515,7 +1525,7 @@ SITO.vai();
     const conColori = attivi + (tutti(COL, st.col) ? 0 : 1);
     const ORDINE = {auto:'poi dalla più vicina in auto', su:'poi dalla più lunga in salita', giu:'poi dalla più corta in salita'};
     $('count').innerHTML = parole.length ? `${L.length} gite su ${D.gite.length} con "${esc(q.trim())}". La ricerca guarda tutte le gite, senza gli altri filtri.`
-      : `${L.length} gite su ${D.gite.length}, in ordine di voto, ${ORDINE[st.ordine] || 'poi neve confermata, terreno più tranquillo e pochi piatti'}.${conColori ? `<div class="scelti">${messi.flatMap(f => f.voci.filter(([v]) => v && (f.piu ? st[f.k].includes(v) : st[f.k] === v)).map(([v, t]) => `<button type="button" data-k="${f.k}" data-v="${esc(v)}" aria-label="Togli il filtro ${esc(f.detto(t, v))}">${esc(f.detto(t, v))} ×</button>`)).join('')}<button type="button" class="tutti" id="togli-filtri">Togli tutti</button></div>` : ''}`;
+      : `${L.length} gite su ${D.gite.length}${ORDINE[st.ordine] ? `, in ordine di voto, ${ORDINE[st.ordine]}` : '<span class="ordine">, in ordine di voto, poi neve confermata, terreno più tranquillo e pochi piatti</span>'}.${conColori ? `<div class="scelti">${messi.flatMap(f => f.voci.filter(([v]) => v && (f.piu ? st[f.k].includes(v) : st[f.k] === v)).map(([v, t]) => `<button type="button" data-k="${f.k}" data-v="${esc(v)}" aria-label="Togli il filtro ${esc(f.detto(t, v))}">${esc(f.detto(t, v))} ×</button>`)).join('')}<button type="button" class="tutti" id="togli-filtri">Togli tutti</button></div>` : ''}`;
     $('v-gite').classList.toggle('ristretto', !!(parole.length || conColori));
     // titolo di gruppo a ogni cambio di voto; nella ricerca l'elenco è già corto
     const tot = c => L.filter(g => colore(g) === c).length;
