@@ -1,10 +1,12 @@
 """Disegna le immagini di fondo delle mappe del sito. Si lancia a mano quando cambia il catalogo, non nel ricalcolo quotidiano.
 
 Uso: python3 strumenti/mappe.py CARTELLA_DTM [gid ...]
+     python3 strumenti/mappe.py --miniature        rifà solo zona.webp
 CARTELLA_DTM: le griglie <gid>.npz a 10 m (LV95) usate per misurare le gite (swissALTI3D in Svizzera, TINITALY in Italia).
 Scrive in planner/mappe/:
   rilievo.webp    tutta la zona, per la mappa con tutte le gite; sfuma verso i bordi
   fondo.webp      lo stesso rilievo, meno fitto e più largo: riempie lo schermo attorno a rilievo.webp
+  zona.webp       la carta semplice delle miniature nell'elenco e nelle preferite: fondovalle verdi, laghi, confine; niente pendenze
   <gid>.webp      rilievo, curve di livello ogni 100 m e classi di pendenza nella fascia misurata attorno alla traccia
   mappe.json      limiti geografici di ogni immagine [sud, ovest, nord, est]
 Il rilievo fuori dalla fascia viene dalle Terrain Tiles su AWS (terrarium). Le immagini sono in proiezione Web Mercator, come le vuole Leaflet.
@@ -21,6 +23,8 @@ USCITA = RADICE / "planner" / "mappe"
 CACHE = pathlib.Path("/tmp/terrarium")
 ZONA = (45.35, 6.85, 47.0, 10.5)   # sud, ovest, nord, est
 FONDO = (43.2, 5.6, 49.0, 11.8)   # alto e stretto quanto serve a un telefono
+MINIATURE = (45.1, 6.5, 47.15, 10.9)
+ATLANTE = [(0, (190, 210, 170)), (400, (196, 214, 176)), (900, (212, 224, 194)), (1500, (230, 232, 214)), (2100, (243, 241, 233)), (2700, (251, 250, 248)), (3400, (255, 255, 255))]
 Z_ZONA, Z_FONDO, Z_GITA = 10, 8, 14
 MARGINE = 600                      # metri attorno alla traccia
 CLASSI = [(30, (255, 221, 64)), (35, (247, 148, 40)), (40, (222, 60, 60)), (45, (140, 70, 160))]   # come le carte svizzere: 30, 35, 40, 45 gradi
@@ -114,6 +118,25 @@ def panoramica(zona, z, nome, esagera, lago, sfuma):
     return limiti
 
 
+def miniature():
+    """carta da leggere a 96 pixel: rilievo ammorbidito, colori per quota come in un atlante, laghi e confine più marcati."""
+    a, (x0, y0), limiti = quote(*MINIATURE, Z_ZONA)
+    piatto = ndimage.maximum_filter(a, 3) - ndimage.minimum_filter(a, 3) < 0.05
+    macchie, n = ndimage.label(piatto)
+    laghi = ndimage.binary_dilation(np.isin(macchie, np.nonzero(ndimage.sum(piatto, macchie, range(1, n + 1)) > 60)[0] + 1))
+    a = ndimage.gaussian_filter(a, 3.2)
+    gy, gx = np.gradient(a * 1.7, 40075017 * math.cos(math.radians(46.2)) / (256 * 2 ** Z_ZONA))
+    luce = np.clip((gx * 0.5 + gy * 0.5 + 0.707) / np.sqrt(gx * gx + gy * gy + 1), 0, 1)
+    rgb = np.stack([np.interp(a, [q for q, _ in ATLANTE], [c[k] for _, c in ATLANTE]) for k in range(3)], -1)
+    rgb *= (0.76 + 0.24 * np.clip(luce / 0.72, 0, 1.15))[..., None]
+    rgb[laghi] = (150, 192, 220)
+    linea = ndimage.binary_dilation(confine(Image.new("1", a.shape[::-1]), x0, y0, Z_ZONA))
+    rgb[linea] = rgb[linea] * 0.5 + np.array([110, 104, 98]) * 0.5
+    im = Image.fromarray(rgb.clip(0, 255).astype(np.uint8))
+    im.resize((im.width // 2, im.height // 2), Image.LANCZOS).save(USCITA / "zona.webp", quality=60, method=6)
+    return limiti
+
+
 def lv95(lat, lon):
     """formule approssimate di swisstopo, errore attorno al metro in Svizzera."""
     p, l = (lat * 3600 - 169028.66) / 1e4, (lon * 3600 - 26782.5) / 1e4
@@ -150,6 +173,9 @@ def gita(t, dtm):
 
 
 def main():
+    if sys.argv[1] == "--miniature":
+        CACHE.mkdir(exist_ok=True); indice = USCITA / "mappe.json"
+        indice.write_text(json.dumps(json.loads(indice.read_text()) | {"zona": miniature()}, separators=(",", ":")), encoding="utf-8"); return
     dtm, scelte = pathlib.Path(sys.argv[1]), set(sys.argv[2:])
     CACHE.mkdir(exist_ok=True); USCITA.mkdir(exist_ok=True)
     indice = USCITA / "mappe.json"
@@ -157,6 +183,7 @@ def main():
     if not scelte:
         M["rilievo"] = panoramica(ZONA, Z_ZONA, "rilievo.webp", 1.6, 150, 70)
         M["fondo"] = panoramica(FONDO, Z_FONDO, "fondo.webp", 3.2, 12, 0)
+        M["zona"] = miniature()
     tratti = json.loads((RADICE / "dati" / "tratti.json").read_text(encoding="utf-8"))
     if (RADICE / "dati" / "gulliver").is_dir():   # gite con traccia Gulliver, in una cartella a parte
         tratti += json.loads((RADICE / "dati" / "gulliver" / "tratti.json").read_text(encoding="utf-8"))
