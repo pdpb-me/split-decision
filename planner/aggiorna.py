@@ -109,7 +109,7 @@ def pagina(V, relazioni_c2c):
         regola.append(f"Sul filo di una cresta, dove il terreno scende da tutte e due le parti, i fianchi di {O['3']}° o più che restano sotto la traccia sono da valutare, non oltre i limiti. Se il bollettino segnala neve ventata o cornici su quel fianco, contano per intero.")
     avvisi = list(V["avvisi"])
     if V["bollettini_mancanti"]:
-        avvisi.insert(0, "Bollettino non disponibile per: " + ", ".join(V["bollettini_mancanti"]) + ". Le gite di quelle zone restano senza voto.")
+        avvisi.insert(0, "Bollettino non disponibile per: " + ", ".join(V["bollettini_mancanti"]) + ". Le gite di quelle zone restano senza semaforo.")
     dati = {k: V[k] for k in ("data", "creato", "fonti", "relazioni", "giorni", "meteo")}
     dati |= {"avviso": " ".join(avvisi) or None, "regola_txt": regola, "passo_profilo": 20 * K, "limiti": LIMITI, "regola_limiti": V["regole"]["limiti"], "gite": [compatta(g) for g in V["gite"]],
               "ultime": ultime(relazioni_c2c, V["gite"])}
