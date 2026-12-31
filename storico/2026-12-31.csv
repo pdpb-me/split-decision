@@ -2,7 +2,7 @@ gid,voto,pericolo_min,pericolo_max,neve,voto_itinerario
 aiguille-lesache-o-des-sasses-da-saint-rhemy,rosso,1,3,confermata,rosso
 bec-di-nana-o-falconetta-da-cheneil,giallo,1,2,stimata,giallo
 buelenhorn-da-monstein-per-la-inneralp-47420,rosso,2,3,stimata,rosso
-chaiserstuel-traversata-da-bannalp-per-la-isenthal-con-rient-52308,giallo,1,2,stimata,giallo
+chaiserstuel-traversata-da-bannalp-per-la-isenthal-con-rient-52308,giallo,1,2,improbabile,giallo
 chlin-hureli-cresta-ne-252805,rosso,2,3,stimata,rosso
 cima-centrale-di-val-loga-per-la-val-loga-48161,rosso,2,3,confermata,rosso
 cima-dell-asnas-dalla-bocchetta-di-sessera-113353,verde,1,1,senza dati,verde
@@ -40,7 +40,7 @@ gandhorn-versant-sw-165340,giallo,1,2,improbabile,giallo
 grande-chenalette-en-boucle-depuis-l-hospice-479808,rosso,2,3,confermata,rosso
 grivola-punta-rossa-traversata-dal-rifugio-vittorio-sella-co-46659,giallo,1,2,senza dati,giallo
 grosshorn-val-d-avers-da-purt-47784,rosso,2,3,stimata,rosso
-guggilihorn-dal-zwischbergental-48596,giallo,1,2,senza dati,giallo
+guggilihorn-dal-zwischbergental-48596,giallo,1,2,improbabile,giallo
 hohture-versante-nw-per-wase-116957,giallo,1,2,stimata,giallo
 horlini-per-il-versante-sud-da-guttet-110095,giallo,1,2,stimata,giallo
 la-brechette-da-mase-mayen-des-pras-per-larpette-45591,giallo,1,2,improbabile,giallo
@@ -51,7 +51,7 @@ la-torretta-da-trovinasse,verde,1,1,senza dati,verde
 le-chantonnet-via-the-crette-de-la-perche-46555,rosso,2,3,confermata,rosso
 maderhorn-da-egge-per-la-bodmertalli-111346,rosso,1,2,stimata,rosso
 maderhorn-dall-ospizio-del-sempione-46498,giallo,2,2,stimata,rosso
-maderhorn-depuis-rothwald-1066831,giallo,1,2,senza dati,giallo
+maderhorn-depuis-rothwald-1066831,giallo,1,2,stimata,giallo
 maderhorn-versante-w-da-schalbett-53216,giallo,1,2,stimata,giallo
 magehorn-da-engiloch-per-la-ritztalli-47918,giallo,1,2,stimata,giallo
 mittaghorn-splugen-da-splugen-per-la-seehutte-48615,rosso,2,3,stimata,rosso
@@ -119,7 +119,7 @@ punta-del-couis-da-pila-313524,giallo,1,2,stimata,giallo
 punta-del-drinc-da-pila-432970,giallo,1,2,stimata,rosso
 punta-di-elgio-da-all-acqua-49348,giallo,1,2,stimata,giallo
 punta-di-elgio-da-riale-val-formazza-45868,rosso,1,2,senza dati,rosso
-punta-di-larescia-da-pianezza-46281,verde,1,2,senza dati,verde
+punta-di-larescia-da-pianezza-46281,verde,1,2,stimata,verde
 punta-di-valrossa-per-la-valrossa-da-riale-49287,giallo,1,2,senza dati,rosso
 punta-falinere-da-cheneil-per-la-cresta-ovest,verde,1,2,stimata,verde
 punta-fontana-fredda-da-cheneil,giallo,1,2,stimata,giallo
