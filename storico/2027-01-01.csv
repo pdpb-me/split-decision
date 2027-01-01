@@ -2,7 +2,7 @@ gid,voto,pericolo_min,pericolo_max,neve,voto_itinerario
 aiguille-lesache-o-des-sasses-da-saint-rhemy,rosso,3,4,confermata,rosso
 bec-di-nana-o-falconetta-da-cheneil,rosso,2,3,stimata,rosso
 buelenhorn-da-monstein-per-la-inneralp-47420,rosso,2,3,stimata,rosso
-chaiserstuel-traversata-da-bannalp-per-la-isenthal-con-rient-52308,rosso,2,3,improbabile,rosso
+chaiserstuel-traversata-da-bannalp-per-la-isenthal-con-rient-52308,rosso,2,3,stimata,rosso
 chlin-hureli-cresta-ne-252805,rosso,2,3,stimata,rosso
 cima-centrale-di-val-loga-per-la-val-loga-48161,rosso,2,3,senza dati,rosso
 cima-dell-asnas-dalla-bocchetta-di-sessera-113353,verde,1,1,senza dati,verde
@@ -36,14 +36,14 @@ forcella-per-il-versante-s-e-la-cresta-nw-51595,rosso,2,3,stimata,rosso
 galehorn-per-ritzitalli-1400095,rosso,1,3,stimata,rosso
 galehorn-versante-se-ritzitalli-45732,rosso,1,3,stimata,rosso
 galenstock-per-il-tiefengletscher-49282,rosso,3,3,confermata,rosso
-gandhorn-versant-sw-165340,rosso,2,3,improbabile,rosso
+gandhorn-versant-sw-165340,rosso,2,3,stimata,rosso
 grande-chenalette-en-boucle-depuis-l-hospice-479808,rosso,3,3,confermata,rosso
 grivola-punta-rossa-traversata-dal-rifugio-vittorio-sella-co-46659,rosso,2,3,senza dati,rosso
 grosshorn-val-d-avers-da-purt-47784,rosso,2,3,stimata,rosso
-guggilihorn-dal-zwischbergental-48596,giallo,1,2,improbabile,giallo
+guggilihorn-dal-zwischbergental-48596,giallo,1,2,senza dati,giallo
 hohture-versante-nw-per-wase-116957,rosso,2,3,stimata,rosso
 horlini-per-il-versante-sud-da-guttet-110095,rosso,2,3,stimata,rosso
-la-brechette-da-mase-mayen-des-pras-per-larpette-45591,rosso,2,3,improbabile,rosso
+la-brechette-da-mase-mayen-des-pras-per-larpette-45591,rosso,2,3,stimata,rosso
 la-cialma-o-punta-cia-da-carello,verde,1,1,senza dati,verde
 la-dotse-via-normale-45821,rosso,2,3,confermata,rosso
 la-torretta-da-san-giacomo,verde,1,1,senza dati,verde
